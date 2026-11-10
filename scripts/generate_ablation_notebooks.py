@@ -10,7 +10,7 @@ Follows the architecture of notebooks/unsupervised/qwen3_8b_mosaic_council_subse
 import json
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 NOTEBOOKS_DIR = PROJECT_ROOT / "notebooks" / "unsupervised"
 NOTEBOOKS_DIR.mkdir(parents=True, exist_ok=True)
 

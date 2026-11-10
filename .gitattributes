@@ -1,3 +1,6 @@
 * text=auto
 *.csv -text
 *.ipynb text eol=lf
+
+# Prompt files: keep LF so prompt text and hashes are byte-stable across OSes
+src/council_prompts_unsupervised/**/*.txt text eol=lf

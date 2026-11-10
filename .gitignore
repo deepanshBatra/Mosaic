@@ -1,6 +1,7 @@
 # Secrets
 .env
 .env.*
+!.env.example
 
 # Python
 __pycache__/
@@ -12,6 +13,7 @@ venv/
 # LaTeX build artifacts
 *.aux
 *.log
+!logs/*.log
 *.out
 *.toc
 *.synctex.gz

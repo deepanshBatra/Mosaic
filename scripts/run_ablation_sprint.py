@@ -22,7 +22,7 @@ import pandas as pd
 from dotenv import load_dotenv
 from openrouter import OpenRouter
 
-PROJECT_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
 LOGS_DIR = PROJECT_ROOT / "logs"
 PROMPTS_DIR = PROJECT_ROOT / "src" / "council_prompts_unsupervised"
@@ -122,6 +122,30 @@ RUN_CONFIGS = {
         "output_csv": LOGS_DIR / "llama3.1_8b_mosaic_council_loo_shiftdetect.csv",
         "description": "Day 3 LOO: LLaMA 3.1 8B, drop emotional_shift_detector",
     },
+    # --- Controls (added after the sprint) -------------------------------------------
+    # The A/B/C runs re-run ONLY the aggregator, via OpenRouter, on specialist outputs
+    # cached from the original full-council run (LLaMA: Groq llama-3.1-8b-instant,
+    # max_tokens=1200). R1/R2 re-run the aggregator with NOTHING dropped and the standard
+    # prompt, so ablation deltas can be measured against a same-provider, same-settings
+    # reference instead of the original run.
+    "R1": {
+        "name": "R1_llama3.1_8b_mosaic_council_reagg_control",
+        "model": "meta-llama/llama-3.1-8b-instruct",
+        "cache_csv": LOGS_DIR / "llama3.1_8b_mosaic_council.csv",
+        "prompt_file": PROMPTS_DIR / "council_aggregator.txt",
+        "drop_agent": None,
+        "output_csv": LOGS_DIR / "llama3.1_8b_mosaic_council_reagg_control.csv",
+        "description": "Control: LLaMA 3.1 8B (OpenRouter), full packet, standard prompt",
+    },
+    "R2": {
+        "name": "R2_qwen3_8b_mosaic_council_reagg_control",
+        "model": "qwen/qwen3-vl-8b-thinking",
+        "cache_csv": LOGS_DIR / "qwen3_8b_mosaic_council_subset.csv",
+        "prompt_file": PROMPTS_DIR / "council_aggregator.txt",
+        "drop_agent": None,
+        "output_csv": LOGS_DIR / "qwen3_8b_mosaic_council_reagg_control.csv",
+        "description": "Control: Qwen3-VL 8B Thinking (OpenRouter), full packet, standard prompt",
+    },
 }
 
 
@@ -177,7 +201,34 @@ def get_agent_confidence(output: dict) -> float:
         return 0.0
 
 
-def call_aggregator_with_retry(client: OpenRouter, model: str, system_prompt: str, user_prompt: str, max_retries: int = 5) -> tuple[dict, str]:
+def get_parse_status(raw_text: str) -> str:
+    """Classify how the final label was obtained, so silent defaults are visible in logs.
+
+    ok            -> valid JSON with a valid label field
+    invalid_label -> JSON parsed but label missing/invalid (get_agent_label maps it to neutral)
+    no_json       -> no parseable JSON (label defaults to neutral)
+    """
+    payload = extract_json_payload(raw_text)
+    if not payload:
+        return "no_json"
+    label = str(payload.get("predicted_emotion") or payload.get("meld_label") or "").strip().lower()
+    return "ok" if label in DEFAULT_LABELS else "invalid_label"
+
+
+class AggregatorCallFailed(Exception):
+    pass
+
+
+def call_aggregator_with_retry(client: OpenRouter, model: str, system_prompt: str, user_prompt: str, max_retries: int = 5, max_tokens: int = 2048) -> tuple[dict, str, str]:
+    """Call the aggregator. Returns (payload, raw_text, finish_reason).
+
+    Raises AggregatorCallFailed instead of silently returning "neutral". Older
+    versions of this script wrote a neutral fallback row on failure, which inflated
+    neutral predictions in some Qwen logs (see analysis/paper_tables.py, api_fail column).
+    An empty completion (e.g. a thinking model exhausting max_tokens on its reasoning
+    trace) is treated as a retryable failure too.
+    """
+    last_err = None
     for attempt in range(max_retries):
         try:
             resp = client.chat.send(
@@ -187,17 +238,21 @@ def call_aggregator_with_retry(client: OpenRouter, model: str, system_prompt: st
                     {"role": "user", "content": user_prompt},
                 ],
                 temperature=0,
-                max_tokens=2048,
+                max_tokens=max_tokens,
             )
-            raw_text = resp.choices[0].message.content or ""
+            choice = resp.choices[0]
+            raw_text = (choice.message.content or "").strip()
+            finish_reason = str(getattr(choice, "finish_reason", "") or "")
+            if not raw_text:
+                raise RuntimeError(f"empty completion (finish_reason={finish_reason or 'unknown'})")
             payload = coerce_agent_output(raw_text)
-            return payload, raw_text.strip()
+            return payload, raw_text, finish_reason
         except Exception as err:
+            last_err = err
             wait_time = min(2 ** attempt * 2 + 1, 30)
             print(f"  [Attempt {attempt+1}/{max_retries}] Error: {err}. Retrying in {wait_time}s...")
             time.sleep(wait_time)
-    print(f"  [FAILED after {max_retries} attempts]")
-    return {"predicted_emotion": "neutral", "confidence": 0.0, "council_reasoning": "Fallback on error"}, ""
+    raise AggregatorCallFailed(f"failed after {max_retries} attempts: {last_err}")
 
 
 def load_dataset_and_cache(subsample_csv: Path, cache_csv: Path) -> pd.DataFrame:
@@ -216,11 +271,26 @@ def load_dataset_and_cache(subsample_csv: Path, cache_csv: Path) -> pd.DataFrame
     return merged
 
 
-def execute_run(config_id: str, concurrency: int = 8, limit: int = None, force: bool = False):
+def execute_run(config_id: str, concurrency: int = 8, limit: int = None, force: bool = False, max_tokens: int = 2048, repair: bool = False):
     if config_id not in RUN_CONFIGS:
         raise ValueError(f"Unknown config_id: {config_id}. Choose from {list(RUN_CONFIGS.keys())}")
 
-    cfg = RUN_CONFIGS[config_id]
+    cfg = dict(RUN_CONFIGS[config_id])
+    if repair:
+        # Non-destructive repair: copy the existing log minus its failed rows (empty
+        # aggregator response = old silent neutral fallback) into <stem>_repaired.csv,
+        # then fill in only those rows. The original log is never modified.
+        src_csv = cfg["output_csv"]
+        if not src_csv.exists():
+            raise FileNotFoundError(f"--repair needs an existing log: {src_csv}")
+        repaired_csv = src_csv.with_name(src_csv.stem + "_repaired.csv")
+        if not repaired_csv.exists():
+            src_df = pd.read_csv(src_csv)
+            raw = src_df["raw_aggregator_response"].fillna("").astype(str).str.strip()
+            keep = src_df[raw != ""]
+            keep.to_csv(repaired_csv, index=False)
+            print(f"[repair] {len(src_df) - len(keep)} failed rows in {src_csv.name} will be re-run into {repaired_csv.name}")
+        cfg["output_csv"] = repaired_csv
     print("=" * 78)
     print(f"STARTING RUN [{config_id}]: {cfg['description']}")
     print(f"Model: {cfg['model']}")
@@ -246,6 +316,14 @@ def execute_run(config_id: str, concurrency: int = 8, limit: int = None, force: 
 
     output_csv = cfg["output_csv"]
     processed_keys = set()
+    failed_keys: list[str] = []
+
+    if output_csv.exists() and force:
+        # Previously --force appended duplicates and then kept the OLD row on dedupe,
+        # so it never actually re-ran anything. Move the old file aside instead.
+        backup = output_csv.with_name(f"{output_csv.stem}.bak_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv")
+        output_csv.rename(backup)
+        print(f"--force: moved existing output to {backup.name}")
 
     if output_csv.exists() and not force:
         try:
@@ -292,12 +370,20 @@ def execute_run(config_id: str, concurrency: int = 8, limit: int = None, force: 
             specialist_analysis_packet=specialist_packet_str,
         )
 
-        payload, raw_response = call_aggregator_with_retry(
-            client=client,
-            model=cfg["model"],
-            system_prompt=system_prompt,
-            user_prompt=user_prompt,
-        )
+        try:
+            payload, raw_response, finish_reason = call_aggregator_with_retry(
+                client=client,
+                model=cfg["model"],
+                system_prompt=system_prompt,
+                user_prompt=user_prompt,
+                max_tokens=max_tokens,
+            )
+        except AggregatorCallFailed as err:
+            # Do NOT write a row: the utterance stays unprocessed and is retried on the next run.
+            print(f"  [{config_id}] {key}: {err} -- not written, will retry on next run")
+            with progress_lock:
+                failed_keys.append(key)
+            return None
 
         pred_emotion = get_agent_label(payload)
         confidence = get_agent_confidence(payload)
@@ -326,6 +412,9 @@ def execute_run(config_id: str, concurrency: int = 8, limit: int = None, force: 
             "prior_context_changed_decision": payload.get("prior_context_changed_decision", False),
             "is_correct": int(pred_emotion == gold_emotion),
             "raw_aggregator_response": raw_response,
+            "parse_status": get_parse_status(raw_response),
+            "finish_reason": finish_reason,
+            "max_tokens": max_tokens,
             "dropped_agent": drop_agent or "none",
             "prompt_hash": prompt_hash,
             "model_name": cfg["model"],
@@ -369,17 +458,29 @@ def execute_run(config_id: str, concurrency: int = 8, limit: int = None, force: 
         ordered_df = sub_df[["match_key"]].merge(final_df, on="match_key", how="inner").drop(columns=["match_key"])
         ordered_df.to_csv(output_csv, index=False)
         print(f"[{config_id}] Final output verified & ordered: {len(ordered_df)} rows saved to {output_csv}")
+        if "parse_status" in ordered_df.columns:
+            print(f"[{config_id}] parse_status counts: {ordered_df['parse_status'].fillna('legacy').value_counts().to_dict()}")
+        missing = total_rows - len(ordered_df)
+        if missing:
+            print(f"[{config_id}] WARNING: {missing} utterances still missing ({len(failed_keys)} failed this run). "
+                  f"Re-run the same command to retry them.")
 
 
 def main():
     parser = argparse.ArgumentParser(description="Run MOSAIC Ablation Sprint")
-    parser.add_argument("--run-id", type=str, required=True, help="Run ID: A1, A2, B1, B2, C1, C2, C3, C4, C5, C6")
+    parser.add_argument("--run-id", type=str, required=True, help=f"Run ID: {', '.join(RUN_CONFIGS)}")
     parser.add_argument("--concurrency", type=int, default=8, help="Number of concurrent threads (default: 8)")
     parser.add_argument("--limit", type=int, default=None, help="Limit number of utterances (for smoke testing)")
-    parser.add_argument("--force", action="store_true", help="Force re-run and overwrite existing CSV")
+    parser.add_argument("--force", action="store_true", help="Re-run from scratch (existing CSV is moved to a .bak file)")
+    parser.add_argument("--max-tokens", type=int, default=2048, help="Aggregator max_tokens (default 2048, the value used for all logged runs)")
+    parser.add_argument("--repair", action="store_true",
+                        help="Re-run only rows whose aggregator call failed in the existing log; writes <stem>_repaired.csv, original untouched")
     args = parser.parse_args()
+    if args.force and args.repair:
+        parser.error("--force and --repair are mutually exclusive")
 
-    execute_run(args.run_id, concurrency=args.concurrency, limit=args.limit, force=args.force)
+    execute_run(args.run_id, concurrency=args.concurrency, limit=args.limit, force=args.force,
+                max_tokens=args.max_tokens, repair=args.repair)
 
 
 if __name__ == "__main__":

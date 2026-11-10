@@ -1,9 +1,13 @@
-pandas
-groq
-python-dotenv
-requests
-numpy
-openpyxl
-load_dotenv
-scikit-learn
-openrouter
+# Python 3.14 (tested with 3.14.5). Versions pinned to the environment the logged runs used.
+pandas==3.0.3
+numpy==2.5.0
+scikit-learn==1.9.0
+python-dotenv==1.2.2
+requests==2.34.2
+openpyxl==3.1.5
+tabulate==0.10.0
+ipykernel==7.3.0
+
+# LLM clients
+openrouter==1.0.14   # all current runs
+groq==1.5.0          # only needed to re-run the original Groq notebooks (llama-3.1-8b-instant, now deprecated)

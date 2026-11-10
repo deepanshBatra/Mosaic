@@ -146,7 +146,7 @@ def main():
     )
     args = parser.parse_args()
 
-    project_root = Path(__file__).resolve().parent
+    project_root = Path(__file__).resolve().parent.parent
     logs_dir = Path(args.logs_dir)
     if not logs_dir.is_absolute():
         logs_dir = project_root / logs_dir

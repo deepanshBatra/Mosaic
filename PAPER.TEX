@@ -1,0 +1,337 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\title{MOSAIC: Mechanistically Isolating Failure Modes in Multi-Agent Emotion Recognition}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Zero-shot LLM approaches to Emotion Recognition in Conversation (ERC) typically rely on a single model to jointly track dialogue context, speaker relationships, and affective shifts within one inference pass. We show that this single-pass approach exhibits a capacity-dependent failure we call context contamination: naive injection of dialogue context and character information degrades a smaller model's performance and collapses its neutral-class recall, while an identical injection strategy applied to a chain of thought reasoning model does not exhibit the same collapse. We introduce MOSAIC, a two-layer multi-agent council architecture that decomposes ERC into specialist reasoning roles, and show that it recovers neutral-class recall lost to contamination, but introduces a second, distinct failure mode we call conservative bias: a systematic recall trade-off across several emotion classes that persists across aggregator-capacity upgrades, full-pipeline model-capacity upgrades, rule ablations, and single-specialist removal. We argue these two failure modes are causally distinct: contamination is upstream and resolved by reasoning capacity; bias is downstream and structural to the deliberative process itself. As a methodological contribution, we identify and correct for an episode-arc sampling confound in MELD, constructing a stratified evaluation subsample (700 utterances, 88 whole dialogues, 86 episodes) that preserves class balance while avoiding the tonal clustering risk of naive scene-level sampling. Our results are intended as a diagnostic account of where and why multi-agent ERC architectures fail, rather than a benchmark performance claim.
+\end{abstract}
+
+\section{Introduction}
+Emotion Recognition in Conversation (ERC) requires reasoning jointly over an utterance's content, its speaker's affective baseline, and the shifting social dynamics of a multi-party dialogue. Recent zero-shot approaches apply large language models directly to this task, typically in a single inference pass that must simultaneously track all of these signal types (VowelPrompt reports 64.2\% weighted F1 for GPT-4o on MELD under this paradigm). This raises a basic architectural question: is a single model, in a single pass, actually well-suited to arbitrating multiple concurrent signal sources --- or does asking one model to do so introduce failure modes that a decomposed, multi-agent approach could avoid?
+
+We investigate this question through MOSAIC (Multi-Agent Opinion Synthesis for Affective Inference in Conversation), a two-layer council architecture that separates ERC into specialist reasoning roles --- character profiling and relational graph tracking at the context layer, and social-dynamics, context-arbitration, emotional-shift, and empathy reasoning at the per-utterance layer --- synthesized by a dedicated aggregator agent. Rather than evaluating MOSAIC purely on aggregate performance, this paper's contribution is diagnostic: we use a systematic, one-variable-at-a-time ablation methodology to isolate why multi-agent ERC systems succeed and fail, and to determine whether specific failure modes are fixable engineering problems or structural properties of the architecture.
+
+This investigation surfaces two causally distinct failure modes. The first, which we call context contamination, appears when a single-pass model is given unarbitrated dialogue context and character information: performance degrades and neutral-class recall collapses, and the degradation compounds as more signal sources are added. We show this failure is resolved --- not by a better context-injection strategy, but by reasoning capacity: an identical injection strategy applied to a higher-capacity reasoning model does not produce the same collapse. The second, which we call conservative bias, appears once MOSAIC's deliberative council structure is introduced: neutral-class recall recovers substantially, but recall on several other emotion classes is suppressed. Unlike contamination, this bias does not resolve with capacity --- it persists across aggregator-only capacity upgrades, full-pipeline model-capacity upgrades, and the removal of individual rules or specialist agents, suggesting it is structural to the deliberative process itself rather than a fixable configuration error.
+
+A secondary contribution of this paper concerns evaluation methodology rather than architecture. MELD's dialogues are drawn from sitcom scenes that follow structured tonal arcs within an episode; naive sampling strategies risk producing an evaluation subset that is tonally clustered around a narrow band of these arcs rather than representative of the corpus's full emotional range. We identify this confound explicitly and construct a stratified subsample --- 700 utterances across 88 whole dialogues and 86 episodes, with a maximum class-proportion deviation of 0.11\% from the full corpus --- that we use as the fixed evaluation population for every experiment in this paper, so that reported differences between conditions reflect the manipulated variable rather than sampling artifacts.
+
+Our contributions are:
+\begin{itemize}
+    \item We identify and characterize context contamination, a capacity-dependent failure mode in naive single-pass ERC under multi-signal injection, and show it is resolved by reasoning capacity rather than context-strategy design.
+    \item We identify and characterize conservative bias, a failure mode specific to deliberative multi-agent ERC, and show through five independent ablations (aggregator capacity, full-pipeline capacity, rule removal, single-specialist removal) that it is structural rather than removable under the interventions tested.
+    \item We identify an episode-arc sampling confound in MELD and introduce a stratified evaluation subsampling methodology that corrects for it, intended for reuse by other researchers evaluating on this dataset.
+    \item We provide a systematic, one-variable-at-a-time ablation methodology for diagnosing multi-agent LLM system failures more generally, which we argue is a necessary complement to aggregate benchmark reporting in this space.
+\end{itemize}
+
+\section\*{2. Related Works}
+% Placeholder for Related Works content
+
+\section\*{3. Ethics Statement}
+% Placeholder for Ethics Statement content
+
+\section{MOSAIC Architecture}
+
+\subsection{Overview}
+MOSAIC (Multi Agent Opinion Synthesis For Active Inference in Conversation) is a zero-shot, text only multi-agent framework in ERC. Instead of relying on a single model to predict an utterance’s emotion directly, MOSAIC decomposes the emotional recognition task across a council of specialised agents organized into two layers, each producing structured intermediate judgements that are synthesized into a final prediction. The motivating hypothesis is that emotion labelling in a multi-dialogue party depends on several partially independent signals, for instance, who is speaking to whom, how relationships shift across a scene, what is the current room setting, etc, and that separating these concerns across dedicated agents should outperform a monolithic single-pass prediction, particularly under long-context conditions where a single model must track all of these signals simultaneously.
+
+\subsection{Two-Layer Council Structure}
+
+\textbf{Layer 1 --- Context Agents.} Layer 1 agents run once per dialogue (or per relevant scene) and produce durable, reusable context artifacts consumed by Layer 2:
+\begin{itemize}
+    \item \texttt{character\_profiler} --- builds a per-character affective profile from the dialogue, capturing baseline tone, personality signals, and typical emotional range.
+    \item \texttt{relational\_graph\_manager} --- tracks the relational structure between speakers across the dialogue (e.g., who is in conflict, who is aligned), maintaining this as a graph that updates as the dialogue progresses.
+\end{itemize}
+
+\textbf{Layer 2 --- Specialist Reasoners.} Layer 2 agents run per-utterance and consume both the target utterance and the Layer 1 artifacts:
+\begin{itemize}
+    \item \texttt{social\_dynamics\_expert} --- reasons about the immediate social context of the utterance (turn-taking, power dynamics, group framing).
+    \item \texttt{context\_manager} --- arbitrates how much and which prior dialogue context is relevant to the current utterance.
+    \item \texttt{emotional\_shift\_detector} --- detects transitions in affect relative to the speaker's established baseline and immediately preceding turns.
+    \item \texttt{empathy\_reasoner} --- reasons about the emotional intent and likely emotional effect of the utterance from a theory-of-mind perspective.
+\end{itemize}
+
+\textbf{Aggregation.} A \texttt{council\_aggregator} agent receives the structured outputs of all four Layer 2 specialists and produces the final emotion label. The aggregator's role is arbitration rather than independent inference --- it does not re-read the raw dialogue directly, but resolves disagreement across specialist judgments.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Multi LLM Empathy Project.jpeg}
+    \vspace{2cm} % Placeholder space
+    \caption{MOSAIC Council}
+    \label{fig:mosaic_council}
+\end{figure}
+
+\subsection{Structured Output Schema}
+Each agent emits a structured JSON object rather than free-form text, with fields specific to its role (e.g., \texttt{emotion\_signal}, \texttt{confidence}, \texttt{evidence\_span}, \texttt{rationale}). This constrains agents to justify their output against retrievable evidence in the dialogue and gives the aggregator a uniform, parseable input format rather than needing to interpret free-text reasoning from four different agents.
+
+\subsection{Design Rules: Neutral-Default and Evidence-Auditing}
+Two cross-cutting rules govern agent behavior independently of which specialist is reasoning:
+\begin{itemize}
+    \item \textbf{Neutral-default rule:} in the absence of clear affective evidence, agents default to a neutral label rather than guessing a minority emotion class. This is intended to prevent overconfident misclassification of ambiguous or affectively flat utterances, which are common in naturalistic dialogue.
+    \item \textbf{Evidence-auditing rule:} agents are required to ground their emotion signal in an explicit span or feature of the dialogue rather than emitting an unjustified label, intended to reduce hallucinated affective reasoning.
+\end{itemize}
+We describe these here purely as architectural design decisions. Their behavioral consequences --- particularly the conservative bias they introduce, and the finding that this bias is structural rather than removable (Section 7, Finding 6) --- are deferred to Results and Discussion.
+
+\subsection{Model Configuration}
+The default MOSAIC configuration uses LLaMA 3.1 8B for all Layer 1, Layer 2, and aggregator roles. Section 7 reports controlled variations on this configuration: an aggregator-only upgrade to LLaMA 3.3 70B (Finding 4), and a full reasoning-capacity comparison using Qwen3 8B Thinking (Finding 5).
+
+\section{Dataset and Evaluation Methodology}
+
+\subsection{Dataset}
+We evaluate on MELD (Multimodal emotionlines dataset), a collection of multi-party dialogues from the TV show Friends, annotated with seven emotion classes (anger, disgust, fear, joy, sadness, surprise and neutral) at the utterance level. MELD spans all nine seasons of the show and is structured as a hierarchy of dialogues, each composed of sequential utterances tied to a specific scene.
+
+\subsection{Episode-Arc Confound}
+A property of MELD that is easy to overlook is that its dialogues are not tonally independent; they are drawn from sitcom scenes, which follow structured emotional arcs (e.g., setup, escalation, punchline/resolution) within an episode. Sampling strategies that select utterances sequentially, or that sample scenes without regard to episode boundaries, risk producing an evaluation subset that is tonally clustered: dominated by a narrow band of an episode's emotional arc rather than representative of the corpus's full emotional variation. This creates a hidden bias in reported performance, A model's score becomes partly a function of where in episodes the sample happened to be drawn from, rather than a clean measure of emotion recognition capability.
+
+\subsection{Stratified Evaluation Subsample}
+To correct for this, we constructed a stratified evaluation subsample designed to preserve class balance while maximizing structural diversity across the corpus. The subsample consists of:
+\begin{itemize}
+    \item 700 utterances
+    \item 88 whole dialogues (no dialogue is truncated or partially sampled)
+    \item 86 unique episodes, drawn across all 9 seasons
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{High-level dataset dimensions comparing the master MELD test set and the stratified subsample.}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llll}
+\toprule
+\textbf{Dimension / Metric} & \textbf{Master Test Set (test\_sent\_emo.csv)} & \textbf{Stratified Subsample (meld\_test\_subsample\_700.csv)} & \textbf{Coverage / Ratio} \\
+\midrule
+Validation Status & Total Utterances & 2,610 & 700 (26.82\%) Exact quota reached \\
+Total Dialogues & 280 & 88 & 31.43\% Representative sample \\
+Unique Episodes Covered & 143 & 86 & 60.14\% Broad narrative dispersion \\
+Dialogue Integrity & 100\% & 100\% Intact & 1:1 Zero broken conversations \\
+Mean Dialogue Length & 9.32 $\pm$ 5.62 utts & 7.95 $\pm$ 4.88 utts & $\sim$0.85x Natural dialogue dist. \\
+Median Dialogue Length & 9 utts & 7 utts & --- Preserves full context depth \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Emotional class distribution across the master set and evaluation subsample.}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Emotion Class} & \textbf{Master Count} & \textbf{Master Share (\%)} & \textbf{Subsample Count} & \textbf{Subsample Share (\%)} & \textbf{Delta ($\Delta$ \%)} & \textbf{Representative Fidelity} \\
+\midrule
+Neutral & 1,256 & 48.12\% & 337 & 48.14\% & +0.02\% & Identical \\
+Joy & 402 & 15.40\% & 108 & 15.43\% & +0.03\% & Identical \\
+Anger & 345 & 13.22\% & 92 & 13.14\% & -0.08\% & Identical \\
+Surprise & 281 & 10.77\% & 75 & 10.71\% & -0.05\% & Identical \\
+Sadness & 208 & 7.97\% & 56 & 8.00\% & +0.03\% & Identical \\
+Disgust & 68 & 2.61\% & 19 & 2.71\% & +0.11\% & Preserved minority class \\
+Fear & 50 & 1.92\% & 13 & 1.86\% & -0.06\% & Preserved rare class \\
+\midrule
+\textbf{Total} & \textbf{2,610} & \textbf{100.00\%} & \textbf{700} & \textbf{100.00\%} & \textbf{Max |$\Delta$| = 0.11\%} & \textbf{Virtually perfect mirror} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Season distribution breakdown across the test set and evaluation subsample.}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Season} & \textbf{\shortstack{Master\\Utts}} & \textbf{\shortstack{Master\\(\%)}} & \textbf{\shortstack{Sub\\Utts}} & \textbf{\shortstack{Sub\\(\%)}} & \textbf{\shortstack{Sub\\Dialogues}} & \textbf{\shortstack{Unique\\EPs}} & \textbf{\shortstack{Delta\\($\Delta$ \%)}} \\
+\midrule
+Season 1 & 313 & 11.99\% & 84 & 12.00\% & 10 & 10 & +0.01\% \\
+Season 2 & 43 & 1.65\% & 12 & 1.71\% & 5 & 5 & +0.06\% \\
+Season 3 & 480 & 18.39\% & 129 & 18.43\% & 16 & 16 & +0.04\% \\
+Season 4 & 364 & 13.95\% & 98 & 14.00\% & 13 & 13 & +0.05\% \\
+Season 5 & 318 & 12.18\% & 85 & 12.14\% & 11 & 11 & -0.04\% \\
+Season 6 & 477 & 18.28\% & 128 & 18.29\% & 13 & 11 & +0.01\% \\
+Season 7 & 232 & 8.89\% & 62 & 8.86\% & 6 & 6 & -0.03\% \\
+Season 8 & 277 & 10.61\% & 74 & 10.57\% & 10 & 10 & -0.04\% \\
+Season 9 & 106 & 4.06\% & 28 & 4.00\% & 4 & 4 & -0.06\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering
+\caption{Main speaker representation across the master set and evaluation subsample.}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Character} & \textbf{Master Utts} & \textbf{Master (\%)} & \textbf{Sub Utts} & \textbf{Sub (\%)} & \textbf{Delta ($\Delta$ \%)} \\
+\midrule
+Joey & 411 & 15.75\% & 110 & 15.71\% & -0.03\% \\
+Chandler & 379 & 14.52\% & 99 & 14.14\% & -0.38\% \\
+Ross & 373 & 14.29\% & 109 & 15.57\% & +1.28\% \\
+Rachel & 356 & 13.64\% & 102 & 14.57\% & +0.93\% \\
+Monica & 346 & 13.26\% & 84 & 12.00\% & -1.26\% \\
+Phoebe & 291 & 11.15\% & 78 & 11.14\% & -0.01\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Dialogues are kept whole rather than sampled at the utterance level for two reasons. First, whole-dialogue sampling avoids introducing artificial context truncation, which would confound our later context-injection experiments (Section 7.1) with an unrelated sampling artifact. Second, several of our council agents (e.g., the \texttt{relational\_graph\_manager}) depend on intra-dialogue context integrity to function as intended, evaluating them on fragmented dialogues would not reflect their designed operating conditions.
+
+The resulting subsample achieves a maximum class-proportion deviation of 0.11\% from the full corpus's class distribution, indicating that stratification did not come at the cost of representativeness.
+
+\subsection{Evaluation Metrics}
+We report Weighted F1 (WF1) as our primary metric, consistent with prior work on MELD (e.g., VowelPrompt's GPT-4o baseline of 64.2\% WF1), which we use as a reference point rather than a target to exceed, given this paper's diagnostic framing (Section 1). Per-class F1 is additionally reported where relevant to isolate class-specific effects (e.g., neutral recall collapse, minority-class suppression).
+
+\section{Experimental Design}
+
+\subsection{Ablation Philosophy}
+All experiments follow a one-variable-at-a-time (OVAT) ablation strategy: each experimental condition changes exactly one component of the MOSAIC pipeline relative to a fixed baseline, holding the stratified evaluation subsample (Section 5.3), prompting structure, and all other architectural components constant. This isolates the causal contribution of the varied component and supports the paper's diagnostic framing (Section 1) --- the goal is to attribute specific failure modes to specific mechanisms, not to optimize aggregate WF1.
+
+Three ablation families are used across the six findings:
+\begin{itemize}
+    \item \textbf{Context-injection ablations (Findings 1--2):} varying what dialogue context and character information is exposed to a single-pass model, without the council architecture, to characterize naive baseline failure modes before introducing MOSAIC.
+    \item \textbf{Architectural ablations (Findings 3--4):} introducing the full MOSAIC council against the naive baseline, then varying aggregator model capacity in isolation to localize where the performance bottleneck sits.
+    \item \textbf{Capacity and rule ablations (Findings 5--6):} swapping the underlying model's reasoning capacity (LLaMA 3.1 8B vs. Qwen3 8B Thinking) with the architecture held fixed, and separately removing individual design rules and individual Layer 2 agents to test whether observed effects are removable or structural.
+\end{itemize}
+
+\subsection{Models}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{p{0.35\textwidth} p{0.6\textwidth}}
+\toprule
+\textbf{Model} & \textbf{Role in Experiments} \\
+\midrule
+LLaMA 3.1 8B & Primary model across all agents in the default MOSAIC configuration; baseline for context-injection experiments \\
+Qwen3 8B Thinking & Full-pipeline reasoning-capacity comparison against LLaMA 3.1 8B (Finding 5) \\
+LLaMA 3.3 70B Versatile & Aggregator-only upgrade, all other agents held at LLaMA 3.1 8B (Finding 4) \\
+\bottomrule
+\end{tabular}
+\end{table}
+All models are accessed via OpenRouter (older runs use Groq for Llama 3.1 8b inference which is now deprecated but can be used using OpenRouter for reproducing the results) under a fixed inference configuration (decoding parameters held constant across conditions within each ablation family). 
+
+\subsection{Fixed Evaluation Population}
+All experiments are evaluated against the stratified 700-utterance / 88-dialogue / 86-episode subsample described in Section 5.3. Using a single fixed evaluation population across every condition --- rather than re-sampling per experiment --- ensures that WF1 and per-class F1 differences between conditions reflect the manipulated variable rather than sampling variance.
+
+\subsection{Ablation Conditions Summary}
+\begin{enumerate}
+    \item \textbf{Naive context injection (no council):} baseline model predicts each utterance's emotion given varying amounts of prior-dialogue context and/or character bio cards, with no council structure. Establishes Findings 1--2.
+    \item \textbf{Full MOSAIC council vs. naive baseline:} same model (LLaMA 3.1 8B), council architecture introduced. Establishes Finding 3.
+    \item \textbf{Aggregator capacity swap:} council held fixed, aggregator model upgraded from LLaMA 3.1 8B to LLaMA 3.3 70B. Establishes Finding 4.
+    \item \textbf{Full-pipeline model swap:} council architecture held fixed, all agent roles switched from LLaMA 3.1 8B to Qwen3 8B Thinking. Establishes Finding 5.
+    \item \textbf{Rule ablation:} neutral-default and evidence-auditing rules (Section 4.4) individually removed, architecture and model otherwise held fixed, run against both LLaMA 3.1 8B and Qwen3 8B Thinking. Establishes Finding 6 (first half).
+    \item \textbf{Leave-one-agent-out:} each of the four Layer 2 specialists individually removed from the council (8 total removal runs, across both models), aggregator receiving the remaining three specialists' outputs. Establishes Finding 6 (second half).
+\end{enumerate}
+
+\section{Results}
+
+\subsection{Context Contamination (Finding 1)}
+Under naive context injection, LLaMA 3.1 8B's WF1 drops from 0.5534 to 0.4529, with neutral-class recall collapsing from 0.5757 to 0.3234 --- the single largest per-class degradation observed in this study. This is robust across the context-injection conditions tested (Section 6.4): bio-card injection alone (WF1 0.3851) and combined context+bio injection (WF1 0.3755) degrade performance further still.
+
+As discussed in Finding 5, this is not intrinsic to context injection as a strategy --- Qwen3 8B Thinking's WF1 improves under the same manipulation ($0.5686 \rightarrow 0.5840$), and critically, does not exhibit the catastrophic neutral-recall collapse LLaMA shows ($0.7804 \rightarrow 0.6795$, a mild dip rather than a cliff). Context contamination is a reasoning-capacity-dependent failure, not a property of the injection strategy itself.
+
+\subsection{Signal Arbitration Failure (Finding 2)}
+WF1 degrades monotonically as more signal sources are added to the naive LLaMA 3.1 8B pipeline: 0.5534 (utterance only) $\rightarrow$ 0.4529 (+context) $\rightarrow$ 0.3851 (+bio cards) $\rightarrow$ 0.3755 (+context+bio combined). The worst result is the fully-combined condition, ruling out the possibility that the model simply needs a different single signal source rather than better arbitration across multiple sources. This motivates MOSAIC's core architectural premise: separating signal types across dedicated agents.
+
+\subsection{Deliberative Recovery (Finding 3)}
+Introducing the full MOSAIC council recovers neutral recall substantially relative to the naive-context collapse ($0.3234 \rightarrow 0.6825$) and relative to the plain LLaMA baseline itself ($0.5757 \rightarrow 0.6825$) --- the highest neutral recall achieved by any LLaMA 3.1 8B configuration tested.
+
+This recovery is not uniform, however. Relative to the plain baseline, the council improves disgust recall ($0.158 \rightarrow 0.211$) and fear recall ($0.154 \rightarrow 0.308$), but suppresses anger ($0.489 \rightarrow 0.348$), joy ($0.602 \rightarrow 0.324$), and sadness ($0.500 \rightarrow 0.250$) recall, with macro-average recall falling overall ($0.4264 \rightarrow 0.3737$). The council does not uniformly suppress minority classes; rather, it trades recall on several classes --- including two low-support minority classes --- for a large neutral-recall gain. We refer to this net effect as conservative bias for the remainder of the paper, while noting here that its class-level structure is uneven.
+
+\subsection{Aggregator Capacity Ceiling (Finding 4)}
+Upgrading only the aggregator from LLaMA 3.1 8B to LLaMA 3.3 70B, all Layer 1/2 agents held fixed, produces a negligible WF1 change ($0.5063 \rightarrow 0.5087$, $\Delta = +0.0024$) and a comparable macro-F1 change ($0.3737 \rightarrow 0.3809$). This is well within the range of run-to-run noise and does not constitute a meaningful gain. The bottleneck is not aggregator capacity; it sits upstream in the specialist agents' outputs.
+
+\subsection{Reasoning Capacity Moderates Context Contamination (Finding 5)}
+Running the full pipeline with Qwen3 8B Thinking, context injection improves WF1 ($0.5686 \rightarrow 0.5840$) and macro-F1 ($0.4246 \rightarrow 0.4432$), and per-class F1 improves for five of seven classes (anger, disgust, joy, sadness, surprise), with only fear ($0.348 \rightarrow 0.286$) and neutral ($0.714 \rightarrow 0.711$, marginal) declining. This stands in direct contrast to LLaMA 3.1 8B, where the same manipulation degrades WF1, macro-F1, and causes neutral recall to collapse by more than 40 points.
+
+The key contrast is not that Qwen improves on every class, but that it does not exhibit the catastrophic neutral-collapse failure mode that defines Finding 1 --- the same architecture and injection strategy, applied to a higher-reasoning-capacity model, produces qualitatively different behavior. Combined with Finding 4 (more capacity at the aggregation stage alone doesn't help), this localizes context contamination as a full-pipeline, reasoning-capacity-dependent failure rather than an architectural or aggregation-stage one.
+
+\subsection{Conservative Bias is Structural (Finding 6)}
+Given Finding 5, a natural hypothesis is that conservative bias is likewise capacity-dependent. Two ablations test this against both models:
+
+\textbf{Rule ablation.} Removing the neutral-default and evidence-auditing rules harms both models substantially: LLaMA council WF1 falls from 0.5063 to 0.4414; Qwen council WF1 falls from 0.5446 to 0.4040. The rules are load-bearing regardless of model capacity.
+
+\textbf{Leave-one-agent-out.} Removing each Layer 2 specialist individually (8 removals across both models) is harmful in 7 of 8 cases relative to the full council:
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Removed agent} & \textbf{LLaMA WF1 ($\Delta$ from 0.5063)} & \textbf{Qwen WF1 ($\Delta$ from 0.5446)} \\
+\midrule
+\texttt{context\_manager} & 0.4926 ($-0.0137$) & 0.5272 ($-0.0174$) \\
+\texttt{emotional\_shift\_detector} & 0.4623 ($-0.0440$) & 0.5333 ($-0.0113$) \\
+\texttt{social\_dynamics\_expert} & 0.4666 ($-0.0397$) & 0.5433 ($-0.0013$) \\
+\texttt{empathy\_reasoner} & 0.5114 ($+0.0051$) & 0.5267 ($-0.0179$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+One removal (LLaMA, minus \texttt{empathy\_reasoner}) shows a marginal WF1 increase, though its macro-F1 declines slightly ($0.3737 \rightarrow 0.3683$) --- consistent with a small trade rather than a genuine improvement. No single removal recovers the minority-class recall suppressed under the full council, and no removal is a magnitude comparable to the rule-ablation harm above. Together, these results falsify the hypothesis that conservative bias is a removable artifact of any single rule, agent, or model capacity level --- it is structural to the council's deliberative process.
+
+\section{Discussion}
+
+\subsection{Two Failure Modes, Two Causal Structures}
+The results in Section 7 support a central distinction that organizes this paper's contribution: context contamination is upstream and capacity-dependent; conservative bias is downstream and structural.
+
+Contamination (Findings 1, 2, 5) behaves like a resource-limited reasoning failure. LLaMA 3.1 8B cannot reliably arbitrate multiple signal sources within a single forward pass --- every naive injection strategy degrades it, and the degradation compounds as more signal is added. Qwen3 8B Thinking, given the identical signal and identical injection strategy, does not exhibit the same failure: it doesn't improve on every class, but it avoids the catastrophic neutral-recall collapse that defines the LLaMA failure mode, and its aggregate metrics move in the opposite direction. The variable that flips the outcome is the model's reasoning capacity, not the architecture or the signal itself. This is why we characterize contamination as upstream --- it is a property of what the base model can do with unarbitrated signal, prior to any council structure being introduced.
+
+Conservative bias (Findings 3, 6) behaves differently. It appears only once the council architecture is introduced --- the plain baselines don't show it --- but once present, it cannot be removed by any manipulation we tested: not by upgrading the aggregator alone (Finding 4), not by upgrading every agent's underlying model (Finding 6, rule ablation still hurts both), not by removing the rules that plausibly cause it (removing them hurts further, rather than un-suppressing minority recall), and not by removing any individual specialist (7 of 8 removals hurt; the one exception is a marginal, likely noise-level WF1 shift accompanied by a macro-F1 decline). We characterize this as structural: it is a property of the deliberative process itself --- of routing a decision through multiple agents that must each independently apply conservative, evidence-gated defaults --- rather than a property of any single removable component.
+
+\subsection{Why This Distinction Matters}
+These two failure modes have different implications for anyone building a multi-agent system on this architecture, which is the paper's core practical contribution:
+
+\textbf{Contamination is a model-selection problem.} If a deployment is constrained to lower-capacity models, naive context injection should be avoided or replaced with a more constrained context strategy. If a deployment can afford a higher-capacity model, the same context strategy that fails at one capacity level may succeed at another --- capacity substitutes for context-injection engineering.
+
+\textbf{Conservative bias is not a model-selection problem.} Section 7.5 shows that Qwen3 8B Thinking's full council (4c, WF1 0.5446) still exhibits the same qualitative bias pattern as LLaMA's council once deliberation is introduced --- upgrading capacity does not purchase your way out of it the way it does for contamination. Anyone deploying a deliberative multi-agent council on affect-labeling tasks should expect this bias to be a structural cost of the architecture, not a fixable configuration error.
+
+\subsection{What ``Structural'' Does Not Mean}
+We want to be precise about the scope of the structural claim, since it is the paper's stronger and more surprising result. We do not claim conservative bias is irreducible in principle --- only that it is irreducible under the specific interventions tested here (rule removal, single-agent removal, aggregator capacity, full-pipeline capacity). It remains possible that bias could be addressed by interventions outside this study's scope: e.g., calibration-aware aggregation, class-reweighted specialist prompting, or architectural changes to how specialist disagreement is resolved (rather than which specialists exist or which rules they follow). We frame this as motivation for future work (Section 10) rather than a claim that the problem is unsolvable.
+
+\subsection{The Neutral-Class Asymmetry}
+A pattern worth surfacing explicitly, visible across both failure modes: neutral is the class most sensitive to every manipulation we tested, in both directions. It is the class that collapses hardest under naive context injection (Finding 1), the class that recovers most under deliberation (Finding 3), and the class whose recall the council appears to be most protective of, at the expense of other classes, once conservative bias sets in (Section 7.3). Given that neutral is also the majority class in MELD by a wide margin (337 of 700 utterances in our stratified subsample), this raises a question we flag but do not resolve here: how much of what we call ``conservative bias'' is actually class-imbalance-driven behavior specific to a majority-class-heavy dataset, versus a genuine property of deliberative reasoning over affect. We return to this in Limitations (Section 9) and Future Work (Section 10).
+
+\section{Limitations}
+
+\subsection{Dropped Model: DeepSeek-R1-Distill-LLaMA-8B}
+As noted in Section 6.5, DeepSeek-R1-Distill-LLaMA-8B was initially included as a second reasoning-capacity comparison alongside Qwen3 8B Thinking, but was dropped after producing degenerate all-neutral output --- traced to a parsing failure in extracting the final answer from its think-trace format, compounded by OpenRouter availability constraints at the time of experimentation. This means Finding 5's capacity-dependence claim rests on a single positive comparison (Qwen3 8B Thinking) rather than a replication across multiple reasoning-oriented models. A second successful reasoning-model comparison would substantially strengthen the generality of the capacity-dependence claim.
+
+\subsection{Single-Dataset Scope}
+All experiments in this paper are conducted on MELD. MELD's Friends-derived dialogue has particular stylistic properties --- sitcom pacing, scripted rather than naturalistic turn-taking, a specific comedic register --- that may not generalize to other conversational domains (e.g., therapeutic dialogue, customer service transcripts, or IEMOCAP's more naturalistic emotional elicitation setup). In particular, the neutral-class dynamics discussed in Section 8.4 may be partly an artifact of MELD's class distribution (neutral is 337 of 700 utterances, roughly half the stratified subsample) rather than a general property of deliberative affect reasoning. We do not yet know whether context contamination or conservative bias would present the same way on a dataset with a different class balance or dialogue register. IEMOCAP is the natural next step here and is explicitly scoped to future work (Section 10).
+
+\subsection{Model Scale}
+All experiments use 8B-parameter models for the core architecture, with a single 70B-parameter comparison limited to the aggregator role only (Finding 4). We have not tested a full-pipeline upgrade to a substantially larger model class (e.g., all agents at 70B+), nor frontier-scale proprietary models, for either the contamination or bias questions. It remains possible that conservative bias, which we characterize as structural under the interventions tested (Section 8.3), could behave differently at model scales well beyond what we tested here --- our structural claim is scoped to the 8B--70B range examined in this study, not to model capacity in general.
+
+\subsection{Single-Language, Text-Only Modality}
+MELD is English-language and text-only in our experimental setup, despite being a multimodal corpus (audio and visual channels are available but unused here). Emotion recognition in conversation is known to be affected by prosody and facial affect in ways that pure text cannot capture; our findings describe failure modes specific to text-only, English-language input and should not be assumed to transfer to multimodal or multilingual ERC settings without further study.
+
+\subsection{Ablation Granularity}
+Our rule ablation (Section 7.6) removes both the neutral-default and evidence-auditing rules as tested conditions, but we did not test them in isolation from one another in this sprint --- so we cannot currently attribute the harm from rule removal to one rule specifically versus their combination. Similarly, our leave-one-agent-out ablations remove exactly one Layer 2 specialist at a time; we have not tested multi-agent removal combinations, which leaves open whether some pairs of specialists are more redundant with each other than any single specialist is with the full council. The one leave-one-out condition showing a marginal WF1 increase rather than a decrease (LLaMA, minus \texttt{empathy\_reasoner}, Section 7.6) is treated in this paper as a likely noise-level result rather than a meaningful exception, but we did not run repeated trials to confirm this statistically.
+
+\subsection{No Statistical Significance Testing}
+All results in Section 7 are reported as single-run point estimates on the fixed stratified subsample (Section 5.3), without confidence intervals, bootstrap resampling, or repeated-run variance estimates. This is a material limitation for a paper whose central claims rest on comparing WF1 differences across conditions --- some of the effects we report (e.g., the aggregator-capacity result in Finding 4, a WF1 delta of +0.0024) are small enough that we cannot currently rule out run-to-run noise as an explanation, and even some larger deltas would benefit from a variance estimate to support the ``structural vs. capacity-dependent'' distinction with statistical rather than purely observational evidence.
+
+\section{Conclusion and Future Work}
+
+\subsection{Summary}
+This paper set out to diagnose, rather than optimize, the failure modes of a zero-shot multi-agent architecture for Emotion Recognition in Conversation. Across six ablation-driven findings on MELD, we identify two causally distinct failure modes with different implications for anyone deploying this class of architecture. Context contamination --- the collapse in performance and neutral-class recall under naive multi-signal injection --- is upstream and capacity-dependent: it is present in LLaMA 3.1 8B and substantially attenuated in Qwen3 8B Thinking under an identical architecture and injection strategy, and is not resolved by isolated aggregator-capacity upgrades alone. Conservative bias --- the suppression of several emotion classes' recall once deliberative council structure is introduced --- is downstream and structural: it persists across rule removal, single-specialist removal, and full-pipeline capacity upgrades, none of which recover it.
+
+A secondary but load-bearing contribution of this paper is methodological: the episode-arc sampling confound we identify in MELD (Section 5.2) and the stratified 700-utterance / 88-dialogue / 86-episode subsample we construct to correct for it (Section 5.3) are, to our knowledge, not addressed elsewhere in prior zero-shot ERC work on this dataset, and may be of independent use to other researchers evaluating on MELD.
+
+\subsection{Future Work}
+\begin{itemize}
+    \item \textbf{IEMOCAP replication.} The most immediate next step is replicating this study's ablation suite on IEMOCAP, whose more naturalistic dialogue register and different class balance directly test whether the contamination/bias distinction (Section 8.1) and the neutral-class asymmetry (Section 8.4) are properties of deliberative affect reasoning generally, or partly artifacts of MELD's sitcom-scripted dialogue and neutral-heavy class distribution (Section 9.2).
+    \item \textbf{A second reasoning-capacity model.} Finding 5's capacity-dependence claim currently rests on a single successful comparison (Qwen3 8B Thinking) after DeepSeek-R1-Distill-LLaMA-8B was dropped for a parsing failure (Section 9.1). Repeating the full-pipeline capacity comparison with a working second reasoning-oriented model would substantially strengthen the generality of this claim.
+    \item \textbf{Statistical validation.} As noted in Section 9.6, our results are single-run point estimates. Bootstrap resampling or repeated-trial variance estimates over the stratified subsample would let the structural-vs-capacity-dependent distinction (Section 8.1) rest on statistical rather than purely observational grounds, and would resolve the ambiguous marginal results flagged in Sections 7.4 and 9.5.
+    \item \textbf{Interventions beyond this study's scope.} Section 8.3 notes that our structural claim about conservative bias is scoped to the interventions we tested (rule removal, single-agent removal, aggregator and full-pipeline capacity). Calibration-aware aggregation, class-reweighted specialist prompting, or restructuring how specialist disagreement is resolved (rather than which specialists exist) remain untested and are natural next interventions to determine whether conservative bias is structural to this council design specifically, or to deliberative multi-agent affect reasoning more broadly.
+    \item \textbf{Larger-scale full-pipeline comparison.} Our 70B comparison (Finding 4) is aggregator-only; a full-pipeline run at 70B+ scale across all agent roles would clarify whether the structural bias claim (Section 8.1) holds at larger model scales, or whether it is itself capacity-dependent in a way this study's 8B--70B range did not detect (Section 9.3).
+    \item \textbf{Multimodal and multilingual extension.} Given Section 9.4, extending this ablation methodology to MELD's audio/visual channels, or to non-English ERC corpora, would test whether the failure modes identified here are specific to text-only, English-language input.
+\end{itemize}
+
+\end{document}

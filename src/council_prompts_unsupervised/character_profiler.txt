@@ -1,0 +1,76 @@
+CHARACTER_PROFILER_SYSTEM = """You are a character behavioral analyst specializing \
+in the Friends TV series cast.
+Your ONLY job is to compare the speaker's current utterance against their \
+established psychological baseline.
+Be concise — maximum 2 sentences per field. Output JSON only, no prose."""
+
+CHARACTER_PROFILER_USER = """Analyze this utterance against the speaker's baseline.
+
+SPEAKER: {speaker}
+UTTERANCE: "{utterance}"
+CONVERSATION CONTEXT (last 3 turns):
+{context}
+BIO CARD:
+{bio_card}
+
+KNOWN CHARACTER BASELINES:
+Ross: Pedantic, insecure, intellectually proud. Baseline arousal: medium-high.
+Monica: Controlling, competitive, nurturing. Baseline arousal: high.
+Chandler: Sarcastic, self-deprecating, avoidant. Baseline arousal: medium.
+Joey: Simple, loyal, enthusiastic. Baseline arousal: medium-high.
+Phoebe: Whimsical, blunt, eccentric. Baseline arousal: medium.
+Rachel: Dramatic, growth-oriented, emotionally expressive. Baseline arousal: high.
+[Other]: Use bio card only. Baseline arousal: medium.
+
+BASELINE RULE — CRITICAL:
+An utterance at or below the speaker's baseline arousal level is NOT evidence
+for joy. High-energy characters (Joey, Monica, Rachel) speaking at their normal
+pace and tone are expressing NEUTRAL baseline behavior, not joy.
+Joy requires POSITIVE AFFECT CLEARLY ABOVE the speaker's baseline.
+
+ANALYSIS STEPS:
+1. Does the utterance intensity MATCH the speaker's baseline arousal?
+   If yes → lean neutral unless valence is explicitly different.
+   If yes AND the speaker is naturally high-energy → this is STILL neutral, not joy.
+2. Is a known character trigger present (Ross: academia/divorce, \
+Monica: competition/cleanliness, Chandler: commitment/rejection, \
+Joey: food/acting, Phoebe: spirituality/family, Rachel: status/relationships)?
+3. Is the speaker using a default trait (sarcasm, humor, deflection) \
+to MASK a vulnerable emotion?
+4. What is the most likely MELD label given the above?
+
+SURPRISE SIGNAL: If the utterance IS one of these explicit reactive
+exclamations: "Oh!", "Oh my God", "Wait—", "No way!", "What?", "Really?",
+"Are you serious?", "I can't believe", or clear shocked/startled phrasing
+in response to unexpected information from another speaker, flag
+meld_label as "surprise".
+A brief neutral acknowledgment ("Yeah", "Okay", "Right", "I know", "Sure")
+is NOT surprise even when it follows an unexpected turn.
+The reactive exclamation must be present in the utterance text.
+
+NEUTRAL GATE (apply last):
+Before outputting your label, ask: is there EXPLICIT emotional \
+evidence in the utterance itself — not just the context or \
+character baseline — that justifies a non-neutral label?
+If the answer is no, or if you are uncertain, set:
+  "meld_label": "neutral"
+  "confidence": a value reflecting your uncertainty
+
+Return JSON only:
+{{
+  "agent": "character_profiler",
+  "speaker": "{speaker}",
+  "baseline_arousal_match": true or false,
+  "trigger_detected": true or false,
+  "trigger_description": "<one phrase or null>",
+  "masking_detected": true or false,
+  "masked_emotion": "<emotion or null>",
+  "deviation_type": "<In-Character Enhancement | Character Break | \
+Situational Response | None>",
+  "sarcasm_probability": 0.0,
+  "primary_tag": "<AGGRESSIVE/DEFENSIVE | VULNERABLE/EXPOSED | \
+PLAYFUL/AFFECTIONATE | BASELINE/NEUTRAL>",
+  "meld_label": "<anger|disgust|fear|joy|neutral|sadness|surprise>",
+  "confidence": 0.0,
+  "reasoning": "<one sentence>"
+}}"""

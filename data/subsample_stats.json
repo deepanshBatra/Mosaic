@@ -1,0 +1,278 @@
+{
+  "metadata": {
+    "target_utterances": 700,
+    "actual_utterances": 700,
+    "total_dialogues": 88,
+    "total_episodes": 86,
+    "seed": 101,
+    "annealing_iterations": 250000
+  },
+  "season_distribution": {
+    "Season_1": {
+      "subsample_utterances": 84,
+      "target_utterances": 84,
+      "full_utterances": 313,
+      "subsample_pct": 12.0,
+      "full_pct": 11.99,
+      "dialogue_count": 10,
+      "episode_count": 10
+    },
+    "Season_2": {
+      "subsample_utterances": 12,
+      "target_utterances": 12,
+      "full_utterances": 43,
+      "subsample_pct": 1.71,
+      "full_pct": 1.65,
+      "dialogue_count": 5,
+      "episode_count": 5
+    },
+    "Season_3": {
+      "subsample_utterances": 129,
+      "target_utterances": 129,
+      "full_utterances": 480,
+      "subsample_pct": 18.43,
+      "full_pct": 18.39,
+      "dialogue_count": 16,
+      "episode_count": 16
+    },
+    "Season_4": {
+      "subsample_utterances": 98,
+      "target_utterances": 98,
+      "full_utterances": 364,
+      "subsample_pct": 14.0,
+      "full_pct": 13.95,
+      "dialogue_count": 13,
+      "episode_count": 13
+    },
+    "Season_5": {
+      "subsample_utterances": 85,
+      "target_utterances": 85,
+      "full_utterances": 318,
+      "subsample_pct": 12.14,
+      "full_pct": 12.18,
+      "dialogue_count": 11,
+      "episode_count": 11
+    },
+    "Season_6": {
+      "subsample_utterances": 128,
+      "target_utterances": 128,
+      "full_utterances": 477,
+      "subsample_pct": 18.29,
+      "full_pct": 18.28,
+      "dialogue_count": 13,
+      "episode_count": 11
+    },
+    "Season_7": {
+      "subsample_utterances": 62,
+      "target_utterances": 62,
+      "full_utterances": 232,
+      "subsample_pct": 8.86,
+      "full_pct": 8.89,
+      "dialogue_count": 6,
+      "episode_count": 6
+    },
+    "Season_8": {
+      "subsample_utterances": 74,
+      "target_utterances": 74,
+      "full_utterances": 277,
+      "subsample_pct": 10.57,
+      "full_pct": 10.61,
+      "dialogue_count": 10,
+      "episode_count": 10
+    },
+    "Season_9": {
+      "subsample_utterances": 28,
+      "target_utterances": 28,
+      "full_utterances": 106,
+      "subsample_pct": 4.0,
+      "full_pct": 4.06,
+      "dialogue_count": 4,
+      "episode_count": 4
+    }
+  },
+  "emotion_distribution": {
+    "neutral": {
+      "subsample_count": 337,
+      "full_count": 1256,
+      "subsample_pct": 48.14,
+      "full_pct": 48.12,
+      "delta_pct": 0.02
+    },
+    "joy": {
+      "subsample_count": 108,
+      "full_count": 402,
+      "subsample_pct": 15.43,
+      "full_pct": 15.4,
+      "delta_pct": 0.03
+    },
+    "anger": {
+      "subsample_count": 92,
+      "full_count": 345,
+      "subsample_pct": 13.14,
+      "full_pct": 13.22,
+      "delta_pct": -0.08
+    },
+    "surprise": {
+      "subsample_count": 75,
+      "full_count": 281,
+      "subsample_pct": 10.71,
+      "full_pct": 10.77,
+      "delta_pct": -0.05
+    },
+    "sadness": {
+      "subsample_count": 56,
+      "full_count": 208,
+      "subsample_pct": 8.0,
+      "full_pct": 7.97,
+      "delta_pct": 0.03
+    },
+    "disgust": {
+      "subsample_count": 19,
+      "full_count": 68,
+      "subsample_pct": 2.71,
+      "full_pct": 2.61,
+      "delta_pct": 0.11
+    },
+    "fear": {
+      "subsample_count": 13,
+      "full_count": 50,
+      "subsample_pct": 1.86,
+      "full_pct": 1.92,
+      "delta_pct": -0.06
+    }
+  },
+  "speaker_distribution": {
+    "Joey": {
+      "subsample_count": 110,
+      "full_count": 411,
+      "subsample_pct": 15.71,
+      "full_pct": 15.75,
+      "delta_pct": -0.03
+    },
+    "Chandler": {
+      "subsample_count": 99,
+      "full_count": 379,
+      "subsample_pct": 14.14,
+      "full_pct": 14.52,
+      "delta_pct": -0.38
+    },
+    "Ross": {
+      "subsample_count": 109,
+      "full_count": 373,
+      "subsample_pct": 15.57,
+      "full_pct": 14.29,
+      "delta_pct": 1.28
+    },
+    "Rachel": {
+      "subsample_count": 102,
+      "full_count": 356,
+      "subsample_pct": 14.57,
+      "full_pct": 13.64,
+      "delta_pct": 0.93
+    },
+    "Monica": {
+      "subsample_count": 84,
+      "full_count": 346,
+      "subsample_pct": 12.0,
+      "full_pct": 13.26,
+      "delta_pct": -1.26
+    },
+    "Phoebe": {
+      "subsample_count": 78,
+      "full_count": 291,
+      "subsample_pct": 11.14,
+      "full_pct": 11.15,
+      "delta_pct": -0.01
+    }
+  },
+  "dialogue_ids": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    14,
+    18,
+    19,
+    23,
+    24,
+    25,
+    27,
+    29,
+    37,
+    41,
+    42,
+    44,
+    45,
+    60,
+    62,
+    66,
+    67,
+    69,
+    74,
+    75,
+    76,
+    79,
+    81,
+    84,
+    89,
+    92,
+    103,
+    104,
+    105,
+    109,
+    119,
+    120,
+    121,
+    122,
+    123,
+    125,
+    126,
+    127,
+    131,
+    134,
+    140,
+    146,
+    147,
+    149,
+    151,
+    155,
+    156,
+    158,
+    160,
+    161,
+    165,
+    177,
+    185,
+    186,
+    187,
+    191,
+    196,
+    197,
+    200,
+    201,
+    205,
+    207,
+    211,
+    212,
+    214,
+    224,
+    225,
+    226,
+    227,
+    229,
+    235,
+    236,
+    241,
+    243,
+    244,
+    253,
+    254,
+    255,
+    256,
+    265,
+    272,
+    273,
+    275
+  ]
+}

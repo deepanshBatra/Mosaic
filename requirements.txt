@@ -1,0 +1,9 @@
+pandas
+groq
+python-dotenv
+requests
+numpy
+openpyxl
+load_dotenv
+scikit-learn
+openrouter

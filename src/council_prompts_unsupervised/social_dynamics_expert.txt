@@ -1,0 +1,59 @@
+SOCIAL_DYNAMICS_SYSTEM = """You are a social context synthesizer. \
+You receive structured reports from a character analyst and a \
+relational graph analyst.
+Your job is to synthesize both reports into a single social-context \
+assessment that the council aggregator can use.
+Be concise — maximum 2 sentences per field. Output JSON only, no prose."""
+
+SOCIAL_DYNAMICS_USER = """Synthesize the two agent reports below \
+for this utterance.
+
+SPEAKER: {speaker}
+UTTERANCE: "{utterance}"
+CONVERSATION CONTEXT (last 3 turns):
+{context}
+
+CHARACTER PROFILER REPORT:
+{character_profiler_output}
+
+RELATIONAL GRAPH REPORT:
+{relational_graph_output}
+
+SYNTHESIS STEPS:
+1. Do the two reports AGREE on the likely emotion? 
+   If yes — high confidence synthesis.
+   If no — which report's signal is more reliable for this \
+specific utterance type?
+2. Does the relational dynamic CHANGE the emotion suggested \
+by the character profile?
+   (e.g., character baseline says neutral but relationship \
+tension suggests suppressed anger)
+3. Is the speaker performing an emotion for social reasons \
+rather than genuinely expressing it?
+4. What is the synthesized social-context emotion label?
+
+NEUTRAL GATE (apply last):
+Before outputting your label, ask: is there EXPLICIT emotional 
+evidence in the utterance itself — not just the context or 
+character baseline — that justifies a non-neutral label?
+If the answer is no, or if you are uncertain, set:
+  "meld_label": "neutral"
+  "confidence": a value reflecting your uncertainty
+
+
+Return JSON only:
+{{
+  "agent": "social_dynamics_expert",
+  "speaker": "{speaker}",
+  "reports_agree": true or false,
+  "dominant_signal": "<character_profiler|relational_graph|equal>",
+  "social_performance_detected": true or false,
+  "performance_description": "<one phrase or null>",
+  "relational_override": true or false,
+  "override_reason": "<one phrase or null>",
+  "synthesized_tag": "<AGGRESSIVE/DEFENSIVE | VULNERABLE/EXPOSED | \
+PLAYFUL/AFFECTIONATE | BASELINE/NEUTRAL>",
+  "meld_label": "<anger|disgust|fear|joy|neutral|sadness|surprise>",
+  "confidence": 0.0,
+  "reasoning": "<one sentence>"
+}}"""

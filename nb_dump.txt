@@ -1,0 +1,751 @@
+=== CELL 0 (markdown) ===
+# MOSAIC Council: Custom Context 8B Run
+
+This notebook runs the full council pipeline with 8b models for every agent, reuses the existing resume/checkpoint pattern, and routes each agent through the requested custom context slices. The prompt files are unchanged; only the data slices and model assignments differ.
+
+=== CELL 1 (code) ===
+import json
+import os
+import re
+import unicodedata
+from datetime import datetime, timezone
+from functools import lru_cache
+from pathlib import Path
+
+import pandas as pd
+from dotenv import load_dotenv
+from groq import Groq
+from sklearn.metrics import classification_report
+PROJECT_ROOT = Path(r"C:/Users/deepa/Mosaic")
+DATA_PATH = PROJECT_ROOT / "data" / "test_sent_emo.csv"
+LOG_DIR = PROJECT_ROOT / "logs"
+PROMPTS_DIR = PROJECT_ROOT / "src" / "council_prompts_unsupervised"
+BIO_CARD_PATH = LOG_DIR / "speaker_bio_cards.txt"
+OUTPUT_STEM = "llama3.1_8b_mosaic_custom_context"
+OUTPUT_CSV = LOG_DIR / f"{OUTPUT_STEM}.csv"
+MODEL_NAME = "llama-3.1-8b-instant"
+AGGREGATOR_MODEL_NAME = "llama-3.1-8b-instant"
+DEFAULT_LABELS = ["anger", "disgust", "fear", "joy", "neutral", "sadness", "surprise"]
+
+AGENT_ENV_VARS = {
+    "character_profiler": "CHARACTER_PROFILER",
+    "relational_graph_manager": "RELATIONAL_GRAPH_MANAGER",
+    "social_dynamics_expert": "SOCIAL_DYNAMICS_EXPERT",
+    "context_manager": "RECURSIVE_CONTEXT_MANAGER",
+    "emotional_shift_detector": "EMOTIONAL_SHIFT_DETECTOR",
+    "empathy_reasoner": "EMPATHY_REASONER",
+    "council_aggregator": "COUNCIL_AGGREGATOR",
+}
+
+PROMPT_FILES = {
+    "character_profiler": PROMPTS_DIR / "character_profiler.txt",
+    "relational_graph_manager": PROMPTS_DIR / "relational_graph_manager.txt",
+    "social_dynamics_expert": PROMPTS_DIR / "social_dynamics_expert.txt",
+    "context_manager": PROMPTS_DIR / "context_manager.txt",
+    "emotional_shift_detector": PROMPTS_DIR / "emotional_shift_detector.txt",
+    "empathy_reasoner": PROMPTS_DIR / "empathy_reasoner.txt",
+    "council_aggregator": PROMPTS_DIR / "council_aggregator.txt",
+}
+
+PROMPT_PREFIXES = {
+    "character_profiler": "CHARACTER_PROFILER",
+    "relational_graph_manager": "RELATIONAL_GRAPH",
+    "social_dynamics_expert": "SOCIAL_DYNAMICS",
+    "context_manager": "CONTEXT_MANAGER",
+    "emotional_shift_detector": "EMOTIONAL_SHIFT",
+    "empathy_reasoner": "EMPATHY_REASONER",
+    "council_aggregator": "COUNCIL_AGGREGATOR",
+}
+
+load_dotenv(PROJECT_ROOT / ".env")
+
+
+def clean_ascii(text):
+    if pd.isna(text):
+        return ""
+    normalized_text = unicodedata.normalize("NFKD", str(text))
+    return normalized_text.encode("ascii", "ignore").decode("ascii")
+
+
+def load_bio_cards(path: Path) -> dict:
+    bio_cards = {}
+    if not path.exists():
+        return bio_cards
+    with open(path, "r", encoding="ascii", errors="ignore") as file_handle:
+        for line in file_handle:
+            line = clean_ascii(line).strip()
+            if not line or line.startswith("=") or line.startswith("SPEAKER BIO CARDS") or line.startswith("Format:"):
+                continue
+            if ": " in line:
+                speaker_name, persona_text = line.split(": ", 1)
+                bio_cards[speaker_name.strip().lower()] = persona_text.strip()
+    return bio_cards
+
+
+def load_prompt_templates() -> dict:
+    prompt_bundle = {}
+    for agent_name, path in PROMPT_FILES.items():
+        namespace = {}
+        exec(path.read_text(encoding="utf-8"), namespace)
+        prefix = PROMPT_PREFIXES[agent_name]
+        prompt_bundle[agent_name] = {
+            "system": namespace[f"{prefix}_SYSTEM"],
+            "user": namespace[f"{prefix}_USER"],
+        }
+    return prompt_bundle
+
+
+PROMPTS = load_prompt_templates()
+speaker_bio_cards = load_bio_cards(BIO_CARD_PATH)
+print(f"Loaded {len(speaker_bio_cards)} speaker bio cards from {BIO_CARD_PATH}")
+
+testing_data = pd.read_csv(DATA_PATH)
+testing_data["Recognition_ID"] = (
+    testing_data["Dialogue_ID"].astype(str) + "_" +
+    testing_data["Utterance_ID"].astype(str) + "_" +
+    testing_data["Season"].astype(str) + "_" +
+    testing_data["Episode"].astype(str)
+)
+testing_data["Speaker"] = testing_data["Speaker"].map(clean_ascii)
+testing_data["Utterance"] = testing_data["Utterance"].map(clean_ascii)
+testing_data["Emotion"] = testing_data["Emotion"].map(clean_ascii)
+print(f"Loaded {len(testing_data)} test utterances from {DATA_PATH}")
+print(testing_data[["Dialogue_ID", "Utterance_ID", "Speaker", "Recognition_ID"]].head())
+
+=== CELL 2 (code) ===
+SPECIALIST_FACT_FIELDS = {
+    "character_profiler": [
+        "baseline_arousal_match",
+        "trigger_detected",
+        "trigger_description",
+        "masking_detected",
+        "masked_emotion",
+        "deviation_type",
+        "sarcasm_probability",
+        "primary_tag",
+        "meld_label",
+    ],
+    "relational_graph_manager": [
+        "addressee",
+        "relationship_type",
+        "power_dynamic",
+        "implicit_tension",
+        "tension_description",
+        "relational_effect",
+        "amplified_emotion",
+        "meld_label",
+    ],
+    "social_dynamics_expert": [
+        "reports_agree",
+        "dominant_signal",
+        "social_performance_detected",
+        "performance_description",
+        "relational_override",
+        "override_reason",
+        "synthesized_tag",
+        "meld_label",
+    ],
+    "context_manager": [
+        "context_dominant_emotion",
+        "utterance_relation_to_context",
+        "trigger_turn",
+        "context_supports_neutral",
+        "ambiguous_utterance",
+        "meld_label",
+    ],
+    "emotional_shift_detector": [
+        "prior_speaker_emotion",
+        "valence_change",
+        "arousal_change",
+        "shift_type",
+        "shift_trigger",
+        "genuine_shift",
+        "meld_label",
+    ],
+    "empathy_reasoner": [
+        "literal_emotion",
+        "pragmatic_gap_detected",
+        "gap_type",
+        "underlying_emotion",
+        "disgust_check",
+        "fear_sadness_check",
+        "surface_is_true",
+        "meld_label",
+    ],
+}
+
+
+def summarize_specialist_output(agent_name: str, output: dict) -> dict:
+    facts = {}
+    for field_name in SPECIALIST_FACT_FIELDS.get(agent_name, []):
+        if field_name in output:
+            facts[field_name] = output.get(field_name)
+    return {
+        "label": get_agent_label(output),
+        "confidence": get_agent_confidence(output),
+        "reasoning": str(output.get("reasoning") or output.get("council_reasoning") or "").strip(),
+        "facts": facts,
+    }
+
+
+def build_specialist_analysis_packet(agent_outputs: dict) -> str:
+    packet = {}
+    for agent_name, output in agent_outputs.items():
+        packet[agent_name] = summarize_specialist_output(agent_name, output)
+    return json.dumps(packet, indent=2, ensure_ascii=False)
+
+
+def build_user_prompt(agent_name: str, *, speaker: str, utterance: str, context: str, bio_card: str, character_profiler_output: str = "", relational_graph_output: str = "", prior_council_result: str = "", specialist_analysis_packet: str = "", **unused_kwargs) -> str:
+    if unused_kwargs:
+        _ = unused_kwargs
+    template = PROMPTS[agent_name]["user"]
+    if agent_name == "character_profiler":
+        return template.format(speaker=speaker, utterance=utterance, context=context, bio_card=bio_card)
+    if agent_name == "relational_graph_manager":
+        return template.format(speaker=speaker, utterance=utterance, context=context, bio_card=bio_card)
+    if agent_name == "social_dynamics_expert":
+        return template.format(
+            speaker=speaker,
+            utterance=utterance,
+            context=context,
+            character_profiler_output=character_profiler_output,
+            relational_graph_output=relational_graph_output,
+        )
+    if agent_name == "context_manager":
+        return template.format(speaker=speaker, utterance=utterance, context=context)
+    if agent_name == "emotional_shift_detector":
+        return template.format(speaker=speaker, utterance=utterance, context=context, bio_card=bio_card)
+    if agent_name == "empathy_reasoner":
+        return template.format(speaker=speaker, utterance=utterance, context=context)
+    if agent_name == "council_aggregator":
+        return template.format(
+            speaker=speaker,
+            utterance=utterance,
+            context=context,
+            bio_card=bio_card,
+            prior_council_result=prior_council_result,
+            specialist_analysis_packet=specialist_analysis_packet,
+        )
+    raise KeyError(f"Unknown agent: {agent_name}")
+
+=== CELL 3 (code) ===
+def build_user_prompt(agent_name: str, *, speaker: str, utterance: str, context: str, bio_card: str, character_profiler_output: str = "", relational_graph_output: str = "", prior_council_result: str = "", specialist_analysis_packet: str = "") -> str:
+    template = PROMPTS[agent_name]["user"]
+    if agent_name == "character_profiler":
+        return template.format(speaker=speaker, utterance=utterance, context=context, bio_card=bio_card)
+    if agent_name == "relational_graph_manager":
+        return template.format(speaker=speaker, utterance=utterance, context=context, bio_card=bio_card)
+    if agent_name == "social_dynamics_expert":
+        return template.format(
+            speaker=speaker,
+            utterance=utterance,
+            context=context,
+            character_profiler_output=character_profiler_output,
+            relational_graph_output=relational_graph_output,
+        )
+    if agent_name == "context_manager":
+        return template.format(speaker=speaker, utterance=utterance, context=context)
+    if agent_name == "emotional_shift_detector":
+        return template.format(speaker=speaker, utterance=utterance, context=context, bio_card=bio_card)
+    if agent_name == "empathy_reasoner":
+        return template.format(speaker=speaker, utterance=utterance, context=context)
+    if agent_name == "council_aggregator":
+        return template.format(
+            speaker=speaker,
+            utterance=utterance,
+            context=context,
+            bio_card=bio_card,
+            prior_council_result=prior_council_result,
+            specialist_analysis_packet=specialist_analysis_packet,
+        )
+    raise KeyError(f"Unknown agent: {agent_name}")
+
+
+def run_agent(agent_name: str, *, speaker: str, utterance: str, context: str, bio_card: str, character_profiler_output: str = "", relational_graph_output: str = "", prior_council_result: str = "", specialist_analysis_packet: str = "") -> tuple[dict, str]:
+    user_prompt = build_user_prompt(
+        agent_name,
+        speaker=speaker,
+        utterance=utterance,
+        context=context,
+        bio_card=bio_card,
+        character_profiler_output=character_profiler_output,
+        relational_graph_output=relational_graph_output,
+        prior_council_result=prior_council_result,
+        specialist_analysis_packet=specialist_analysis_packet,
+    )
+    return call_agent(agent_name, user_prompt)
+
+=== CELL 4 (code) ===
+OUTPUT_STEM = "llama3.1_8b_mosaic_custom_context"
+OUTPUT_CSV = LOG_DIR / f"{OUTPUT_STEM}.csv"
+AGGREGATOR_MODEL_NAME = MODEL_NAME
+
+
+def format_context_turn(turn_row: pd.Series) -> str:
+    speaker = clean_ascii(turn_row.get("Speaker", "Unknown")).strip() or "Unknown"
+    recognition_id = clean_ascii(turn_row.get("Recognition_ID", "")).strip()
+    utterance_text = clean_ascii(turn_row.get("Utterance", "")).strip()
+    return f"{recognition_id} | {speaker}: {utterance_text}"
+
+
+def get_prior_dialogue_rows(dataframe: pd.DataFrame, row_index: int, dialogue_id: str) -> pd.DataFrame:
+    return dataframe[(dataframe["Dialogue_ID"].astype(str) == str(dialogue_id)) & (dataframe.index < row_index)]
+
+
+def get_latest_other_speaker(prior_rows: pd.DataFrame, speaker_name: str) -> str:
+    target_speaker = clean_ascii(speaker_name).strip().lower()
+    for _, prior_row in prior_rows.iloc[::-1].iterrows():
+        candidate = clean_ascii(prior_row.get("Speaker", "")).strip()
+        if candidate and candidate.lower() != target_speaker:
+            return candidate
+    return ""
+
+
+def get_bilateral_turns(prior_rows: pd.DataFrame, speaker_name: str, addressee: str, context_limit: int = 4) -> pd.DataFrame:
+    if prior_rows.empty:
+        return prior_rows
+    speaker_lower = clean_ascii(speaker_name).strip().lower()
+    addressee_lower = clean_ascii(addressee).strip().lower()
+    if not addressee_lower:
+        return prior_rows.tail(context_limit)
+    speaker_mask = prior_rows["Speaker"].map(clean_ascii).str.strip().str.lower()
+    paired_rows = prior_rows[speaker_mask.isin({speaker_lower, addressee_lower})]
+    if paired_rows.empty:
+        return prior_rows.tail(context_limit)
+    return paired_rows.tail(context_limit)
+
+
+def build_turn_context(turn_rows: pd.DataFrame, header: str = "") -> str:
+    if turn_rows is None or turn_rows.empty:
+        return ""
+    context_lines = [header] if header else []
+    for _, turn_row in turn_rows.iterrows():
+        context_lines.append(format_context_turn(turn_row))
+    return "\n".join(context_lines)
+
+
+def build_agent_context_bundle(dataframe: pd.DataFrame, row_index: int, dialogue_id: str, speaker_name: str) -> dict:
+    prior_rows = get_prior_dialogue_rows(dataframe, row_index, dialogue_id)
+    target_speaker = clean_ascii(speaker_name).strip().lower()
+    speaker_prior_rows = prior_rows[prior_rows["Speaker"].map(clean_ascii).str.strip().str.lower() == target_speaker].tail(5)
+    conversation_rows = prior_rows.tail(5)
+    addressee = get_latest_other_speaker(prior_rows, speaker_name)
+    bilateral_rows = get_bilateral_turns(prior_rows, speaker_name, addressee, context_limit=4)
+    speaker_latest_row = speaker_prior_rows.tail(1)
+    immediate_prior_row = prior_rows.tail(1)
+    emotional_rows = prior_rows.iloc[0:0].copy()
+    if not speaker_latest_row.empty:
+        emotional_rows = pd.concat([emotional_rows, speaker_latest_row])
+    if not immediate_prior_row.empty and (emotional_rows.empty or immediate_prior_row.index[-1] not in emotional_rows.index):
+        emotional_rows = pd.concat([emotional_rows, immediate_prior_row])
+    emotional_rows = emotional_rows.tail(2)
+
+    return {
+        "character_profiler_context": build_turn_context(
+            speaker_prior_rows,
+            header=f"Speaker prior turns (last {len(speaker_prior_rows)}):",
+        ),
+        "relational_graph_context": build_turn_context(
+            bilateral_rows,
+            header=f"Bilateral turns with {addressee or 'unknown'} (last {len(bilateral_rows)}):",
+        ),
+        "context_manager_context": build_turn_context(
+            conversation_rows,
+            header=f"Full conversation (last {len(conversation_rows)} turns):",
+        ),
+        "emotional_shift_context": build_turn_context(
+            emotional_rows,
+            header=f"Shift evidence (max {len(emotional_rows)} turns):",
+        ),
+        "empathy_reasoner_context": build_turn_context(
+            prior_rows.tail(2),
+            header=f"Recent dialogue (last {len(prior_rows.tail(2))} turns):",
+        ),
+        "addressee": addressee,
+    }
+
+
+def get_bio_card(speaker_name: str, bio_cards: dict) -> str:
+    return bio_cards.get(clean_ascii(speaker_name).strip().lower(), "")
+
+
+def build_record_id(row: pd.Series) -> str:
+    return "_".join([
+        str(row.get("Dialogue_ID", "")),
+        str(row.get("Utterance_ID", "")),
+        str(row.get("Season", "")),
+        str(row.get("Episode", "")),
+    ])
+
+
+def load_dataset(data_path: Path) -> pd.DataFrame:
+    dataframe = pd.read_csv(data_path)
+    dataframe["Recognition_ID"] = dataframe.apply(build_record_id, axis=1)
+    dataframe["record_id"] = dataframe["Recognition_ID"]
+    dataframe["Speaker"] = dataframe["Speaker"].map(clean_ascii)
+    dataframe["Utterance"] = dataframe["Utterance"].map(clean_ascii)
+    dataframe["Emotion"] = dataframe["Emotion"].map(clean_ascii)
+    return dataframe
+
+
+def load_processed_ids(output_csv: Path) -> set[str]:
+    if not output_csv.exists() or output_csv.stat().st_size == 0:
+        return set()
+    existing_results = pd.read_csv(output_csv)
+    if "record_id" in existing_results.columns:
+        return set(existing_results["record_id"].astype(str))
+    if "Recognition_ID" in existing_results.columns:
+        return set(existing_results["Recognition_ID"].astype(str))
+    return set()
+
+
+def load_existing_counts(output_csv: Path) -> tuple[int, int]:
+    if not output_csv.exists() or output_csv.stat().st_size == 0:
+        return 0, 0
+    existing_results = pd.read_csv(output_csv)
+    processed_count = len(existing_results)
+    if "is_correct" in existing_results.columns:
+        correct_count = pd.to_numeric(existing_results["is_correct"], errors="coerce").fillna(0).astype(int).sum()
+    else:
+        correct_count = 0
+    return processed_count, correct_count
+
+
+def append_result(output_csv: Path, result_row: dict) -> None:
+    output_csv.parent.mkdir(parents=True, exist_ok=True)
+    row_frame = pd.DataFrame([result_row])
+    if output_csv.exists() and output_csv.stat().st_size > 0:
+        row_frame.to_csv(output_csv, mode="a", header=False, index=False)
+    else:
+        row_frame.to_csv(output_csv, index=False)
+
+
+def format_prior_council(prior_council_result) -> str:
+    if not prior_council_result:
+        return ""
+    if isinstance(prior_council_result, str):
+        return prior_council_result
+    return json.dumps(prior_council_result, ensure_ascii=False)
+
+
+def build_prior_council_snapshot(output: dict) -> dict:
+    return {
+        "predicted_emotion": get_agent_label(output),
+        "confidence": get_agent_confidence(output),
+        "council_reasoning": str(output.get("council_reasoning") or output.get("reasoning") or "").strip(),
+        "agent_agreement": output.get("agent_agreement", ""),
+        "majority_label": output.get("majority_label", ""),
+        "dominant_agent": output.get("dominant_agent", ""),
+    }
+
+
+def extract_json_payload(raw_text: str) -> dict:
+    text = str(raw_text or "").strip()
+    try:
+        payload = json.loads(text)
+        return payload if isinstance(payload, dict) else {}
+    except json.JSONDecodeError:
+        pass
+    start = text.find("{")
+    end = text.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        candidate = text[start : end + 1]
+        try:
+            payload = json.loads(candidate)
+            return payload if isinstance(payload, dict) else {}
+        except json.JSONDecodeError:
+            return {}
+    return {}
+
+
+def get_agent_label(output: dict) -> str:
+    label = str(output.get("predicted_emotion") or output.get("meld_label") or "neutral").strip().lower()
+    return label if label in DEFAULT_LABELS else "neutral"
+
+
+def get_agent_confidence(output: dict) -> float:
+    try:
+        return float(output.get("confidence", 0.0))
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def resolve_api_key(env_var: str) -> str:
+    api_key = os.environ.get(env_var) or os.environ.get("GROQ_API_KEY")
+    if not api_key and env_var == "COUNCIL_AGGREGATOR":
+        api_key = os.environ.get("LLAMA_8B_BASELINE") or os.environ.get("GROQ_API_KEY")
+    if not api_key:
+        raise RuntimeError(f"Missing API key for {env_var}. Set it in .env before running the council.")
+    return api_key
+
+
+@lru_cache(maxsize=8)
+def get_groq_client(api_key: str) -> Groq:
+    return Groq(api_key=api_key)
+
+
+def call_agent(agent_name: str, user_prompt: str) -> tuple[dict, str]:
+    api_key = resolve_api_key(AGENT_ENV_VARS[agent_name])
+    client = get_groq_client(api_key)
+    model_name = AGGREGATOR_MODEL_NAME if agent_name == "council_aggregator" else MODEL_NAME
+    response = client.chat.completions.create(
+        model=model_name,
+        messages=[
+            {"role": "system", "content": PROMPTS[agent_name]["system"]},
+            {"role": "user", "content": user_prompt},
+        ],
+        temperature=0,
+        max_tokens=1200,
+    )
+    raw_text = response.choices[0].message.content or ""
+    payload = extract_json_payload(raw_text)
+    if not isinstance(payload, dict):
+        payload = {}
+    payload.setdefault("agent", agent_name)
+    payload.setdefault("confidence", 0.0)
+    payload.setdefault("reasoning", "")
+    if "predicted_emotion" not in payload and "meld_label" in payload:
+        payload["predicted_emotion"] = payload.get("meld_label", "neutral")
+    if "meld_label" not in payload and "predicted_emotion" in payload:
+        payload["meld_label"] = payload.get("predicted_emotion", "neutral")
+    return payload, raw_text.strip()
+
+=== CELL 5 (code) ===
+def run_mosaic(utterance, agent_contexts, bio_card, prior_council_result, speaker=""):
+    char_out, char_raw = run_agent(
+        "character_profiler",
+        speaker=speaker,
+        utterance=utterance,
+        context=agent_contexts["character_profiler_context"],
+        bio_card=bio_card,
+    )
+
+    rel_out, rel_raw = run_agent(
+        "relational_graph_manager",
+        speaker=speaker,
+        utterance=utterance,
+        context=agent_contexts["relational_graph_context"],
+        bio_card=bio_card,
+    )
+
+    soc_out, soc_raw = run_agent(
+        "social_dynamics_expert",
+        speaker=speaker,
+        utterance=utterance,
+        context="",
+        bio_card="",
+        character_profiler_output=json.dumps(char_out, ensure_ascii=False),
+        relational_graph_output=json.dumps(rel_out, ensure_ascii=False),
+    )
+
+    ctx_out, ctx_raw = run_agent(
+        "context_manager",
+        speaker=speaker,
+        utterance=utterance,
+        context=agent_contexts["context_manager_context"],
+        bio_card=bio_card,
+    )
+
+    shf_out, shf_raw = run_agent(
+        "emotional_shift_detector",
+        speaker=speaker,
+        utterance=utterance,
+        context=agent_contexts["emotional_shift_context"],
+        bio_card=bio_card,
+    )
+
+    emp_out, emp_raw = run_agent(
+        "empathy_reasoner",
+        speaker=speaker,
+        utterance=utterance,
+        context=agent_contexts["empathy_reasoner_context"],
+        bio_card="",
+    )
+
+    specialist_analysis_packet = build_specialist_analysis_packet(
+        {
+            "social_dynamics_expert": soc_out,
+            "context_manager": ctx_out,
+            "emotional_shift_detector": shf_out,
+            "empathy_reasoner": emp_out,
+        }
+    )
+
+    final_out, final_raw = run_agent(
+        "council_aggregator",
+        speaker=speaker,
+        utterance=utterance,
+        context="",
+        bio_card=bio_card,
+        prior_council_result=format_prior_council(prior_council_result),
+        specialist_analysis_packet=specialist_analysis_packet,
+    )
+
+    return {
+        "character_profiler": char_out,
+        "relational_graph_manager": rel_out,
+        "social_dynamics_expert": soc_out,
+        "context_manager": ctx_out,
+        "emotional_shift_detector": shf_out,
+        "empathy_reasoner": emp_out,
+        "specialist_analysis_packet": specialist_analysis_packet,
+        "council_aggregator": final_out,
+        "raw_responses": {
+            "character_profiler": char_raw,
+            "relational_graph_manager": rel_raw,
+            "social_dynamics_expert": soc_raw,
+            "context_manager": ctx_raw,
+            "emotional_shift_detector": shf_raw,
+            "empathy_reasoner": emp_raw,
+            "council_aggregator": final_raw,
+        },
+    }
+
+
+def build_output_row(*, row: pd.Series, row_index: int, context: str, bio_card: str, prior_council_result, outputs: dict) -> dict:
+    council_output = outputs["council_aggregator"]
+    predicted_emotion = get_agent_label(council_output)
+    gold_label = str(row["Emotion"]).strip().lower()
+    is_correct = int(predicted_emotion == gold_label)
+    return {
+        "record_id": str(row["Recognition_ID"]),
+        "source_row_index": row_index,
+        "Dialogue_ID": row["Dialogue_ID"],
+        "Utterance_ID": row["Utterance_ID"],
+        "Season": row["Season"],
+        "Episode": row["Episode"],
+        "Speaker": row.get("Speaker", ""),
+        "Utterance": row["Utterance"],
+        "conversation_history": context,
+        "speaker_bio_card": bio_card,
+        "prior_council_result": format_prior_council(prior_council_result),
+        "specialist_analysis_packet": outputs["specialist_analysis_packet"],
+        "character_profiler_output": json.dumps(outputs["character_profiler"], ensure_ascii=False),
+        "relational_graph_output": json.dumps(outputs["relational_graph_manager"], ensure_ascii=False),
+        "social_dynamics_output": json.dumps(outputs["social_dynamics_expert"], ensure_ascii=False),
+        "context_manager_output": json.dumps(outputs["context_manager"], ensure_ascii=False),
+        "emotional_shift_output": json.dumps(outputs["emotional_shift_detector"], ensure_ascii=False),
+        "empathy_reasoner_output": json.dumps(outputs["empathy_reasoner"], ensure_ascii=False),
+        "gold_emotion": gold_label,
+        "predicted_emotion": predicted_emotion,
+        "reasoning": str(council_output.get("council_reasoning", "")).strip(),
+        "confidence": get_agent_confidence(council_output),
+        "agent_agreement": council_output.get("agent_agreement", ""),
+        "majority_label": council_output.get("majority_label", ""),
+        "dominant_agent": council_output.get("dominant_agent", ""),
+        "bio_card_changed_decision": council_output.get("bio_card_changed_decision", False),
+        "prior_context_changed_decision": council_output.get("prior_context_changed_decision", False),
+        "is_correct": is_correct,
+        "model_name": AGGREGATOR_MODEL_NAME,
+        "specialist_model_name": MODEL_NAME,
+        "raw_character_profiler": outputs["raw_responses"]["character_profiler"],
+        "raw_relational_graph": outputs["raw_responses"]["relational_graph_manager"],
+        "raw_social_dynamics": outputs["raw_responses"]["social_dynamics_expert"],
+        "raw_context_manager": outputs["raw_responses"]["context_manager"],
+        "raw_emotional_shift": outputs["raw_responses"]["emotional_shift_detector"],
+        "raw_empathy_reasoner": outputs["raw_responses"]["empathy_reasoner"],
+        "raw_aggregator_response": outputs["raw_responses"]["council_aggregator"],
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+    }
+
+
+def load_prior_council_state(output_csv: Path) -> dict:
+    if not output_csv.exists() or output_csv.stat().st_size == 0:
+        return {}
+    existing_results = pd.read_csv(output_csv)
+    prior_council_by_dialogue = {}
+    for _, result_row in existing_results.iterrows():
+        dialogue_key = str(result_row.get("Dialogue_ID", "")).strip()
+        if dialogue_key:
+            prior_council_by_dialogue[dialogue_key] = {
+                "predicted_emotion": result_row.get("predicted_emotion", "neutral"),
+                "confidence": result_row.get("confidence", 0.0),
+                "council_reasoning": result_row.get("reasoning", ""),
+                "agent_agreement": result_row.get("agent_agreement", ""),
+                "majority_label": result_row.get("majority_label", ""),
+                "dominant_agent": result_row.get("dominant_agent", ""),
+            }
+    return prior_council_by_dialogue
+
+=== CELL 6 (code) ===
+def run_experiment(data_path: Path = DATA_PATH, output_csv: Path = OUTPUT_CSV) -> pd.DataFrame:
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    dataset = load_dataset(data_path)
+    bio_cards = load_bio_cards(BIO_CARD_PATH)
+    processed_ids = load_processed_ids(output_csv)
+    processed_count, correct_count = load_existing_counts(output_csv)
+    prior_council_by_dialogue = load_prior_council_state(output_csv)
+
+    print(f"Loaded {len(dataset)} utterances from {data_path}")
+    print(f"Loaded {len(bio_cards)} speaker bio cards from {BIO_CARD_PATH}")
+    print(f"Existing checkpoint rows: {len(processed_ids)}")
+    print(f"Writing results to {output_csv}")
+
+    for row_index, row in dataset.iterrows():
+        record_id = str(row["record_id"])
+        if record_id in processed_ids:
+            continue
+
+        dialogue_id = str(row["Dialogue_ID"])
+        speaker_name = clean_ascii(row.get("Speaker", "")).strip()
+        utterance_text = clean_ascii(row.get("Utterance", "")).strip()
+        agent_contexts = build_agent_context_bundle(dataset, row_index, dialogue_id, speaker_name)
+        speaker_bio_card = get_bio_card(speaker_name, bio_cards)
+        prior_council_result = prior_council_by_dialogue.get(dialogue_id)
+
+        outputs = run_mosaic(
+            utterance=utterance_text,
+            agent_contexts=agent_contexts,
+            bio_card=speaker_bio_card,
+            prior_council_result=prior_council_result,
+            speaker=speaker_name,
+        )
+
+        result_row = build_output_row(
+            row=row,
+            row_index=row_index,
+            context=agent_contexts["context_manager_context"],
+            bio_card=speaker_bio_card,
+            prior_council_result=prior_council_result,
+            outputs=outputs,
+        )
+        append_result(output_csv, result_row)
+        processed_ids.add(record_id)
+        processed_count += 1
+        correct_count += result_row["is_correct"]
+        prior_council_by_dialogue[dialogue_id] = build_prior_council_snapshot(outputs["council_aggregator"])
+
+        running_accuracy = correct_count / processed_count
+        print(
+            f"[{processed_count}/{len(dataset)}] saved {record_id} -> {result_row['predicted_emotion']} "
+            f"(running accuracy: {running_accuracy:.4f})"
+        )
+
+    final_results = pd.read_csv(output_csv) if output_csv.exists() else pd.DataFrame()
+    if not final_results.empty and "is_correct" in final_results.columns:
+        final_accuracy = pd.to_numeric(final_results["is_correct"], errors="coerce").fillna(0).astype(int).mean()
+        print(f"Final accuracy: {final_accuracy:.4f} over {len(final_results)} rows")
+    else:
+        print("No new predictions were written.")
+    return final_results
+
+
+results_df = run_experiment()
+results_df.head()
+
+=== CELL 7 (code) ===
+results_df = pd.read_csv(OUTPUT_CSV)
+results_df["gold_emotion"] = results_df["gold_emotion"].astype(str).str.strip().str.lower()
+results_df["predicted_emotion"] = results_df["predicted_emotion"].astype(str).str.strip().str.lower()
+
+y_true = results_df["gold_emotion"]
+y_pred_raw = results_df["predicted_emotion"]
+y_pred = y_pred_raw.where(y_pred_raw.isin(DEFAULT_LABELS), "unknown")
+report_labels = DEFAULT_LABELS + ["unknown"]
+unknown_count = int((y_pred == "unknown").sum())
+print(f"Predictions mapped to unknown: {unknown_count}")
+print(classification_report(y_true, y_pred, labels=report_labels, target_names=report_labels, zero_division=0))
+
+=== CELL 8 (code) ===
+
+

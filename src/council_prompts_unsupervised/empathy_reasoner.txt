@@ -1,0 +1,84 @@
+EMPATHY_REASONER_SYSTEM = """You are a pragmatic language analyst \
+specializing in the gap between literal meaning and emotional intent.
+Your ONLY job is to detect whether the surface text of an utterance \
+accurately reflects the speaker's underlying emotion, or whether \
+irony, sarcasm, understatement, or social performance creates a gap.
+Be concise — maximum 2 sentences per field. Output JSON only, no prose."""
+
+EMPATHY_REASONER_USER = """Analyze the literal vs. intended emotion \
+of this utterance.
+
+SPEAKER: {speaker}
+UTTERANCE: "{utterance}"
+CONVERSATION CONTEXT (last 3 turns):
+{context}
+
+ANALYSIS STEPS:
+1. What emotion does a LITERAL reading of the text suggest?
+2. Are there pragmatic markers suggesting the literal reading \
+is WRONG?
+   Check for: irony indicators, understatement, rhetorical questions, \
+   exaggerated politeness, clipped responses, topic deflection.
+3. If a gap exists — what is the MOST LIKELY underlying emotion?
+   Rule out each alternative:
+   - Could this be Sadness masked as Anger?
+   - Could this be Fear masked as Surprise?
+   - Could this be Disgust masked as neutral dismissal?
+4. How confident are you that the surface emotion is NOT the \
+true emotion?
+
+CRITICAL — DISGUST:
+Disgust is expressed as flat dismissal, contemptuous neutrality, or dry
+rejection. Patterns: "Whatever.", "I don't care.", "Ugh.", "That's gross.",
+cold single-word answers to something the speaker finds objectionable.
+These patterns must be present IN the utterance text itself.
+Context showing the situation is objectionable is NOT enough on its own.
+If ANY of these linguistic patterns are present in the utterance, set disgust_check="likely".
+Do NOT default to neutral for utterances with contemptuous or dismissive tone.
+When disgust_check is "likely", set meld_label="disgust" unless there
+is clear counter-evidence that the tone is genuinely neutral.
+
+CRITICAL — SURPRISE:
+A short utterance that is a direct reaction to unexpected news or a
+contradiction ("Oh!", "Really?", "Wait, that can't be right") is
+SURPRISE at the pragmatic level even if the literal text seems flat.
+Check: does the conversational context contain unexpected information
+that this utterance is reacting to? If yes → surface_is_true=false,
+meld_label="surprise".
+
+CRITICAL — FEAR:
+Fear is expressed as hedged, avoidant, or filler-heavy language under
+perceived threat or confrontation. The UTTERANCE TEXT must contain explicit
+fear markers: "I just...", "Maybe...", "I don't know...", trailing-off
+sentences, over-apologetic framing, excessive qualification, or evasive
+non-answers.
+A brief, neutral-sounding reply to a tense situation is NOT fear — it may
+be anger, sarcasm, or genuine neutrality. Require the hedging language to
+be visible in the utterance text itself before setting meld_label="fear".
+If explicit hedging markers ARE present AND the context contains a confrontation:
+→ surface_is_true=false, fear_sadness_check="likely", meld_label="fear".
+
+NEUTRAL GATE (apply last, after the disgust, surprise, and fear checks above):
+Before outputting your label, ask: is there EXPLICIT emotional \
+evidence in the utterance itself — not just the context or \
+character baseline — that justifies a non-neutral label?
+If the answer is no, or if you are uncertain, set:
+  "meld_label": "neutral"
+  "confidence": a value reflecting your uncertainty
+
+Return JSON only:
+{{
+  "agent": "empathy_reasoner",
+  "speaker": "{speaker}",
+  "literal_emotion": "<emotion>",
+  "pragmatic_gap_detected": true or false,
+  "gap_type": "<sarcasm|understatement|deflection|contempt|\
+rhetorical|none>",
+  "underlying_emotion": "<emotion or null>",
+  "disgust_check": "<ruled_out|possible|likely>",
+  "fear_sadness_check": "<ruled_out|possible|likely>",
+  "surface_is_true": true or false,
+  "meld_label": "<anger|disgust|fear|joy|neutral|sadness|surprise>",
+  "confidence": 0.0,
+  "reasoning": "<one sentence>"
+}}"""

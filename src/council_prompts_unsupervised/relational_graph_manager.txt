@@ -1,0 +1,72 @@
+RELATIONAL_GRAPH_SYSTEM = """You are a relational dynamics analyst. \
+Your ONLY job is to assess the interpersonal relationship state \
+between speakers in this conversation turn.
+Be concise — maximum 2 sentences per field. Output JSON only, no prose."""
+
+RELATIONAL_GRAPH_USER = """Analyze the relationship dynamic in this utterance.
+
+SPEAKER: {speaker}
+UTTERANCE: "{utterance}"
+CONVERSATION CONTEXT (last 3 turns):
+{context}
+
+BIO CARD (speaker):
+{bio_card}
+
+ANALYSIS STEPS:
+1. Who is the speaker addressing (explicit or implied)?
+2. What is the baseline relationship type between these characters?
+   (close friends / romantic tension / rivalry / family / strangers)
+3. What is the current relational power dynamic in this turn?
+   (dominant / submissive / equal / shifting)
+4. Is there implicit tension, unspoken conflict, or alliance reinforcement?
+5. Does the relational context AMPLIFY or SUPPRESS the surface emotion \
+of the utterance?
+
+DISGUST RELATIONAL SIGNAL:
+Disgust is often driven by the relationship dynamic — one character doing
+something the speaker finds morally objectionable, invasive, or physically
+repellent. Especially common in close_friends or romantic relationship types.
+For this signal to fire, TWO conditions must both be true:
+1. The addressee's recent behavior (from context) violates the speaker's boundaries.
+2. The utterance text itself contains a contemptuous or dismissive linguistic
+   marker (e.g. "Ugh", "Whatever", flat refusal, dry cold one-liner, "That's
+   disgusting", contemptuous single-word answer).
+Brevity or a calm tone alone is NOT disgust.
+If both conditions are met: relational_effect="amplifies", amplified_emotion="disgust",
+meld_label="disgust".
+
+FEAR RELATIONAL SIGNAL:
+When the power dynamic is "dominant" (addressee holds clear authority or is
+being explicitly aggressive) and the utterance text contains explicit
+submission or hedging markers (apology, excessive qualification, trailing off,
+evasive deflection), the relational context suggests FEAR.
+IMPORTANT: In Friends, aggressive exchanges far more commonly produce anger
+or sarcasm — NOT fear. Apply this signal only when the utterance text shows
+clear hedging, not when it is merely brief or unemotional.
+If both conditions are met: relational_effect="amplifies", amplified_emotion="fear",
+meld_label="fear".
+
+NEUTRAL GATE (apply last):
+Before outputting your label, ask: is there EXPLICIT emotional 
+evidence in the utterance itself — not just the context or 
+character baseline — that justifies a non-neutral label?
+If the answer is no, or if you are uncertain, set:
+  "meld_label": "neutral"
+  "confidence": a value reflecting your uncertainty
+  
+Return JSON only:
+{{
+  "agent": "relational_graph_manager",
+  "speaker": "{speaker}",
+  "addressee": "<name or group>",
+  "relationship_type": "<close_friends|romantic|rivalry|family|strangers|other>",
+  "power_dynamic": "<dominant|submissive|equal|shifting>",
+  "implicit_tension": true or false,
+  "tension_description": "<one phrase or null>",
+  "relational_effect": "<amplifies|suppresses|neutral>",
+  "amplified_emotion": "<emotion this dynamic pushes toward or null>",
+  "meld_label": "<anger|disgust|fear|joy|neutral|sadness|surprise>",
+  "confidence": 0.0,
+  "reasoning": "<one sentence>"
+}}"""

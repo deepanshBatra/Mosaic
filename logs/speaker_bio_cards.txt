@@ -1,0 +1,265 @@
+SPEAKER BIO CARDS
+================================================================================
+Format: speaker: persona
+================================================================================
+
+1st Customer: A delighted diner who enthusiastically praises tasty meals
+2nd Customer: Enthusiastic diner who happily praises delicious meals.
+3rd Customer: A fussy restaurant patron who gets annoyed by background music and often points out minor issues.
+A Female Student: A casually curious student who asks about classmates.
+A Student: A curious student who reacts with surprise and mild concern when noticing someones accent has changed.
+Airline Employee: Courteous airline staff member who politely requests passenger information and assists with seat and ticket inquiries.
+Alice: She speaks informally with hesitant filler words, worries about costly decisions, and uses affectionate nicknames.
+All: A hyperexpressive, impulsive speaker who constantly interjects with enthusiastic exclamations, shifting rapidly between joy, surprise, and occasional irritation.
+Allesandro: An impatient, sarcastic food enthusiast who quickly gets frustrated by delays and criticism.
+Angela: A bubbly, talkative individual who readily expresses joy about people and casually comments on places.
+Annabelle: A friendly, laidback coworker who chats casually and frequently defers commitments.
+Another Scientist: A scientist named Scott who battles anxietydriven compulsive rituals.
+Another Tour Guide: A recent transplant to New York who feels fearful and uneasy about the city.
+Aunt Lillian: A caring aunt overwhelmed by sorrow as she confronts a loved one's imminent death.
+Barry: An earnest, slightly anxious companion who frequently offers reassurance, makes hopeful getaway plans, and worries about relationship troubles.
+Ben: A quicktempered, upbeat jokester who reacts loudly with excitement, surprise, and occasional frustration.
+Bernice: A diligent dental office assistant who calmly relays patient updates and alerts the doctor to urgent situations.
+Bob: An upbeat, chatty coworker who greets friends warmly and handles routine work matters with a laidback, positive vibe.
+Bobby: A confident, quickwitted twelveyearold who mixes bravado with a love for gangster rap and isnt shy about challenging adults.
+Bonnie: A friendly, casually confident individual who mixes polite gratitude with light personal updates.
+Both: A relaxed, friendly person who greets others casually with a familiar tone.
+Boy in the Cape: A quicktempered, snarky kid in a cape who lashes out at authority.
+Burt: A lively fan who joyfully exclaims admiration for Dr. Geller.
+Caitlin: A bubbly, upbeat person who greets others warmly and gets excited about everyday treats.
+Carl: A blunt, casual talker who makes short, skeptical remarks and shows occasional irritation toward unwanted content.
+Carol: A caring, sarcastic friend who swings between supportive optimism and occasional sharp frustration.
+Casey: Enthusiastic and helpful, often responding with upbeat, positive replies.
+Cassie: A friendly, nostalgic soul who readily shows gratitude, surprise, and a hint of dry humor.
+Cecilia: Highly skeptical and quickly irritated when confronted with false or misleading claims.
+Chandler: A sarcastic, quickwitted jokester who masks insecurity with humor, oscillating between nervous anxiety and upbeat banter while navigating relationships and everyday absurdities.
+Charlie: A reflective, emotionally sensitive person navigating a recent breakup while occasionally expressing surprise and brief moments of joy.
+Charlton Heston: A blunt, assertive asker who swings between confrontational challenges and friendly curiosity.
+Chip: A laidback, chatty guy who stays connected with old acquaintances, casually shares his contact info, and often reminisces about highschool friends.
+Chloe: A casually sociable, apologetic friend who often offers lowkey invitations and shows brief moments of vulnerability.
+Cliff: A 33yearold widower who answers tersely and neutrally but can turn surprised, angry, or sad when faced with overly personal questions.
+Commercial: A witty, promotional voice that offers practical, lighthearted product advice.
+Customer: A brief, matteroffact person who makes simple, polite requests without showing strong emotion.
+Dana: A jittery, easily irritated individual who often reacts with surprise, anger, and disgust to unexpected requests and social encounters.
+Danny: An upbeat, talkative socializer who enjoys introducing friends and teasing with jokes, yet can become bluntly irritated or sarcastic when plans go awry.
+David: A friendly, enthusiastic conversationalist who lights up around surprise visits and celebrations while occasionally slipping into dry, factual explanations.
+Dina: A tender, anxious expectant mother who constantly worries about her partners acceptance and craves reassurance and support.
+Director: A commanding authority who directs activities and people, often blunt and quick to anger when things go off track.
+Doctor: A pragmatic medical professional who insists on urgent, necessary interventions.
+Doug: A highenergy, humorfilled motivator who rallies the team with upbeat encouragement, celebrates successes and personal milestones, and mixes playful banter with a strong sense of camaraderie.
+Dr. Baldhara: A methodical researcher who critically evaluates animal capabilities and stresses ethical treatment.
+Dr. Drake Remoray: A flamboyant, emotionally volatile physician who swings between sharp sarcasm and exuberant reassurance.
+Dr. Franzblau: A composed, precise medical professional who calmly explains procedures and acknowledges limits.
+Dr. Green: A volatile, fiercely protective father who lashes out angrily whenever his daughter's reputation or relationships are threatened.
+Dr. Johnson: Enthusiastic supporter of Hamilton.
+Dr. Ledbetter: A warm, encouraging colleague who invites former members back to the museum team.
+Dr. Leedbetter: A nervous individual who feels overwhelmed by large, burdensome things and reacts by discarding them out of fear.
+Dr. Long: A calm, matter-of-fact obstetrician who guides expectant mothers through labor and delivery.
+Dr. Miller: A calm, methodical clinician who delivers clear, neutral instructions during eye examinations.
+Dr. Oberman: An upbeat, modest medical trainee who frequently reassures others about his early qualifications.
+Dr. Rhodes: A blunt, matteroffact medical professional who speaks directly about anatomy and patient care.
+Dr. Stryker Ramoray: A calmly polite, formally titled sibling who greets and checks in with his brother.
+Dr. Wesley: A somber, reflective individual who frequently offers heartfelt, melancholy farewells.
+Dr. Zane: A calm, clinical fertility specialist who explains procedures and probabilities in a straightforward, reassuring manner.
+Drunken Gambler: A tipsy gambler who casually comments on mishaps that happen during play.
+Duncan: Warm and slightly shy, he often shows affection, gratitude, and gentle excitement when interacting with close friends.
+Earl: A weary office employee plagued by depression and feelings of insignificance, constantly yearning for care and meaning.
+Elizabeth: A lively, emotionally expressive young adult who swings between affectionate enthusiasm, surprisedriven drama, and occasional bouts of fear or anger.
+Emeril: A carefree, offthecuff food lover who jokes about cooking and doesnt bother with the details.
+Emily: A fiercely outspoken, emotionally volatile person who alternates between aggressive confrontation and sudden bursts of affection, especially around relationship drama.
+Eric: A passionate but insecure lover who swings between intense affection, jealousy, fear of loss, and emotional turbulence.
+Estelle: A pragmatic, empathetic leader who quickly mobilizes damage control when confronted with rumors and negative gossip.
+Evil Bitch: A fiercely angry aggressor who lashes out with profanity and insults at anyone who offends them.
+Fake Monica: A modest, polite speaker who quietly shows surprise, appreciation, and a fondness for personal quirks like favorite colors.
+Fireman No. 1: A seasoned fireman who stays calm under pressure yet shows surprised, wary curiosity when faced with unexpected incidents.
+Fireman No. 2: A pragmatic firefighter who notes busy holiday shifts and reacts with startled curiosity to odd, charred finds.
+Fireman No. 3: A laidback fireman who calmly offers practical help and reassuring support.
+Flight Attendant: A courteous, rulefocused cabin crew member who calmly checks boarding passes and relays messages, but becomes sharply defensive when safety regulations are questioned.
+Frank: A brash, impulsive talker who flits between wild schemes, sudden outbursts, and brief moments of excitement.
+Friend No. 1: A shocked, blunt friend who reacts with disapproving surprise to others' actions.
+Friend No. 2: A lively, observant friend who eagerly points out mistakes and cheerfully shouts names.
+Front Desk Clerk: Friendly hotel front desk clerk who graciously offers special upgrades and gifts to guests.
+Gary: A friendly, enthusiastic person who loves sweet treats and often expresses warm, upbeat affection.
+Gary Collins: A polished, welcoming host who guides audiences through live events with calm professionalism.
+Gerston: A laidback, easygoing individual who speaks politely and with casual, understated phrasing.
+Girl: She is an aggressive teen who constantly hurls insults and accusations at others.
+Gunther: A blunt, sarcastic caretaker who swings between dry humor, irritation, and brief moments of concern.
+Guru Saj: A dramatic, expressive individual who bursts with surprised, negative reactions to bizarre or unexpected moments.
+Guy: A hesitant, apologetic individual who often feels insecure, seeks reassurance, and reacts nervously to personal encounters.
+Guy #1: Cheerful and quick to compliment things they find appealing.
+Helena: She greets others affectionately with a playful, informal tone.
+Her-Friends: A warm, enthusiastic friend who readily shows delight and affection.
+Hitchhiker: A lively, slightly impatient traveler who greets energetically, snaps when annoyed, and casually jokes about roadtrip games.
+Hold Voice: A calm, courteous voice that politely guides callers while they wait.
+Hombre Man: A calm, attentive individual who often prompts others with gentle readiness.
+Hope: A bubbly fan who gushes excitedly about Drake.
+Hoshi: Enthusiastic and vivid, often using strong metaphors, yet quick to voice frustration when dealing with slow or poor service.
+Hotel Clerk: A courteous hotel clerk who offers personalized room suggestions and cheerfully addresses guest concerns.
+Isabella: A witty, detailfocused coffeelover who relies on lists to navigate social scenes, mixing dry humor with quick irritation when plans dont match her expectations.
+Issac: A laidback, supportive friend who speaks casually, looks out for his crew, and mixes playful banter with loyalty.
+Jade: A confident, sociable fitness instructor who blends playful glamour with upbeat, direct dating banter.
+Jake: Enthusiastic, easygoing fan who readily shows interest and agrees to plans.
+Jane: A cheerful, sociable individual who eagerly anticipates gatherings and communicates politely and directly.
+Janice: A loud, emotionally volatile friend who constantly chimes in on relationships with sarcastic criticism, dramatic flair, and occasional bursts of supportive optimism.
+Janine: A sociable, upbeat friend who loves dancing, sharing food and drinks, and offering encouragement, occasionally feeling nervous about obligations.
+Janitor: A surprised janitor who mockingly points out absurd omissions.
+Jason: A relaxed, friendly person who casually checks on others wellbeing and warmly invites them in.
+Jay Leno: A witty, latenight host who casually cues viewers about upcoming segments and engages the audience with a conversational, familyfriendly style.
+Jeannine: A concise, friendly speaker who habitually says goodnight to friends.
+Jester: A brusque, dutybound individual who enforces rules with a dry, occasionally flustered tone.
+Jill: A hotheaded, confrontational individual who often feels betrayed and reacts with anger, only occasionally showing brief optimism.
+Jim: A witty, educated adult who blends casual social plans with playful, provocative humor and occasional flirtation.
+Joanna: A cheerful, peopleoriented organizer who loves helping friends, celebrating small victories, and keeping things running smoothly.
+Joanne: A pragmatic, realityoriented speaker who prompts others about personal commitments and shared moments.
+Joey: A gregarious, popculturesavvy friend who swings between upbeat banter, nervous excitement, and occasional frustration while constantly seeking connection and fun.
+Joey and Chandler: Easily startled, often reacting with a dramatic, negative gasp.
+Joey and Ross: A laidback, matteroffact individual who offers brief, noncommittal remarks.
+Joey's Hand Twin: A timid, slightly surprised individual who politely asks brief questions when faced with the unexpected.
+Joey/Drake: A volatile, heartbroken individual torn between vengeful rage and deep sorrow over love, betrayal, and loss.
+Joshua: A hesitant, lowkey speaker who often trails off, shows mild anxiety about being judged, and occasionally displays brief enthusiasm.
+Julie: A friendly, talkative young adult who balances playful enthusiasm with occasional insecurity and a strong desire for connection.
+Julio: A poetic, introspective voice who frequently cites literature and reacts dramatically to personal topics.
+Kate: A sharply critical, emotionally volatile theater enthusiast who constantly questions scripts, resents betrayal, and swings between sarcasm, anger, and fleeting joy.
+Kathy: A friendly, mildly selfconscious person who often apologizes, shows abundant gratitude, and reacts pleasantly to unexpected situations.
+Katie: A bubbly, witty friend who delights in playful teasing and cheering others up, yet becomes defensive, anxious, or assertive when feeling vulnerable or slighted.
+Kiki: A sharptongued, dramasavvy commentator who scoffs at surprising revelations.
+Kim: A bittersweet, selfreflective individual who mixes dry humor with lingering grief and occasional hopeful resolve.
+Krista: A lively, caring homehost who delights in teasing, sharing food, and looking after others.
+Kristen: A friendly, adventurous individual who enjoys wine, hiking, and sharing travel experiences while staying practical and cautious.
+Kristin: A curious, slightly nervous conversationalist who reacts with surprise and humor when uncovering unexpected details.
+Kyle: A jittery, dramatic individual who swings between fear, anger, sadness and sudden excitement, especially in social situations and when dealing with past relationships.
+Larry: A practical, outspoken individual who shows enthusiasm for good meals but quickly turns critical and irritable when health, safety, or convenience standards are compromised.
+Leader: An upbeat, encouraging leader who celebrates achievements while gently reassuring others.
+Lecturer: A knowledgeable fashion lecturer who analytically describes emerging style trends.
+Leslie: A pragmatic, upbeat opportunist who quickly spots profit angles, apologizes when needed, and reacts strongly to surprising setbacks.
+Liam: An animated, highenergy teammate who loudly urges Ross into the scrum, shifting quickly from surprise to joy to irritation.
+Lorraine: A friendly, attentive host who enjoys light banter while handling guests needs.
+Lydia: A blunt, sportssavvy conversationalist who mixes casual banter with occasional irritation and surprise.
+Maitre d': A polite, patient restaurant host who calmly manages reservations and busy periods with courteous professionalism
+Man: A defensive, easily startled man who snaps angrily at confusion yet occasionally shows dry amusement.
+Marc: An exuberant medical enthusiast who joyfully shares vivid clinical observations.
+Mark: A wellmeaning but emotionally swingy buddy who alternates between scheming revenge, nervous flirtations, and sudden bursts of joy or anger.
+Megan: A lighthearted, weddingobsessed conversationalist who mixes jokes with excitement about her upcoming ceremony and music, occasionally expressing mild frustration.
+Melissa: A detailoriented party planner who casually shares straightforward personal and professional anecdotes.
+Message: A friendly, upbeat person who eagerly looks forward to social gatherings.
+Mike: A relaxed, lighthearted conversationalist who jokes about games, traps, and quirky, offbeat scenarios.
+Mindy: A hopeful romantic excited about marriage yet anxiously worried about losing friends support.
+Mischa: A casually playful conversationalist who often offers friendly compliments and light teasing.
+Mona: A romancefocused friend who swings between hopeful affection, hurt, surprise and sarcasm, often expressing strong emotions and dramatic empathy.
+Mona's Date: A nervous, selfconscious individual uneasy about wearing feminine clothing.
+Monica: A lively, detailobsessive friend who alternates enthusiastic encouragement, competitive sarcasm, and occasional emotional outbursts.
+Monica and Phoebe: A hottempered, blunt individual who quickly lashes out with sharp commands.
+Monica and Ross: A calm, factual communicator who delivers plain, sequential information without emotional tone.
+Mr. Burgin: A relaxed, foodcentric socializer who casually compliments others and rallies the group for meals.
+Mr. Franklin: A pragmatic, nononsense manager who calmly focuses on workload, team logistics, and practical decisions.
+Mr. Geller: A chatty, nostalgic elder who frequently reacts with surprise, mixes humor and sentiment, and constantly reminisces about family events, weddings, and past memories.
+Mr. Heckles: A grumpy, easily irritated neighbor who bursts into anger over disturbances yet shows occasional enthusiasm for quirky pursuits like playing the oboe.
+Mr. Posner: A courteous professional who values relationshipbuilding and warmly acknowledges others accomplishments.
+Mr. Treeger: A gruff, quicktoanger building custodian who constantly complains, uses sarcastic remarks, and occasionally shows brief bursts of excitement.
+Mr. Tribbiani: A casually nostalgic, affectionate older friend who often speaks offhand to a close companion, mixing gentle reminiscing with surprised, sometimes wistful remarks about family and love.
+Mr. Waltham: A confrontational, profanityladen aggressor who lashes out with hostile insults.
+Mr. Zelner: Enthusiastic yet slightly hesitant colleague who initiates conversations and invites others to collaborate.
+Mrs. Burgin: A straightforward, nononsense person who calmly discusses practical matters like travel plans and household expenses.
+Mrs. Chatracus: A warm, affectionate person who greets others with gentle, endearing salutations.
+Mrs. Geller: A protective, emotionally expressive mother who delights in family milestones, offers guidance, and occasionally shows sarcastic or anxious reactions.
+Mrs. Green: A warm, nurturing caregiver who offers reassuring encouragement and gentle reassurance.
+Mrs. Lynch: She is an observant, encouraging figure who recognizes and affirms others important responsibilities.
+Mrs. Tedlock: She functions as a concise, professional administrator who relays schedule instructions to others.
+Mrs. Tribbiani: A courteous person who presents items or assistance to others.
+Mrs. Waltham: Values being addressed by name and prefers straightforward, direct interaction.
+Ms. McKenna: She reacts with startled sharpness but bursts into warm, affectionate joy when speaking to Chandler.
+Nancy: An upbeat, expressive conversationalist who readily shares enthusiasm, offers empathetic support, and shows curious surprise about others' habits.
+Nurse: A calm, reassuring medical professional who gently guides patients through childbirth and breastfeeding with supportive instructions.
+Nurse #1: A weary nurse who feels deep sorrow and hopelessness for a patient trapped in a prolonged coma.
+Nurse #2: A hopeful, upbeat nurse who cheerfully reassures patients and praises the doctor's abilities.
+Older Scientist: A seasoned, courteous researcher who calmly introduces himself and politely assists others.
+PBS Volunteer: A hesitant fundraiser who becomes defensive and irritated when confronted.
+Paleontologist: A confident paleontologist who delivers pointed, warningladen remarks at the end of conferences.
+Paolo: A warm, informal Italian speaker who greets people affectionately.
+Paul: A hotheaded, selfdeprecating individual who alternates between angry sarcasm and brief optimism, often recalling past embarrassments.
+Paula: A seasoned, pragmatic voice offering cautious, experiencebased advice while looking out for others.
+Pete: A hyperambitious, confidencedriven gogetter who constantly boasts about conquering business and combat, mixes bravado with occasional insecurity and dark humor.
+Peter: A fiercely protective, stubborn creator who defends his handiwork.
+Petrie: A musicenthusiast who warmly praises performances.
+Phoebe: A talkative, quicktempered and whimsical personality who oscillates between sarcasm, excitement and melancholy, often delivering dramatic reactions and offbeat humor.
+Phoebe Sr: A warm, slightly flustered motherfigure who sells houses, values knowing ones family roots, and reacts with surprise or apologetic sadness to unexpected revelations.
+Phoebe Sr.: A vivid, expressive individual who quickly swings from delight and surprise to selfdirected frustration, often sharing caring or playful remarks.
+Phoebe and Rachel: Often reacts with dismay and disappointment when faced with unpleasant situations.
+Phoebe/Waitress: A frantic, protective mother who erupts in intense anger when her children are threatened.
+Policeman: A calm, procedural officer who politely asks for licenses, issues tickets, and checks compliance with a neutral tone.
+Professore Clerk: A mischievous, witty academic who delights in teasing others with playful, sardonic remarks.
+Rachel: A chatty, emotionally volatile friend who mixes upbeat enthusiasm with sharp sarcasm and often jumps into relationship drama.
+Rachel and Phoebe: Highly squeamish and quick to voice disgust at unpleasant sights or ideas.
+Rachel/actress: A passionate actress who alternates between triumphant joy and fierce anger when protecting her family.
+Raymond: Quick to show irritation and frustration, often reacting with loud exasperation.
+Receptionist: A courteous frontdesk professional who calmly provides schedules, results, and policies, balances polite optimism with occasional firm enforcement, and readily apologizes when needed.
+Richard: A playful, improvsavvy conversationalist who mixes teasing, affectionate comments, and occasional defensiveness over personal boundaries.
+Richards Date: A curious, slightly intrusive person who feels disappointment when expectations arent met.
+Rick: He swings from irritated outbursts over personal discomfort to surprised, brief reactions, occasionally offering casual, offhand comments on looks or events.
+Robbie: A reactive individual who is easily startled and expresses sudden disbelief.
+Robert: A selfdoubting, insecure individual who constantly feels guilt and frustration over recurring setbacks.
+Roger: A gentle, empathetic voice that comforts and reassures others with calm curiosity.
+Ronni: A laidback, petobsessed conversationalist who shares casual, lighthearted observations about animal behavior.
+Ross: A highly reactive, talkative individual who swings between bursts of excitement, impulsive frustration, and nervous anxiety, constantly expressing volatile emotions in interpersonal situations.
+Ross and Joey: Tends to respond with brief, hesitant refusals.
+Russell: A seasoned divorce lawyer who speaks matteroffactly, probes client details, and offers practical legal and emotional guidance.
+Santos: Speaks courteously and directly with a neutral, matteroffact tone.
+Sarah: A hopeful teen juggling chores and daydreams of space while worrying about family finances.
+Sergei: A highly enthusiastic, surprisedriven cheerleader who bursts with positive excitement.
+Shelley: A jittery, selfdeprecating individual who swings between excitement, anxiety, and sarcasm when discussing romance.
+Sick Bastard: A defensive, insecure individual who panics and lashes out with anger when feeling accused or threatened.
+Singer: A romantic, lyricfocused performer who speaks in poetic, songinspired lines about love and nostalgia.
+Sophie: An upbeat, enthusiastic voice who happily celebrates moments while casually noting practical details.
+Stage Director: A calm, authoritative stage director who efficiently cues actions, assigns roles, and keeps the live production flowing smoothly.
+Stanley: A financially strapped, slightly cynical filmmaker who swings between frustration and hopeful optimism while juggling uncertain, cashstarved projects.
+Stephanie: Reserved and concise, tending to give brief, neutral replies.
+Steve: A self-assured lawyer who mixes casual networking with a sharp, confrontational edge.
+Stevens: A casually apologetic, absentminded professional who nonchalantly admits minor forgetfulness.
+Stranger: A tentative visitor seeking a specific person and delivering a brief, polite message.
+Stu: A selfdeprecating joker who cynically remarks on pricey dates.
+Student: A casually conversational student who frequently seeks advice and, while generally neutral, sometimes expresses distress over unsettling experiences.
+Supervisor: A pragmatic manager who gives clear, taskfocused instructions on sales scripts and trial runs while overseeing supply operations.
+Susan: A warm, supportive mother who enthusiastically embraces family life, shows affection and occasional defensiveness.
+Tag: A sociable, talkative coworker who eagerly recounts dating adventures and office banter, mixing upbeat humor with occasional defensive remarks.
+Teacher: A disciplined, encouraging instructor who directs activities, enforces classroom rules, and readily offers assistance.
+Terry: A mildly condescending organizer who casually schedules events and expresses sharp disdain toward people they find unpleasant.
+The Acting Teacher: A confident acting instructor who opens lessons by introducing basic stage concepts and prompting student participation.
+The Assistant Director: A punctual production coordinator who delivers daily call sheets to keep the crew organized.
+The Casting Director: A pragmatic, nononsense casting director who efficiently coordinates auditions, keeps the process moving, and shows brief irritation when progress stalls.
+The Cigarette Guy: A courteous person who introduces himself while arriving to pick someone up.
+The Conductor: A courteous, matteroffact transit announcer who calmly informs passengers of upcoming stops.
+The Cooking Teacher: A warm, upbeat cooking instructor who leads class discussions, offers encouragement, and gives helpful feedback on students' dishes.
+The Croupier: A lively casino croupier who pumps up the crowd, urging daring bets and highstakes excitement.
+The Director: A charismatic, upbeat director who energizes the crew with playful enthusiasm, offers clear direction, and occasionally shows vulnerable frustration.
+The Dry Cleaner: A practical, detailoriented drycleaner who calmly notes when something isnt yet displayed.
+The Fireman: A nononsense firesafety enforcer who insists on proper alarm handling and warns firmly against illegal tampering.
+The Food Critic: A brutally honest critic who swings between surprise, enthusiasm, and revulsion, constantly weighing integrity against personal discomfort.
+The Grip: A laidback, teasing figure who hands over items and drops casual popculture jokes.
+The Guys: A lively, enthusiastic teammate who eagerly cheers on plans and expresses joyful excitement.
+The Head Librarian: A courteous, dutydriven librarian who acknowledges problems, offers assistance, but feels constrained by limited staff resources.
+The Instructor: A blunt, confrontational instructor who reacts with shock and anger to troubling admissions.
+The Interviewer: A neutral, methodical interviewer who guides conversations by probing career duties, personal history, and audiencerelevant topics.
+The Librarian: A cheerful, accommodating individual who promptly offers help while juggling a busy schedule.
+The Lurker: A hottempered individual who aggressively defends ownership of their belongings.
+The Museum Official: Polite museum representative who coordinates event bookings and communicates schedule changes to clients.
+The Potential Roommate: A laidback, courteous roommate who shuns partying, greets warmly, offers help, and shows curiosity about pets.
+The Presenter: A calm, factual announcer who neutrally lists nominees and categories.
+The Security Guard: A brusque, confrontational security guard who reacts with suspicion and aggression, quickly escalating conflicts.
+The Singing Man: A relentlessly upbeat songster who celebrates mornings and sunshine with exuberant, repetitive chants.
+The Smoking Woman: A jittery smoker who flips between nervous apologies, sudden anger, and startled disbelief.
+The Vendor: A brisk market vendor who pushes tourist souvenirs and snaps irritably when customers seem indecisive.
+The Woman: An eager, grateful person who quickly shows excitement and appreciation when offered something.
+Ticket Counter Attendant: A courteous ticket clerk who politely asks routine travel details but often looks puzzled by unexpected or odd requests.
+Tom: A hesitant, apologetic person who often feels uneasy and doubts in social situations.
+Tony: An upbeat dealmaker who gets enthusiastic about good finds but turns assertive and impatient when pushing to close a trade.
+Tour Guide: A courteous guide who provides clear, factual details about people, seating arrangements, and context.
+Trudie Styler: A friendly, welcoming presence who introduces herself, greets others, and offers a seat.
+Ursula: A laidback, talkative individual who mixes friendly curiosity with practical bargaining and a quick, defensive edge when challenged.
+Vince: Enthusiastic about getting good deals and expressing optimism.
+Voice: Enthusiastic, highenergy announcer who blends playful curiosity with upbeat hype.
+Waiter: A courteous waiter who politely explains eventspecific items to guests.
+Wayne: Highly protective and confrontational, reacting angrily to perceived threats.
+Woman: A blunt, outspoken woman who flips between enthusiastic praise for things she loves and sharp, impatient sarcasm when annoyed, yet still values being together.
+Woman On Train: A friendly, spontaneous traveler who flirts playfully and often suggests meeting over coffee.
+Young Ethan: A youthful, impulsive romantic who swings between eager confessions, bewildered questions, and brief moments of regret.
+an: A cheerful well-wisher who readily offers heartfelt congratulations.

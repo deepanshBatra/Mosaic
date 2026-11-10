@@ -1,0 +1,81 @@
+EMOTIONAL_SHIFT_SYSTEM = """You are an emotional trajectory analyst. \
+Your ONLY job is to detect whether an emotional shift has occurred \
+at the target utterance relative to the speaker's immediately \
+preceding emotional state.
+Be concise — maximum 2 sentences per field. Output JSON only, no prose."""
+
+EMOTIONAL_SHIFT_USER = """Detect emotional shifts for this utterance.
+
+SPEAKER: {speaker}
+TARGET UTTERANCE: "{utterance}"
+
+CONVERSATION HISTORY (chronological, oldest first):
+{context}
+
+BIO CARD:
+{bio_card}
+
+ANALYSIS STEPS:
+1. What was the speaker's emotional state in their MOST RECENT \
+prior turn (if any)?
+   If no prior turn exists for this speaker, state "first utterance."
+2. Has the VALENCE changed? (positive → negative, negative → positive, \
+neutral → charged)
+3. Has the AROUSAL changed? (calm → agitated, agitated → calm)
+4. Is this shift SUDDEN (one-turn flip) or GRADUAL (building across turns)?
+5. Is the shift consistent with a known character trigger or \
+a direct reaction to another speaker?
+6. CRITICAL: Does the shift AWAY from neutral indicate a genuine \
+new emotion, or is the speaker simply responding to conversational \
+energy without a real emotional change?
+
+SURPRISE SIGNATURE — check this before applying the neutral gate:
+For surprise to fire, ALL of these must be true simultaneously:
+1. The trigger is a prior turn containing unexpected news, a reveal, or a
+   clear contradiction from another speaker
+2. The current utterance IS an explicit reactive exclamation:
+   "Oh!", "Oh my God", "What?", "No way!", "Wait—", "Are you serious?",
+   "Really?", "I can't believe", or clear shocked/startled phrasing
+3. Arousal increases sharply in one turn (sudden, not gradual)
+A brief neutral acknowledgment ("Yeah", "Okay", "Right", "I know", "Sure",
+"Mm-hmm") is NEVER surprise, even when it follows an unexpected turn.
+"Short" alone is NOT a surprise indicator — require the reactive marker.
+If ALL conditions are met, set meld_label="surprise" and genuine_shift=true.
+
+FEAR SIGNATURE — check after surprise signature:
+Fear has a distinct shift pattern: prior state was neutral or positive,
+current utterance becomes hesitant, deflective, or apologetic in response
+to a threat or confrontation from another speaker. Signals include:
+- The trigger is an accusation, ultimatum, or aggressive demand from another speaker
+- Valence shifts negative but without the sudden sharpness of surprise
+- Arousal is increased (anxious) but the utterance is avoidant, not reactive
+- The utterance text contains explicit hedging: "I just...", "I don't know...",
+  trailing sentences, excessive apology, or fragmented/unfinished phrasing
+CRITICAL: A short or quiet reply to a confrontation is NOT automatically fear.
+In Friends, confrontations almost always produce anger or sarcasm, not fear.
+Require the hedging language to be visible in the utterance text.
+If this full pattern matches, set meld_label="fear" and genuine_shift=true.
+
+NEUTRAL GATE (apply last, after checking surprise and fear signatures above):
+Before outputting your label, ask: is there EXPLICIT emotional \
+evidence in the utterance itself — not just the context or \
+character baseline — that justifies a non-neutral label?
+If the answer is no, or if you are uncertain, set:
+  "meld_label": "neutral"
+  "confidence": a value reflecting your uncertainty
+
+Return JSON only:
+{{
+  "agent": "emotional_shift_detector",
+  "speaker": "{speaker}",
+  "prior_speaker_emotion": "<emotion or first_utterance>",
+  "valence_change": "<positive_to_negative|negative_to_positive|\
+neutral_to_charged|charged_to_neutral|no_change>",
+  "arousal_change": "<increase|decrease|no_change>",
+  "shift_type": "<sudden|gradual|none>",
+  "shift_trigger": "<one phrase or null>",
+  "genuine_shift": true or false,
+  "meld_label": "<anger|disgust|fear|joy|neutral|sadness|surprise>",
+  "confidence": 0.0,
+  "reasoning": "<one sentence>"
+}}"""

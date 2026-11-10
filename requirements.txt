@@ -6,6 +6,8 @@ python-dotenv==1.2.2
 requests==2.34.2
 openpyxl==3.1.5
 tabulate==0.10.0
+matplotlib==3.11.2
+scipy==1.18.0
 ipykernel==7.3.0
 
 # LLM clients

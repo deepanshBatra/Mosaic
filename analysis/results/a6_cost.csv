@@ -1,0 +1,11 @@
+cid,model,calls_per_utt,input_tokens_per_utt,output_tokens_per_utt,settings,input_x_vs_L-ctx+bio,input_x_vs_Q-ctx
+L-utt,Llama-3.1-8B,1,238.64035714285714,58.72821428571429,"max_tokens=200, temperature=0",,
+L-ctx,Llama-3.1-8B,1,320.915,52.848214285714285,"max_tokens=200, temperature=0",,
+L-bio,Llama-3.1-8B,1,385.75678571428574,62.23535714285714,"max_tokens=200, temperature=0",,
+L-ctx+bio,Llama-3.1-8B,1,330.25678571428574,58.863214285714285,"max_tokens=200, temperature=0",,
+Q-utt,Qwen3-VL-8B-Thinking,1,238.64035714285714,52.29714285714286,"max_tokens=200, temperature=0",,
+Q-ctx,Qwen3-VL-8B-Thinking,1,320.915,55.95107142857143,"max_tokens=200, temperature=0",,
+L-council,Llama-3.1-8B,7,7547.7875,1129.0610714285715,"max_tokens=1200, temperature=0",22.854299522341382,
+L-agg70B,Llama-3.1-8B + 3.3-70B agg,7,7592.966785714286,1200.3757142857144,"max_tokens=1200, temperature=0",22.99109999902673,
+Q-council,Qwen3-VL-8B-Thinking,7,7469.238571428571,1062.1782142857144,"max_tokens=2048, temperature=0",,23.274819099850646
+*-norule / *-loo-*,aggregator only,1,,,"max_tokens=2048, temperature=0",,

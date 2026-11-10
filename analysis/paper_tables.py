@@ -15,63 +15,17 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import json
+import sys
 from collections import Counter
-from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.metrics import accuracy_score, f1_score, precision_recall_fscore_support
 
-ROOT = Path(__file__).resolve().parent.parent
-LOGS = ROOT / "logs"
-OUT = Path(__file__).resolve().parent / "results"
-SUBSAMPLE = ROOT / "data" / "meld_test_subsample_700.csv"
-TEST = ROOT / "data" / "test_sent_emo.csv"
-LABELS = ["anger", "disgust", "fear", "joy", "neutral", "sadness", "surprise"]
-SPECIALISTS = ["character_profiler", "relational_graph_manager", "social_dynamics_expert",
-               "context_manager", "emotional_shift_detector", "empathy_reasoner"]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import (CONDITIONS, LABELS, LOGS, RESULTS as OUT, SPECIALISTS, SUBSAMPLE, TEST,  # noqa: E402
+                    Bootstrapper, load_log, metrics, mf1, norm_label, parse_packet, wf1)
 
-
-@dataclass(frozen=True)
-class Condition:
-    cid: str          # short id used in the paper / tables
-    log: str          # file name in logs/
-    model: str
-    provider: str
-    desc: str
-
-
-# ---------------------------------------------------------------------------------------
-# Registry: every condition the paper reports. Add new runs here, nowhere else.
-# provider matters: LLaMA full-pipeline runs used Groq (llama-3.1-8b-instant); the
-# aggregator-only ablations re-ran the aggregator through OpenRouter.
-# ---------------------------------------------------------------------------------------
-CONDITIONS = [
-    Condition("L-utt",      "llama3.1_8b_baseline.csv",                         "Llama-3.1-8B", "groq", "single prompt, utterance only"),
-    Condition("L-ctx",      "llama3.1_8b_baseline_context.csv",                 "Llama-3.1-8B", "groq", "single prompt, +3-turn context"),
-    Condition("L-bio",      "llama3.1_8b_utterance_bio_cards.csv",              "Llama-3.1-8B", "groq", "single prompt, +bio card"),
-    Condition("L-ctx+bio",  "llama3.1_8b_context_bio_cards.csv",                "Llama-3.1-8B", "groq", "single prompt, +context +bio card"),
-    Condition("L-council",  "llama3.1_8b_mosaic_council.csv",                   "Llama-3.1-8B", "groq", "full MOSAIC council"),
-    Condition("L-agg70B",   "llama3.3_70b_aggregator_mosaic_council.csv",       "Llama-3.1-8B + 3.3-70B agg", "groq", "council, 70B aggregator"),
-    Condition("L-norule",   "llama3.1_8b_mosaic_council_ablation_norule.csv",   "Llama-3.1-8B", "openrouter", "aggregator re-run, rule-inverted prompt"),
-    Condition("L-loo-ctx",  "llama3.1_8b_mosaic_council_loo_contextmgr.csv",    "Llama-3.1-8B", "openrouter", "aggregator re-run, -context_manager"),
-    Condition("L-loo-emp",  "llama3.1_8b_mosaic_council_loo_empathy.csv",       "Llama-3.1-8B", "openrouter", "aggregator re-run, -empathy_reasoner"),
-    Condition("L-loo-shf",  "llama3.1_8b_mosaic_council_loo_shiftdetect.csv",   "Llama-3.1-8B", "openrouter", "aggregator re-run, -emotional_shift_detector"),
-    Condition("L-loo-soc",  "llama3.1_8b_mosaic_council_loo_socialdyn.csv",     "Llama-3.1-8B", "openrouter", "aggregator re-run, -social_dynamics_expert"),
-    Condition("L-reagg",    "llama3.1_8b_mosaic_council_reagg_control.csv",     "Llama-3.1-8B", "openrouter", "aggregator re-run, nothing dropped (control)"),
-    Condition("Q-utt",      "qwen3_8b_baseline.csv",                            "Qwen3-VL-8B-Thinking", "openrouter", "single prompt, utterance only"),
-    Condition("Q-ctx",      "qwen3_8b_baseline_context.csv",                    "Qwen3-VL-8B-Thinking", "openrouter", "single prompt, +3-turn context"),
-    Condition("Q-council",  "qwen3_8b_mosaic_council_subset.csv",               "Qwen3-VL-8B-Thinking", "openrouter", "full MOSAIC council"),
-    Condition("Q-norule",   "qwen3_8b_mosaic_council_ablation_norule.csv",      "Qwen3-VL-8B-Thinking", "openrouter", "aggregator re-run, rule-inverted prompt"),
-    Condition("Q-loo-ctx",  "qwen3_8b_mosaic_council_loo_contextmgr.csv",       "Qwen3-VL-8B-Thinking", "openrouter", "aggregator re-run, -context_manager"),
-    Condition("Q-loo-emp",  "qwen3_8b_mosaic_council_loo_empathy.csv",          "Qwen3-VL-8B-Thinking", "openrouter", "aggregator re-run, -empathy_reasoner"),
-    Condition("Q-loo-shf",  "qwen3_8b_mosaic_council_loo_shiftdetect.csv",      "Qwen3-VL-8B-Thinking", "openrouter", "aggregator re-run, -emotional_shift_detector"),
-    Condition("Q-loo-soc",  "qwen3_8b_mosaic_council_loo_socialdyn.csv",        "Qwen3-VL-8B-Thinking", "openrouter", "aggregator re-run, -social_dynamics_expert"),
-    Condition("Q-reagg",    "qwen3_8b_mosaic_council_reagg_control.csv",        "Qwen3-VL-8B-Thinking", "openrouter", "aggregator re-run, nothing dropped (control)"),
-    Condition("D-utt",      "deepseek_r1_distill_llama8b_baseline.csv",         "DeepSeek-R1-Distill-Llama-8B", "openrouter", "single prompt, utterance only (all API calls empty)"),
-]
 
 # (a, b, question) -- delta is b - a
 COMPARISONS = [
@@ -95,65 +49,6 @@ COMPARISONS = [
 
 
 # ---------------------------------------------------------------------------------------
-def norm_label(x) -> str:
-    s = str(x).strip().lower()
-    return s if s in LABELS else "unknown"
-
-
-def load_log(path: Path) -> pd.DataFrame:
-    df = pd.read_csv(path, low_memory=False)
-    df["record_id"] = df["record_id"].astype(str).str.strip()
-    df = df.drop_duplicates("record_id", keep="last").set_index("record_id")
-    df["pred"] = df["predicted_emotion"].map(norm_label)
-    # A row is an API failure if the runner wrote a fallback instead of a model answer.
-    fail = pd.Series(False, index=df.index)
-    for col in ("raw_response", "raw_aggregator_response"):
-        if col in df.columns:
-            fail |= df[col].fillna("").astype(str).str.strip().eq("")
-    if "reasoning" in df.columns:
-        fail |= df["reasoning"].fillna("").astype(str).str.contains("Fallback on error", regex=False)
-    df["api_fail"] = fail
-    return df
-
-
-def metrics(gold, pred) -> dict:
-    p, r, f, _ = precision_recall_fscore_support(gold, pred, labels=LABELS, zero_division=0)
-    return {
-        "acc": accuracy_score(gold, pred),
-        "wf1": f1_score(gold, pred, labels=LABELS, average="weighted", zero_division=0),
-        "mf1": f1_score(gold, pred, labels=LABELS, average="macro", zero_division=0),
-        "macro_recall": float(np.mean(r)),
-        **{f"P_{l}": p[i] for i, l in enumerate(LABELS)},
-        **{f"R_{l}": r[i] for i, l in enumerate(LABELS)},
-        **{f"F1_{l}": f[i] for i, l in enumerate(LABELS)},
-    }
-
-
-class Bootstrapper:
-    """Dialogue-clustered bootstrap: resample whole dialogues, since utterances within a
-    dialogue are not independent (and the council feeds its prior prediction forward)."""
-
-    def __init__(self, dialogue_ids: np.ndarray, n: int, seed: int = 0):
-        rng = np.random.default_rng(seed)
-        uniq = np.unique(dialogue_ids)
-        groups = {d: np.flatnonzero(dialogue_ids == d) for d in uniq}
-        self.samples = [np.concatenate([groups[d] for d in rng.choice(uniq, len(uniq))]) for _ in range(n)]
-
-    def ci(self, stat) -> tuple[float, float]:
-        vals = np.array([stat(ix) for ix in self.samples])
-        lo, hi = np.percentile(vals, [2.5, 97.5])
-        return float(lo), float(hi)
-
-
-def wf1(g, p):
-    return f1_score(g, p, labels=LABELS, average="weighted", zero_division=0)
-
-
-def mf1(g, p):
-    return f1_score(g, p, labels=LABELS, average="macro", zero_division=0)
-
-
-# ---------------------------------------------------------------------------------------
 def specialist_baselines(council_log: Path, sub: pd.DataFrame, tag: str) -> list[dict]:
     """Free baselines from the cached specialist packets: each specialist alone, plurality
     vote over the six specialists (ties -> neutral), and the oracle (any specialist right)."""
@@ -161,14 +56,8 @@ def specialist_baselines(council_log: Path, sub: pd.DataFrame, tag: str) -> list
     df["record_id"] = df["record_id"].astype(str)
     df = df.drop_duplicates("record_id", keep="last").set_index("record_id").reindex(sub["rid"])
     gold = sub["gold"].values
-    labels = {a: [] for a in SPECIALISTS}
-    for pkt in df["specialist_analysis_packet"].fillna("{}"):
-        try:
-            obj = json.loads(pkt)
-        except json.JSONDecodeError:
-            obj = {}
-        for a in SPECIALISTS:
-            labels[a].append(norm_label((obj.get(a) or {}).get("label", "neutral")))
+    parsed = [parse_packet(p) for p in df["specialist_analysis_packet"].fillna("{}")]
+    labels = {a: [r[a][0] for r in parsed] for a in SPECIALISTS}
     rows = []
     for a in SPECIALISTS:
         m = metrics(gold, labels[a])

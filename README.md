@@ -17,7 +17,11 @@ scripts/
   generate_ablation_notebooks.py   generated the notebook versions of the same ablations
   evaluate_subsample_logs.py  quick per-log classification report on the 700 subsample
 analysis/
+  common.py                   shared registry, loaders, metrics, bootstrap, figure style
   paper_tables.py             SINGLE SOURCE OF TRUTH for every number in the paper -> analysis/results/
+  a1_ ... a6_*.py             Tier A analyses (sampling validity, aggregator faithfulness, operating curve,
+                              error propagation, specialist redundancy, cost) -> results/, figures/
+docs/                         PAPER_PLAN.md, TIER_A_FINDINGS.md
 logs/                         one CSV per condition (predictions + all agent outputs)
 logs/archive/                 older prompt versions and partial runs
 ```
@@ -46,6 +50,8 @@ The full registry, including descriptions and providers, is `CONDITIONS` in [ana
 python -m venv .venv && .venv/Scripts/pip install -r requirements.txt
 .venv/Scripts/python analysis/paper_tables.py        # writes analysis/results/summary.md
 ```
+
+Tier A analyses (also no API calls) are listed in [docs/TIER_A_FINDINGS.md](docs/TIER_A_FINDINGS.md).
 
 ## Running new experiments
 

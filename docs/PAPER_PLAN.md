@@ -2,6 +2,8 @@
 
 All numbers below come from `analysis/paper_tables.py` (700-utterance subsample, dialogue-clustered bootstrap 95% CIs). "sig" = CI excludes 0.
 
+> **Updated after Tier A (2026-11-09)** — see [TIER_A_FINDINGS.md](TIER_A_FINDINGS.md) for the evidence behind C3, C4, C7, C8–C10.
+
 ## 1. What the data actually supports
 
 | # | Claim | Evidence | Status |
@@ -10,13 +12,16 @@ All numbers below come from `analysis/paper_tables.py` (700-utterance subsample,
 | C1b | The thinking model is robust to the same injection. | Qwen +0.015 (n.s.) | ✅ as "robust", ❌ as "improves" |
 | C2 | **Decomposition fixes contamination given the same information.** | Llama council vs ctx+bio single prompt: **+0.131 (sig)** | ✅ solid; not in the current draft |
 | C2b | …but the council does not beat the best single prompt. | Llama −0.047 vs utt-only (sig); Qwen −0.039 vs ctx (sig) | ✅ must be stated honestly |
-| C3 | **The aggregator, not the specialists, is the bottleneck.** | Oracle (any specialist right) 83%; Qwen plurality vote of specialists 0.548 ≈ aggregator 0.545; Qwen context_manager alone 0.556; 70B aggregator +0.002 (n.s.) | ✅ new; reverses current Finding 4 |
-| C4 | **"Conservative bias" is a policy dial, not structural.** Inverting the aggregator's neutral rules raises minority recall a lot and drops neutral recall; WF1 falls because neutral is 48% of the data; macro-F1 barely moves for Llama. | Llama disgust 0.21→0.53, fear 0.31→0.46, sadness 0.25→0.45, neutral 0.68→0.39; ΔMF1 −0.004 (n.s.) | ✅ replaces current Finding 6 framing |
+| C3 | **The LLM aggregator ≈ a confidence-weighted vote + neutral bias.** It adds no information beyond the vote; its overrides of the plurality are net-harmful in accuracy; the right label is often held by a minority of specialists that nothing can identify. | Council points on the vote curve (gap +0.003/+0.010); CV-tuned vote 0.504 (L) / 0.571 (Q) vs council 0.506 / 0.545; overrides helpful/harmful 80/90 (L), 35/46 (Q); 66% of errors have a correct specialist; 70B aggregator +0.002 (n.s.) | ✅ A2, A3; reverses current Finding 4 |
+| C4 | **"Conservative bias" is an operating point, and it comes from the specialists.** The aggregator rules pick the point on the vote's neutral/minority curve; L-norule lies on the same curve. 3 of 6 Llama specialists predict neutral 74–91% of the time; the aggregator's overrides push *away* from neutral. | Llama disgust 0.21→0.53, fear 0.31→0.46, neutral 0.68→0.39 under rule inversion, ΔMF1 −0.004 (n.s.); 196 of 248 overrides leave a neutral plurality; optimal vote bias is anti-neutral | ✅ A2, A3, A5; replaces current Finding 6 framing |
 | C5 | Specialist necessity depends on capacity: for Llama, shift detector and social dynamics matter; for Qwen no single specialist matters. | Llama −0.044, −0.040 (sig); Qwen all n.s. | ✅ (pending R1/R2 controls) |
 | C6 | Small-model specialists are themselves contaminated. | Llama context_manager / empathy_reasoner acc ≈ 0.24, neutral recall 0.17 / 0.25 | ✅ new |
-| C7 | Stratified subsample is a faithful proxy for the full test set. | Same ranking of all 8 conditions run on both (Spearman 1.0), subsample ≈0.015–0.026 lower | ✅ new; episode-arc *confound* itself still needs evidence (A1) |
+| C7 | Stratified subsample is a faithful proxy for the full test set; **the episode-arc confound is not present** in MELD test. | Same ranking (τ = 1.0), uniform −0.012…−0.026 offset, delta RMSE 0.006; episode clustering p = 0.65, position p = 0.23 | ✅ A1; the confound claim must be dropped |
+| C8 | The prior-prediction feedback makes labels sticky but causes no error cascades. | sticky-error rate +0.086 (L vs L-ctx), +0.070 (Q vs Q-ctx), sig; error lift n.s. | ✅ A4 |
+| C9 | Llama's specialists are individually contaminated / redundant. | ctx & emp accuracy 0.24; soc ≈ rel (κ 0.93) | ✅ A5 |
+| C10 | Cost: 7 calls, ≈23× input tokens per utterance. | | ✅ A6 |
 
-Claims to drop or soften: "bias is structural", "bottleneck is upstream of the aggregator", "7/8 removals hurt", "Qwen improves with context", "DeepSeek parsing failure" (it was empty API responses), "Qwen3 8B" (it is Qwen3-VL-8B-Thinking), and the architecture description (see §3).
+Claims to drop or soften: "episode-arc confound" (A1), "bias is structural", "bottleneck is upstream of the aggregator", "7/8 removals hurt", "Qwen improves with context", "DeepSeek parsing failure" (it was empty API responses), "Qwen3 8B" (it is Qwen3-VL-8B-Thinking), and the architecture description (see §3).
 
 ## 2. Proposed structure
 
@@ -47,7 +52,7 @@ Claims to drop or soften: "bias is structural", "bottleneck is upstream of the a
 
 ## 4. Experiments
 
-### Tier A — no API calls (analysis of existing logs)
+### Tier A — no API calls (analysis of existing logs) — ✅ DONE, see TIER_A_FINDINGS.md
 
 | ID | Experiment | Supports |
 |---|---|---|

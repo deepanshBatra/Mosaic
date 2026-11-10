@@ -31,9 +31,14 @@ RANDOM_SEED = 101
 ANNEALING_ITERS = 250000
 
 
-def build_subsample():
-    print(f"Loading raw test set from {RAW_TEST_CSV}...")
-    df = pd.read_csv(RAW_TEST_CSV)
+def select_dialogues(df: pd.DataFrame, seed: int = RANDOM_SEED, iters: int = ANNEALING_ITERS,
+                     target_total: int = TARGET_TOTAL, verbose: bool = True):
+    """Run the stratified simulated-annealing selection.
+
+    Returns (dlg_df, best_x, season_targets): the per-dialogue table, a 0/1 selection
+    mask over its rows, and the per-season utterance targets. Pure function of
+    (df, seed, iters, target_total); build_subsample() calls it with the defaults.
+    """
     total_full = len(df)
     
     # Dialogue-level aggregation
@@ -63,14 +68,15 @@ def build_subsample():
     full_props = (df["Emotion"].value_counts(normalize=True)[EMOTIONS]).values
     speaker_props = np.array([(df["Speaker"] == s).mean() for s in MAIN_SPEAKERS])
     season_counts_full = np.bincount(seasons, weights=dlg_utts)
-    season_targets = np.round(season_counts_full / total_full * TARGET_TOTAL).astype(np.int32)
-    season_targets[2] += TARGET_TOTAL - season_targets.sum()  # Season 3 adjustment to reach exactly 700
+    season_targets = np.round(season_counts_full / total_full * target_total).astype(np.int32)
+    season_targets[2] += target_total - season_targets.sum()  # Season 3 adjustment to reach exactly target_total
 
-    print(f"Total full utterances: {total_full}")
-    print(f"Season target utterances: {season_targets.tolist()}")
+    if verbose:
+        print(f"Total full utterances: {total_full}")
+        print(f"Season target utterances: {season_targets.tolist()}")
 
     # Deterministic Simulated Annealing
-    np.random.seed(RANDOM_SEED)
+    np.random.seed(seed)
 
     # Initial state: pick ~26.8% of dialogues per season
     x = np.zeros(N, dtype=np.int32)
@@ -88,7 +94,7 @@ def build_subsample():
 
     def calc_cost(tot_u, s_u, emo_c, spk_c, se_c):
         # 1. Target total utterance penalty
-        c_u = (tot_u - TARGET_TOTAL) ** 2 * 30.0
+        c_u = (tot_u - target_total) ** 2 * 30.0
         # 2. Season balance penalty
         c_s = np.sum((s_u - season_targets) ** 2) * 10.0
         # 3. Emotion class balance (normalized chi-squared)
@@ -111,8 +117,8 @@ def build_subsample():
     T_init = 100.0
     T_min = 0.001
 
-    for it in range(ANNEALING_ITERS):
-        T = T_init * (T_min / T_init) ** (it / ANNEALING_ITERS)
+    for it in range(iters):
+        T = T_init * (T_min / T_init) ** (it / iters)
         move_type = np.random.rand()
 
         if move_type < 0.35:
@@ -176,6 +182,14 @@ def build_subsample():
                     if cur_cost < best_cost:
                         best_cost = cur_cost
                         best_x = x.copy()
+
+    return dlg_df, best_x, season_targets
+
+
+def build_subsample():
+    print(f"Loading raw test set from {RAW_TEST_CSV}...")
+    df = pd.read_csv(RAW_TEST_CSV)
+    dlg_df, best_x, season_targets = select_dialogues(df)
 
     # Retrieve selected dialogues
     selected_dlg_df = dlg_df[best_x == 1].sort_values("Dialogue_ID").reset_index(drop=True)

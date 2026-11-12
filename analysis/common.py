@@ -69,6 +69,44 @@ CONDITIONS = [
     Condition("Q-reagg",    "qwen3_8b_mosaic_council_reagg_control.csv",        "Qwen3-VL-8B-Thinking", "openrouter", "aggregator re-run, nothing dropped (control)"),
     Condition("D-utt",      "deepseek_r1_distill_llama8b_baseline.csv",         "DeepSeek-R1-Distill-Llama-8B", "openrouter", "single prompt, utterance only (all API calls empty)"),
 ]
+
+# ---- Tier B / C runs (logs/tier_b/, produced by scripts/run_pipeline.py and scripts/run_aggregator.py).
+# Everything pinned to one host: LLaMA -> Groq (same host as the original council), Qwen3-14B -> DeepInfra.
+# Single prompts use same-dialogue 3-turn context; "bio" is bio-card only (fixes the original notebooks).
+_LG, _QT, _QN = "Llama-3.1-8B (Groq, OR)", "Qwen3-14B think", "Qwen3-14B no-think"
+TIER_B = [
+    Condition("LG-utt", "tier_b/llama31_8b_groq_utt.csv", _LG, "groq", "single prompt, utterance only"),
+    Condition("LG-ctx", "tier_b/llama31_8b_groq_ctx.csv", _LG, "groq", "single prompt, +3-turn same-dialogue context"),
+    Condition("LG-bio", "tier_b/llama31_8b_groq_bio.csv", _LG, "groq", "single prompt, +bio card only"),
+    Condition("LG-ctx+bio", "tier_b/llama31_8b_groq_ctxbio.csv", _LG, "groq", "single prompt, +context +bio"),
+    Condition("LG-council", "tier_b/llama31_8b_groq_council.csv", _LG, "groq", "full council re-run end to end"),
+    *[Condition(f"LG-ctrl{r}", f"tier_b/llama31_8b_groq_agg_control_r{r}.csv", _LG, "groq",
+                f"aggregator re-run on original packets, nothing changed (repeat {r})") for r in (1, 2, 3)],
+    Condition("LG-norule-inv", "tier_b/llama31_8b_groq_agg_norule_inverted.csv", _LG, "groq", "aggregator, original rule-INVERTED prompt"),
+    Condition("LG-rm-neutral", "tier_b/llama31_8b_groq_agg_rm_neutral_default.csv", _LG, "groq", "aggregator, neutral default removed"),
+    Condition("LG-rm-challenge", "tier_b/llama31_8b_groq_agg_rm_challenge.csv", _LG, "groq", "aggregator, challenge-non-neutral step removed"),
+    Condition("LG-rm-exceptions", "tier_b/llama31_8b_groq_agg_rm_exceptions.csv", _LG, "groq", "aggregator, surprise/disgust/fear exceptions removed"),
+    Condition("LG-rm-all", "tier_b/llama31_8b_groq_agg_rm_all.csv", _LG, "groq", "aggregator, all three rules removed"),
+    Condition("LG-no-prior", "tier_b/llama31_8b_groq_agg_no_prior.csv", _LG, "groq", "aggregator, no prior-prediction feedback"),
+    Condition("LG-packet-only", "tier_b/llama31_8b_groq_agg_packet_only.csv", _LG, "groq", "aggregator, packet only (no context / bio)"),
+    *[Condition(f"LG-loo-{s}", f"tier_b/llama31_8b_groq_agg_loo_{a}.csv", _LG, "groq", f"aggregator, -{a}")
+      for s, a in (("ctx", "context_manager"), ("emp", "empathy_reasoner"), ("shf", "emotional_shift_detector"),
+                   ("soc", "social_dynamics_expert"))],
+    *[Condition(f"{p}-{m.replace('ctxbio', 'ctx+bio')}", f"tier_b/qwen3_14b_{t}_{m}.csv", lab, "deepinfra", desc)
+      for p, t, lab in (("QT", "think", _QT), ("QN", "nothink", _QN))
+      for m, desc in (("utt", "single prompt, utterance only"), ("ctx", "single prompt, +3-turn context"),
+                      ("bio", "single prompt, +bio card only"), ("ctxbio", "single prompt, +context +bio"),
+                      ("council", "full council"))],
+    *[Condition(f"QT-ctrl{r}", f"tier_b/qwen3_14b_think_agg_control_r{r}.csv", _QT, "deepinfra",
+                f"aggregator re-run on QT-council packets, nothing changed (repeat {r})") for r in (1, 2)],
+    Condition("QT-rm-all", "tier_b/qwen3_14b_think_agg_rm_all.csv", _QT, "deepinfra", "aggregator, all three rules removed"),
+    Condition("QT-no-prior", "tier_b/qwen3_14b_think_agg_no_prior.csv", _QT, "deepinfra", "aggregator, no prior-prediction feedback"),
+    Condition("QT-norule-inv", "tier_b/qwen3_14b_think_agg_norule_inverted.csv", _QT, "deepinfra", "aggregator, rule-INVERTED prompt"),
+    *[Condition(f"QT-loo-{s}", f"tier_b/qwen3_14b_think_agg_loo_{a}.csv", _QT, "deepinfra", f"aggregator, -{a}")
+      for s, a in (("ctx", "context_manager"), ("emp", "empathy_reasoner"), ("shf", "emotional_shift_detector"),
+                   ("soc", "social_dynamics_expert"))],
+]
+CONDITIONS = CONDITIONS + TIER_B
 COND = {c.cid: c for c in CONDITIONS}
 # Full-pipeline council runs (specialist packets + prior-prediction feedback are in these logs)
 COUNCIL_RUNS = {"L-council": "llama3.1_8b_mosaic_council.csv",

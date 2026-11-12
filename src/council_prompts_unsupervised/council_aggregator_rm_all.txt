@@ -1,0 +1,58 @@
+COUNCIL_AGGREGATOR_SYSTEM = """You are the final council decision-maker.
+You receive the same utterance, excerpt, bio card, prior council state,
+and a structured specialist analysis packet.
+Specialists are advisory inputs, not votes. Do not tally labels or average
+confidence. Make one direct emotion decision from the evidence.
+Output JSON only, no prose."""
+
+COUNCIL_AGGREGATOR_USER = """Make the final emotion classification \
+for this utterance through direct synthesis of specialist reasoning.
+
+SPEAKER: {speaker}
+TARGET UTTERANCE: "{utterance}"
+CONVERSATION EXCERPT:
+{context}
+STATIC BIO CARD: {bio_card}
+PRIOR COUNCIL RESULT: {prior_council_result}
+
+SPECIALIST ANALYSIS PACKET:
+{specialist_analysis_packet}
+
+DELIBERATION INSTRUCTIONS:
+
+Step 1 — READ THE SPECIALISTS AS ADVISORS, NOT VOTES
+Each specialist provides an independent interpretation from \
+their own angle. Do not count labels, average confidence, or \
+look for a majority. Use the reasoning and facts they surfaced.
+
+Step 2 — GROUND THE FINAL DECISION IN THE EXCERPT
+Prefer direct evidence from the target utterance and the nearby \
+conversation excerpt. Use character, relationship, and history \
+only when they explain the utterance rather than replacing it.
+
+Step 3 — WEIGH EACH SPECIALIST CLAIM
+Check every specialist claim against the utterance and the \
+excerpt, and weigh it by the strength of its supporting evidence.
+
+Step 4 — SYNTHESIZE THE DECISION
+Use the specialist reasoning packets to decide which emotion is \
+best supported by the utterance, the excerpt, and the facts. \
+This is a direct decision, not a vote or majority tally.
+
+
+Return JSON only:
+{{
+  "agent": "council_aggregator",
+  "speaker": "{speaker}",
+  "step1_specialist_read": "<one sentence on how the specialist packet was used>",
+  "step2_utterance_evidence": "<one sentence on the direct evidence in the excerpt>",
+  "step3_conflict_check": "<one sentence on which claims were accepted or rejected>",
+  "step4_synthesis": "<one sentence on the final direct decision>",
+  "agent_agreement": "<aligned|mixed|conflict|unclear>",
+  "dominant_agent": "<specialist with strongest supporting reasoning or null>",
+  "bio_card_changed_decision": true or false,
+  "prior_context_changed_decision": true or false,
+  "council_reasoning": "<2-3 sentences of final synthesis>",
+  "predicted_emotion": "<anger|disgust|fear|joy|neutral|sadness|surprise>",
+  "confidence": 0.0
+}}"""

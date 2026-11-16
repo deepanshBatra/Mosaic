@@ -3,23 +3,28 @@
 All numbers below come from `analysis/paper_tables.py` (700-utterance subsample, dialogue-clustered bootstrap 95% CIs). "sig" = CI excludes 0.
 
 > **Updated after Tier A (2026-11-09)** — see [TIER_A_FINDINGS.md](TIER_A_FINDINGS.md) for the evidence behind C3, C4, C7, C8–C10.
+>
+> **Updated after Tier B/C (2026-11-16)** — see [TIER_B_FINDINGS.md](TIER_B_FINDINGS.md). C1, C2, C3 and C5 were revised and C11–C12 added (table below).
 
 ## 1. What the data actually supports
 
 | # | Claim | Evidence | Status |
 |---|---|---|---|
-| C1 | **Context contamination.** Injecting context / bio cards into a single prompt hurts Llama-3.1-8B, driven by neutral-recall collapse. | ctx −0.100, bio −0.168, ctx+bio −0.178 WF1 (all sig); neutral recall 0.58 → 0.21–0.32 | ✅ solid |
+| C1 | **Context contamination is a small-model effect.** Injecting context / bio cards into a single prompt hurts Llama-3.1-8B (neutral-recall collapse), but not Qwen3-14B (think or no-think) or Llama-3.3-70B. | LG ctx −0.100, bio −0.161, ctx+bio −0.159 (sig); QN/QT/L70 all n.s. except QT+bio −0.036; leak fix changes nothing (−0.014 n.s.) | ✅ Tier B F1 |
 | C1b | The thinking model is robust to the same injection. | Qwen +0.015 (n.s.) | ✅ as "robust", ❌ as "improves" |
-| C2 | **Decomposition fixes contamination given the same information.** | Llama council vs ctx+bio single prompt: **+0.131 (sig)** | ✅ solid; not in the current draft |
+| C2 | **Decomposition only helps where contamination exists, and the council never beats the best single prompt.** | council vs ctx+bio: LG +0.109 sig, QN −0.053 sig, QT +0.010, L70 −0.081 sig; council vs utt: LG −0.051, QN −0.050, L70 −0.078 (sig), QT +0.028 n.s.; L70 council 0.547 vs single prompts 0.62–0.64 | ✅ Tier B F2 — the main negative result |
 | C2b | …but the council does not beat the best single prompt. | Llama −0.047 vs utt-only (sig); Qwen −0.039 vs ctx (sig) | ✅ must be stated honestly |
-| C3 | **The LLM aggregator ≈ a confidence-weighted vote + neutral bias.** It adds no information beyond the vote; its overrides of the plurality are net-harmful in accuracy; the right label is often held by a minority of specialists that nothing can identify. | Council points on the vote curve (gap +0.003/+0.010); CV-tuned vote 0.504 (L) / 0.571 (Q) vs council 0.506 / 0.545; overrides helpful/harmful 80/90 (L), 35/46 (Q); 66% of errors have a correct specialist; 70B aggregator +0.002 (n.s.) | ✅ A2, A3; reverses current Finding 4 |
+| C3 | **The LLM aggregator ≈ a CV-tuned confidence-weighted vote** on all four councils; overrides are net-harmful only for Llama-8B. | CV-tuned vote within 0.001–0.011 of council (LG, QN, QT, L70); overrides helpful/harmful 79/93 LG, 52/32 QN, 42/17 QT, 65/66 L70; original: 80/90 (L), 35/46 (Q) | ✅ A2, A3, Tier B F7 |
 | C4 | **"Conservative bias" is an operating point, and it comes from the specialists.** The aggregator rules pick the point on the vote's neutral/minority curve; L-norule lies on the same curve. 3 of 6 Llama specialists predict neutral 74–91% of the time; the aggregator's overrides push *away* from neutral. | Llama disgust 0.21→0.53, fear 0.31→0.46, neutral 0.68→0.39 under rule inversion, ΔMF1 −0.004 (n.s.); 196 of 248 overrides leave a neutral plurality; optimal vote bias is anti-neutral | ✅ A2, A3, A5; replaces current Finding 6 framing |
-| C5 | Specialist necessity depends on capacity: for Llama, shift detector and social dynamics matter; for Qwen no single specialist matters. | Llama −0.044, −0.040 (sig); Qwen all n.s. | ✅ (pending R1/R2 controls) |
+| C5 | **The emotional-shift detector is the one specialist that matters everywhere**; others depend on the model. | −shf: LG −0.059, QT −0.020, QN −0.020 (sig); −soc LG −0.031 sig; −ctx/−emp QT −0.026/−0.028 sig; noise range 0.004–0.011 | ✅ Tier B F6 (same-host controls) |
 | C6 | Small-model specialists are themselves contaminated. | Llama context_manager / empathy_reasoner acc ≈ 0.24, neutral recall 0.17 / 0.25 | ✅ new |
 | C7 | Stratified subsample is a faithful proxy for the full test set; **the episode-arc confound is not present** in MELD test. | Same ranking (τ = 1.0), uniform −0.012…−0.026 offset, delta RMSE 0.006; episode clustering p = 0.65, position p = 0.23 | ✅ A1; the confound claim must be dropped |
 | C8 | The prior-prediction feedback makes labels sticky but causes no error cascades. | sticky-error rate +0.086 (L vs L-ctx), +0.070 (Q vs Q-ctx), sig; error lift n.s. | ✅ A4 |
 | C9 | Llama's specialists are individually contaminated / redundant. | ctx & emp accuracy 0.24; soc ≈ rel (κ 0.93) | ✅ A5 |
 | C10 | Cost: 7 calls, ≈23× input tokens per utterance. | | ✅ A6 |
+| C11 | **Thinking hurts single-prompt ERC** (same Qwen3-14B weights) by over-predicting neutral; no effect on the council. | QT − QN: −0.061…−0.098 on all single prompts (sig), pred-neutral 81–84% vs 56–74% (gold 48%); council +0.002 n.s. | ✅ Tier B F3 |
+| C12 | **Noise floor and reproduction.** Identical aggregator re-runs vary by ≤0.011 WF1; the original council and old OpenRouter ablations reproduce on a pinned host. | ranges 0.004 / 0.005 / 0.011 (LG/QT/L70); all original-vs-re-run deltas n.s. | ✅ Tier B F4 |
+| C4b | Rule effects flip sign by model family (operating-point view of C4). | rm-all: LG −0.046, L70 −0.034 (sig), QN +0.014, QT +0.033 (sig) | ✅ Tier B F5 |
 
 Claims to drop or soften: "episode-arc confound" (A1), "bias is structural", "bottleneck is upstream of the aggregator", "7/8 removals hurt", "Qwen improves with context", "DeepSeek parsing failure" (it was empty API responses), "Qwen3 8B" (it is Qwen3-VL-8B-Thinking), and the architecture description (see §3).
 
@@ -63,7 +68,7 @@ Claims to drop or soften: "episode-arc confound" (A1), "bias is structural", "bo
 | A5 | Pairwise specialist error correlation (redundancy) and confusion matrices. | C5, §6 |
 | A6 | Token / call cost per condition (prompt lengths × calls). | §6 |
 
-### Tier B — cheap, aggregator-only re-runs on cached packets (~700 calls each)
+### Tier B — cheap, aggregator-only re-runs on cached packets (~700 calls each) — ✅ DONE, see TIER_B_FINDINGS.md
 
 | ID | Experiment | Status |
 |---|---|---|
@@ -74,13 +79,13 @@ Claims to drop or soften: "episode-arc confound" (A1), "bias is structural", "bo
 | B5 | No `prior_council_result` (feedback-loop ablation) | small code change |
 | B6 | Aggregator sees the packet only (no raw context / bio) | small code change |
 
-### Tier C — full-pipeline runs (7 calls × 700 per run)
+### Tier C — full-pipeline runs (7 calls × 700 per run) — C1 done as Qwen3-14B think/no-think, C3 done as all-70B council; C2, C4 open
 
 | ID | Experiment | Why |
 |---|---|---|
-| C1 | **Qwen3-8B, thinking on vs off** (same weights): utt, ctx, council | clean test of "reasoning capacity" (C1b, C5); replaces the confounded Llama-vs-Qwen-VL comparison |
-| C2 | Second reasoning model (DeepSeek-R1-Distill re-run with raw logging, higher max_tokens) | replication |
-| C3 | All-70B council | does the picture change with scale? |
+| C1 | **Context contamination is a small-model effect.** Injecting context / bio cards into a single prompt hurts Llama-3.1-8B (neutral-recall collapse), but not Qwen3-14B (think or no-think) or Llama-3.3-70B. | LG ctx −0.100, bio −0.161, ctx+bio −0.159 (sig); QN/QT/L70 all n.s. except QT+bio −0.036; leak fix changes nothing (−0.014 n.s.) | ✅ Tier B F1 |
+| C2 | **Decomposition only helps where contamination exists, and the council never beats the best single prompt.** | council vs ctx+bio: LG +0.109 sig, QN −0.053 sig, QT +0.010, L70 −0.081 sig; council vs utt: LG −0.051, QN −0.050, L70 −0.078 (sig), QT +0.028 n.s.; L70 council 0.547 vs single prompts 0.62–0.64 | ✅ Tier B F2 — the main negative result |
+| C3 | **The LLM aggregator ≈ a CV-tuned confidence-weighted vote** on all four councils; overrides are net-harmful only for Llama-8B. | CV-tuned vote within 0.001–0.011 of council (LG, QN, QT, L70); overrides helpful/harmful 79/93 LG, 52/32 QN, 42/17 QT, 65/66 L70; original: 80/90 (L), 35/46 (Q) | ✅ A2, A3, Tier B F7 |
 | C4 | Second dataset — IEMOCAP (request access now) or DailyDialog | tests the neutral-majority explanation of C4 |
 
 **Suggested order:** A1–A6 and B1–B2 first (days, ≈ free) → rewrite §3–§5 → B3–B6 → C1 → C2–C4 if aiming beyond a workshop.

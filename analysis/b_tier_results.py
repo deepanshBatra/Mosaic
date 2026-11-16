@@ -45,7 +45,7 @@ def main():
 
     # ------------------------------------------------------------ condition table
     rows = []
-    for c in [c for c in COND.values() if c.cid[:2] in ("LG", "QT", "QN") and available(c.cid)]:
+    for c in [c for c in COND.values() if c.cid.split("-")[0] in ("LG", "QT", "QN", "L70") and available(c.cid)]:
         p = get(c.cid)
         m = metrics(gold, p)
         lo, hi = boot.ci(lambda ix: wf1(gold[ix], p[ix]))
@@ -69,14 +69,14 @@ def main():
                 "d_minority_recall": mb["minority_recall"] - ma["minority_recall"], "agreement": float(np.mean(pa == pb))}
 
     comps = []
-    for pre in ("LG", "QN", "QT"):
+    for pre in ("LG", "QN", "QT", "L70"):
         for m in ("ctx", "bio", "ctx+bio"):
             comps.append((f"{pre}-utt", f"{pre}-{m}", f"Q1 contamination: +{m} ({pre})"))
     comps += [("L-ctx", "LG-ctx", "Q1 old leaky context baseline -> fixed context baseline (Llama)"),
               ("L-ctx+bio", "LG-ctx+bio", "Q1 old 5-turn ctx+bio -> 3-turn ctx+bio (Llama)")]
     for m in ("utt", "ctx", "bio", "ctx+bio", "council"):
         comps.append((f"QN-{m}", f"QT-{m}", f"Q2 thinking on vs off: {m}"))
-    for pre in ("LG", "QN", "QT"):
+    for pre in ("LG", "QN", "QT", "L70"):
         comps.append((f"{pre}-ctx+bio", f"{pre}-council", f"Q3 council vs same-information single prompt ({pre})"))
         comps.append((f"{pre}-utt", f"{pre}-council", f"Q3 council vs utterance-only ({pre})"))
     comps += [("LG-ctrl1", "LG-ctrl2", "Q4 noise: control repeat 1 vs 2 (Llama)"),
@@ -84,8 +84,13 @@ def main():
               ("QT-ctrl1", "QT-ctrl2", "Q4 noise: control repeat 1 vs 2 (Qwen think)"),
               ("L-council", "LG-ctrl1", "Q4 original Groq council vs same-host aggregator re-run"),
               ("L-council", "LG-council", "Q4 original Groq council vs full end-to-end re-run"),
-              ("QT-council", "QT-ctrl1", "Q4 Qwen think council vs aggregator re-run")]
-    for pre in ("LG", "QT"):
+              ("QT-council", "QT-ctrl1", "Q4 Qwen think council vs aggregator re-run"),
+              ("L70-ctrl1", "L70-ctrl2", "Q4 noise: control repeat 1 vs 2 (Llama 70B)"),
+              ("L70-council", "L70-ctrl1", "Q4 Llama 70B council vs aggregator re-run"),
+              ("QN-council", "QN-ctrl1", "Q4 Qwen no-think council vs aggregator re-run"),
+              ("LG-utt", "L70-utt", "Scale: 8B -> 70B, utterance only"),
+              ("LG-council", "L70-council", "Scale: 8B -> 70B, full council")]
+    for pre in ("LG", "QT", "QN", "L70"):
         for x in ("norule-inv", "rm-neutral", "rm-challenge", "rm-exceptions", "rm-all", "no-prior", "packet-only",
                   "loo-ctx", "loo-emp", "loo-shf", "loo-soc"):
             comps.append((f"{pre}-ctrl1", f"{pre}-{x}", f"Q5 {x} vs same-host control ({pre})"))
@@ -96,7 +101,7 @@ def main():
 
     # noise floor summary from control repeats
     noise = []
-    for grp in (("LG-ctrl1", "LG-ctrl2", "LG-ctrl3"), ("QT-ctrl1", "QT-ctrl2")):
+    for grp in (("LG-ctrl1", "LG-ctrl2", "LG-ctrl3"), ("QT-ctrl1", "QT-ctrl2"), ("L70-ctrl1", "L70-ctrl2")):
         got = [g for g in grp if available(g)]
         if len(got) >= 2:
             w = [wf1(gold, get(g)) for g in got]
@@ -107,7 +112,7 @@ def main():
     # ------------------------------------------------------------ Q6: council ~ vote + bias on the new councils
     q6 = []
     rng = np.random.default_rng(5)
-    for cid in ("LG-council", "QN-council", "QT-council"):
+    for cid in ("LG-council", "QN-council", "QT-council", "L70-council"):
         if not available(cid):
             continue
         log = COND[cid].log
@@ -125,7 +130,7 @@ def main():
                    "errors_with_a_right_specialist": summ["wrong_rows_with_some_specialist_right"]})
     Q6 = pd.DataFrame(q6)
     spec_rows = []
-    for cid in ("LG-council", "QN-council", "QT-council"):
+    for cid in ("LG-council", "QN-council", "QT-council", "L70-council"):
         if available(cid):
             spec = specialist_table(COND[cid].log, rids)
             for a in a2.SPECIALISTS:

@@ -16,14 +16,20 @@ scripts/
   run_ablation_sprint.py      aggregator-only re-runs on cached specialist outputs (rule + leave-one-out ablations, controls)
   generate_ablation_notebooks.py   generated the notebook versions of the same ablations
   evaluate_subsample_logs.py  quick per-log classification report on the 700 subsample
+  openrouter_client.py        pinned-provider OpenRouter client with cost accounting and a budget guard
+  run_pipeline.py             Tier B/C: single-prompt baselines (utt/ctx/bio/ctxbio) and the full council, any model
+  run_aggregator.py           Tier B/C: aggregator-only re-runs on a cached council (rules, -agent, no-prior, repeats)
+  tier_b/*.sh                 the exact batches that produced logs/tier_b/
 analysis/
   common.py                   shared registry, loaders, metrics, bootstrap, figure style
   paper_tables.py             SINGLE SOURCE OF TRUTH for every number in the paper -> analysis/results/
+  b_tier_results.py           Tier B/C comparisons -> results/b_tier_*
   a1_ ... a6_*.py             Tier A analyses (sampling validity, aggregator faithfulness, operating curve,
                               error propagation, specialist redundancy, cost) -> results/, figures/
-docs/                         PAPER_PLAN.md, TIER_A_FINDINGS.md
+docs/                         PAPER_PLAN.md, TIER_A_FINDINGS.md, TIER_B_FINDINGS.md
 logs/                         one CSV per condition (predictions + all agent outputs)
 logs/archive/                 older prompt versions and partial runs
+logs/tier_b/                  Tier B/C runs (LG-*, QT-*, QN-*, L70-*), 700 rows each, with cost/provider columns
 ```
 
 ## Conditions → code → log
@@ -39,7 +45,7 @@ logs/archive/                 older prompt versions and partial runs
 | Q-utt / Q-ctx | Qwen3-VL-8B-Thinking single prompt | `qwen3_8b_baseline*.ipynb` | `qwen3_8b_baseline*.csv` |
 | Q-council | full council, Qwen3-VL-8B-Thinking | `qwen3_8b_mosaic_council_subset.ipynb` | `qwen3_8b_mosaic_council_subset.csv` |
 | {L,Q}-norule, {L,Q}-loo-* | aggregator re-run with rule-inverted prompt / one specialist dropped | `scripts/run_ablation_sprint.py --run-id A1..C6` | `*_ablation_norule.csv`, `*_loo_*.csv` |
-| {L,Q}-reagg | **control**: aggregator re-run, nothing dropped | `scripts/run_ablation_sprint.py --run-id R1 / R2` | not run yet |
+| LG/QT/QN/L70-* | Tier B/C: fixed baselines, councils, controls, ablations (see docs/TIER_B_FINDINGS.md) | `scripts/run_pipeline.py`, `scripts/run_aggregator.py` | `logs/tier_b/*.csv` |
 | D-utt | DeepSeek-R1-Distill-Llama-8B | `deepseek_r1_distill_llama8b_baseline.ipynb` | all 700 API calls returned empty — needs re-run |
 
 The full registry, including descriptions and providers, is `CONDITIONS` in [analysis/paper_tables.py](analysis/paper_tables.py).
@@ -52,8 +58,20 @@ python -m venv .venv && .venv/Scripts/pip install -r requirements.txt
 ```
 
 Tier A analyses (also no API calls) are listed in [docs/TIER_A_FINDINGS.md](docs/TIER_A_FINDINGS.md).
+Tier B/C results: `.venv/Scripts/python analysis/b_tier_results.py` (≈3 min), write-up in [docs/TIER_B_FINDINGS.md](docs/TIER_B_FINDINGS.md).
 
 ## Running new experiments
+
+Tier B/C (preferred; pinned provider, every call costed, resumable):
+
+```bash
+.venv/Scripts/python scripts/run_pipeline.py --mode utt --model qwen/qwen3-14b --provider DeepInfra --reasoning off --name test --limit 1 --budget 0.05
+.venv/Scripts/python scripts/run_aggregator.py --cache logs/tier_b/llama33_70b_council.csv --model meta-llama/llama-3.3-70b-instruct --provider DeepInfra --name test_agg --limit 5 --budget 0.05
+```
+
+Don't run two batches that write the same log at once; keep aggregator concurrency ≤6 on DeepInfra (429s).
+
+Legacy:
 
 ```bash
 cp .env.example .env    # add OpenRouter keys
@@ -67,4 +85,6 @@ cp .env.example .env    # add OpenRouter keys
 - **Silent neutral fallbacks.** Before the fix in `scripts/run_ablation_sprint.py`, a failed API call was logged as `neutral`. Affected: `qwen3_8b_mosaic_council_loo_contextmgr` (39 rows), `_loo_empathy` (23), `_ablation_norule` (6), `_loo_shiftdetect` (6), `_loo_socialdyn` (3), `qwen3_8b_baseline_context` (3). `paper_tables.py` reports these as `api_fail` and gives `wf1_clean`. Use `--repair` to fix without touching the original log.
 - **Provider change in ablations.** Llama full-pipeline runs used Groq `llama-3.1-8b-instant` (max_tokens 1200); aggregator-only ablations used OpenRouter `meta-llama/llama-3.1-8b-instruct` (max_tokens 2048). Compare ablations against the R1/R2 controls, not only against the original council.
 - **Prompt iteration on test.** Older prompt versions were scored on the test set (`logs/archive/*_0.xx.csv`); this must be disclosed in the paper.
+- **Context leak in original baselines.** The original `*_context*` notebooks took context across dialogue boundaries (36% of subsample rows); the fixed versions are LG-ctx etc. The effect on L-ctx was n.s. (−0.014).
+- **Out-of-taxonomy aggregator labels** (≈0.5–4%) are scored as neutral, as in the original pipeline (`parse_status = invalid_label`).
 - Notebooks hard-code `PROJECT_ROOT = C:/Users/deepa/Mosaic`; change it if running elsewhere.

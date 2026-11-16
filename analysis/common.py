@@ -74,6 +74,7 @@ CONDITIONS = [
 # Everything pinned to one host: LLaMA -> Groq (same host as the original council), Qwen3-14B -> DeepInfra.
 # Single prompts use same-dialogue 3-turn context; "bio" is bio-card only (fixes the original notebooks).
 _LG, _QT, _QN = "Llama-3.1-8B (Groq, OR)", "Qwen3-14B think", "Qwen3-14B no-think"
+_L70 = "Llama-3.3-70B (DeepInfra)"
 TIER_B = [
     Condition("LG-utt", "tier_b/llama31_8b_groq_utt.csv", _LG, "groq", "single prompt, utterance only"),
     Condition("LG-ctx", "tier_b/llama31_8b_groq_ctx.csv", _LG, "groq", "single prompt, +3-turn same-dialogue context"),
@@ -105,6 +106,19 @@ TIER_B = [
     *[Condition(f"QT-loo-{s}", f"tier_b/qwen3_14b_think_agg_loo_{a}.csv", _QT, "deepinfra", f"aggregator, -{a}")
       for s, a in (("ctx", "context_manager"), ("emp", "empathy_reasoner"), ("shf", "emotional_shift_detector"),
                    ("soc", "social_dynamics_expert"))],
+    # ---- Tier C follow-up: scale (Llama-3.3-70B, DeepInfra fp8) and Qwen no-think aggregator ablations
+    *[Condition(f"L70-{m.replace('ctxbio', 'ctx+bio')}", f"tier_b/llama33_70b_{m}.csv", _L70, "deepinfra", desc)
+      for m, desc in (("utt", "single prompt, utterance only"), ("ctx", "single prompt, +3-turn context"),
+                      ("bio", "single prompt, +bio card only"), ("ctxbio", "single prompt, +context +bio"),
+                      ("council", "full council"))],
+    *[Condition(f"L70-ctrl{r}", f"tier_b/llama33_70b_agg_control_r{r}.csv", _L70, "deepinfra",
+                f"aggregator re-run on L70-council packets, nothing changed (repeat {r})") for r in (1, 2)],
+    Condition("L70-rm-all", "tier_b/llama33_70b_agg_rm_all.csv", _L70, "deepinfra", "aggregator, all three rules removed"),
+    Condition("L70-no-prior", "tier_b/llama33_70b_agg_no_prior.csv", _L70, "deepinfra", "aggregator, no prior-prediction feedback"),
+    Condition("QN-ctrl1", "tier_b/qwen3_14b_nothink_agg_control_r1.csv", _QN, "deepinfra", "aggregator re-run on QN-council packets"),
+    Condition("QN-rm-all", "tier_b/qwen3_14b_nothink_agg_rm_all.csv", _QN, "deepinfra", "aggregator, all three rules removed"),
+    Condition("QN-no-prior", "tier_b/qwen3_14b_nothink_agg_no_prior.csv", _QN, "deepinfra", "aggregator, no prior-prediction feedback"),
+    Condition("QN-loo-shf", "tier_b/qwen3_14b_nothink_agg_loo_emotional_shift_detector.csv", _QN, "deepinfra", "aggregator, -emotional_shift_detector"),
 ]
 CONDITIONS = CONDITIONS + TIER_B
 COND = {c.cid: c for c in CONDITIONS}

@@ -1,6 +1,6 @@
 # MOSAIC — Multi-Agent Council for Zero-Shot Emotion Recognition in Conversation
 
-Diagnostic study of a multi-agent LLM council for ERC on MELD (text only). The paper draft is in [PAPER.TEX](PAPER.TEX); the plan for the next revision is in [docs/PAPER_PLAN.md](docs/PAPER_PLAN.md).
+Diagnostic study of a multi-agent LLM council for ERC on MELD (text only). The current paper is [paper/main.tex](paper/main.tex) (rewritten after Tier B/C; the original draft is kept as [PAPER.TEX](PAPER.TEX)); the plan for the next revision is in [docs/PAPER_PLAN.md](docs/PAPER_PLAN.md).
 
 ## Layout
 
@@ -24,6 +24,7 @@ analysis/
   common.py                   shared registry, loaders, metrics, bootstrap, figure style
   paper_tables.py             SINGLE SOURCE OF TRUTH for every number in the paper -> analysis/results/
   b_tier_results.py           Tier B/C comparisons -> results/b_tier_*
+  c_paper_assets.py           figures + per-class / cost / vote tables for paper/main.tex
   a1_ ... a6_*.py             Tier A analyses (sampling validity, aggregator faithfulness, operating curve,
                               error propagation, specialist redundancy, cost) -> results/, figures/
 docs/                         PAPER_PLAN.md, TIER_A_FINDINGS.md, TIER_B_FINDINGS.md

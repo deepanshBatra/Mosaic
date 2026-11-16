@@ -1,0 +1,422 @@
+% MOSAIC -- rewritten paper (2026-11-16).
+% Every number in this file is produced by a script in analysis/ (see Appendix A for the map).
+% Builds with: pdflatex main && bibtex main && pdflatex main && pdflatex main
+% For an *ACL venue: replace the preamble with the official acl.sty template
+% (\usepackage[review]{acl}) and keep everything from \begin{document} on.
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt}
+
+\newcommand{\sig}{$^{\ast}$}
+\newcommand{\agent}[1]{\texttt{\small #1}}
+\newcommand{\cond}[1]{\textsc{#1}}
+
+\title{Does Deliberation Help? A Controlled Diagnosis of a Multi-Agent\\LLM Council for Emotion Recognition in Conversation}
+\author{Anonymous submission}
+\date{}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\begin{abstract}
+Multi-agent LLM pipelines are increasingly proposed for affective tasks on the premise that splitting a hard judgement across specialised agents beats asking one model to weigh everything at once. We test this premise for zero-shot Emotion Recognition in Conversation (ERC) on MELD with MOSAIC, a council of six specialist agents and an LLM aggregator, run with four backbones (Llama-3.1-8B, Qwen3-14B with and without thinking, Llama-3.3-70B) against single-prompt baselines that receive the same information. All 56 conditions are scored on a fixed, validated 700-utterance subsample with dialogue-clustered bootstrap intervals and a measured re-run noise floor (${\le}0.011$ weighted F1). Four results stand out. (i)~Adding dialogue context or speaker bios to a single prompt sharply hurts only the smallest model ($-0.10$ to $-0.16$ WF1); the other three are essentially unaffected. (ii)~The council recovers that loss for the small model but never beats the best single prompt for any backbone, and is significantly worse than a plain utterance-only prompt for three of four ($-0.05$ to $-0.08$), at roughly $20\times$ the input tokens. (iii)~The LLM aggregator behaves like a confidence-weighted vote over its specialists: a vote with one tuned neutral bias matches every council to within 0.011 WF1, and the aggregator's rules only choose a point on that vote's neutral-vs-minority recall curve; whether they help depends on the model family. (iv)~Turning on thinking in the same Qwen3-14B weights lowers single-prompt WF1 by 0.06--0.10, because the model over-predicts neutral. We release code, prompts, all per-call logs and costs.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+
+Emotion Recognition in Conversation (ERC) asks for the emotion behind one utterance in a multi-party dialogue. The signal is spread across the words themselves, the preceding turns, who is speaking to whom, and what the speaker is like. Zero-shot LLM approaches usually put all of this into one prompt \citep{zhao2023chatgpt}. A natural alternative, in line with the wider move to multi-agent LLM systems \citep{du2024debate,wang2024moa}, is to give each signal to its own agent and let a final agent decide. Recent ERC systems follow this route \citep{nguyen2026cmtd}.
+
+We built such a system, MOSAIC: six specialists (character baseline, relationships, social dynamics, conversational context, emotional shift, pragmatics) feeding an LLM aggregator that follows a written decision policy. An earlier version of this study reported that the council fixes a ``context contamination'' failure of single prompts but introduces a ``structural'' conservative bias. Those claims rested on single runs, models served by different providers, a context baseline that leaked turns from other dialogues, and a rule ablation that inverted the aggregator's policy rather than removing it. This paper re-runs the study under controlled conditions and asks five questions:
+
+\begin{description}[leftmargin=1.2em,labelindent=0pt]
+\item[RQ1] Does adding context or speaker information to a single prompt hurt, and for which models?
+\item[RQ2] Does the council beat a single prompt that receives the same information?
+\item[RQ3] What does the LLM aggregator add over simply voting across the specialists?
+\item[RQ4] Which parts of the aggregator's policy, and which specialists, matter?
+\item[RQ5] Does turning on a model's reasoning mode help?
+\end{description}
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item A controlled comparison of a multi-agent ERC council against matched single prompts across four backbones (8B--70B, with and without thinking). It produces a clear negative result: the council never beats the best single prompt and usually loses to the simplest one (\S\ref{sec:rq2}).
+\item Evidence that the LLM aggregator is, in effect, a tuned vote over its specialists, so that its ``conservative bias'' is an operating point set by its rules rather than a structural property (\S\ref{sec:rq3}--\ref{sec:rq4}).
+\item Two model-dependent findings: context contamination occurs only in the smallest model, and thinking hurts single-prompt ERC by inflating neutral predictions (\S\ref{sec:rq1}, \S\ref{sec:rq5}).
+\item An evaluation protocol for small-budget LLM studies: a whole-dialogue stratified subsample validated against the full test set, dialogue-clustered bootstrap CIs, a measured re-run noise floor, and one pinned inference host per model (\S\ref{sec:setup}).
+\end{itemize}
+
+% =====================================================================
+\section{Related Work}
+
+\paragraph{LLMs for ERC.} Supervised ERC models encode dialogue history explicitly \citep{majumder2019dialoguernn}. With LLMs, ERC has been studied zero-shot \citep{zhao2023chatgpt}, with instruction tuning and retrieved demonstrations \citep{lei2023instructerc}, and with LLM-generated speaker biographies fed to a classifier \citep{xue2024bioserc}. Most relevant to RQ1, \citet{wang2025retrieve} find that giving a zero-shot LLM more preceding turns does not reliably help on MELD, IEMOCAP or EmoryNLP. We show that whether added context helps or hurts depends strongly on the model. CMTD \citep{nguyen2026cmtd} is a multi-agent framework for multimodal ERC with trait, distortion, vision and speech agents and a fusion agent. Our study is complementary: text only, and focused on what the aggregation step actually contributes.
+
+\paragraph{Multi-agent LLM systems.} Multi-agent debate \citep{du2024debate} and mixture-of-agents \citep{wang2024moa} report gains from combining several LLM outputs. \citet{choi2025debate} argue that most of the gain from debate comes from majority voting, the same mechanism as self-consistency \citep{wang2023selfconsistency}. \citet{cemri2025mas} catalogue how multi-agent systems fail, mostly through system design and coordination. Our RQ3 result is the ERC counterpart of the debate-or-vote finding: a carefully prompted aggregator is matched by a one-parameter vote.
+
+\paragraph{Context and reasoning can hurt.} LLMs are easily distracted by irrelevant context \citep{shi2023distracted}, and chain-of-thought can lower accuracy on tasks where deliberation also hurts humans \citep{liu2025mindyourstep}. Our RQ1 and RQ5 findings fit both observations.
+
+% =====================================================================
+\section{MOSAIC}
+\label{sec:mosaic}
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  node distance=4mm and 7mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=6.5mm, inner sep=2.5pt},
+  spec/.style={box, fill=blue!6, minimum width=31mm},
+  io/.style={box, fill=gray!10},
+  agg/.style={box, fill=orange!14, minimum width=26mm, minimum height=14mm},
+  arr/.style={-{Latex[length=1.8mm]}, thin}]
+  \node[io] (in) {target utterance\\+ $\le$3 previous turns\\(same dialogue)\\+ speaker bio card};
+  \node[spec, right=12mm of in, yshift=19mm] (cp) {character\_profiler};
+  \node[spec, below=of cp] (rg) {relational\_graph\_manager};
+  \node[spec, below=of rg] (cm) {context\_manager};
+  \node[spec, below=of cm] (sd) {emotional\_shift\_detector};
+  \node[spec, below=of sd] (er) {empathy\_reasoner};
+  \node[spec, right=8mm of $(cp)!0.5!(rg)$] (so) {social\_dynamics\_expert};
+  \node[box, fill=white, right=8mm of sd, minimum width=24mm] (pk) {specialist packet\\{\scriptsize label, conf., reasoning, facts}};
+  \node[agg, right=10mm of pk, yshift=10mm] (ag) {council\_aggregator\\{\scriptsize 5-step policy}};
+  \node[io, right=6mm of ag] (out) {emotion\\label};
+  \foreach \s in {cp,rg,cm,sd,er} \draw[arr] (in.east) -- (\s.west);
+  \draw[arr] (cp.east) -- (so.west);
+  \draw[arr] (rg.east) -- (so.west);
+  \draw[arr] (so.south) -- (pk.north);
+  \foreach \s in {cp,rg,cm,sd,er} \draw[arr, gray] (\s.east) to[out=0,in=180] (pk.west);
+  \draw[arr] (pk.east) -- (ag.west);
+  \coordinate (low) at ($(er.south)+(0,-4mm)$);
+  \draw[arr] (in.south) |- (low -| ag.south) node[pos=0.75, below, font=\scriptsize] {raw inputs} -- (ag.south);
+  \draw[arr] (ag.east) -- (out.west);
+  \draw[arr, dashed] (out.north) |- ($(ag.north)+(0,6mm)$) node[pos=0.75, above, font=\scriptsize] {previous prediction in this dialogue} -- (ag.north);
+\end{tikzpicture}}
+\caption{MOSAIC. All seven agents run once per utterance, in dialogue order. Only \agent{social\_dynamics\_expert} reads other agents' outputs. The aggregator sees the raw inputs, all six specialist outputs, and its own previous prediction in the dialogue (dashed).}
+\label{fig:arch}
+\end{figure}
+
+\paragraph{Agents.} Figure~\ref{fig:arch} and Table~\ref{tab:infoflow} give the information flow. For every utterance, six specialists each return a JSON object containing a MELD label, a confidence, a short rationale and role-specific facts (e.g.\ \texttt{valence\_change}, \texttt{pragmatic\_gap\_detected}). The \agent{character\_profiler} compares the utterance with a hand-written arousal baseline for each main character. The \agent{relational\_graph\_manager} characterises the addressee and the power dynamic. The \agent{social\_dynamics\_expert} synthesises these two reports. The \agent{context\_manager} reads the preceding turns. The \agent{emotional\_shift\_detector} tracks change from the speaker's last turn. The \agent{empathy\_reasoner} looks for gaps between literal and intended meaning. Several specialist prompts end with a ``neutral gate'' that asks for explicit evidence in the utterance before a non-neutral label.
+
+\paragraph{Aggregator policy.} The \agent{council\_aggregator} receives the utterance, context, bio card, its own previous prediction for the dialogue, and a packet holding each specialist's label, confidence, rationale and facts. Its prompt tells it to treat specialists as advisors rather than votes, and to follow five steps: (1)~read the specialists, (2)~ground the decision in the excerpt, (3)~\emph{challenge any strong non-neutral claim} that lacks explicit evidence, (4)~synthesise, (5)~\emph{default to neutral} when evidence is mixed, with \emph{exceptions} for surprise, disgust and fear.
+
+\paragraph{Speaker bio cards.} Each speaker has a one-sentence persona (e.g.\ \textit{``An impatient, sarcastic food enthusiast\ldots''}). We generated these with gpt-oss-120b from the \emph{training} split, including each speaker's training-label distribution. The cards therefore carry a label-derived speaker prior. No test labels are used, but the system is ``zero-shot'' only in the sense that no model is trained or given demonstrations.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lccccc}
+\toprule
+agent & utterance & context & bio & other agents & own prior \\
+\midrule
+character\_profiler (+ fixed baselines) & \checkmark & \checkmark & \checkmark & & \\
+relational\_graph\_manager & \checkmark & \checkmark & \checkmark & & \\
+social\_dynamics\_expert & \checkmark & \checkmark & & char., rel. & \\
+context\_manager & \checkmark & \checkmark & & & \\
+emotional\_shift\_detector & \checkmark & \checkmark & \checkmark & & \\
+empathy\_reasoner & \checkmark & \checkmark & & & \\
+council\_aggregator & \checkmark & \checkmark & \checkmark & all six & \checkmark \\
+\midrule
+single prompt \cond{utt} / \cond{ctx} / \cond{bio} / \cond{ctx+bio} & \checkmark & ctx, ctx+bio & bio, ctx+bio & & \\
+\bottomrule
+\end{tabular}
+\caption{Which inputs each component sees. Context is the $\le$3 preceding turns of the same dialogue. \cond{ctx+bio} receives exactly the raw information available to the council.}
+\label{tab:infoflow}
+\end{table}
+
+% =====================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Data.} MELD \citep{poria2019meld} test split, text only, 7 labels (neutral is 48\%). Running every condition on all 2{,}610 test utterances was not affordable, so all conditions use one fixed subsample: 700 utterances in 88 \emph{whole} dialogues, drawn by simulated annealing so that the class, season and main-speaker mix matches the test set (largest class deviation 0.11 points). Appendix~\ref{app:subsample} validates it. On the 8 original conditions that we also ran on the full test set, the subsample keeps the full-set ranking exactly (Kendall $\tau=1$). Its WF1 is uniformly 0.012--0.026 lower, and paired differences are preserved (RMSE 0.006). We also tested for the ``episode-arc'' clustering that motivated an earlier version of this work and found none: same-episode dialogues are no more alike in emotion mix than different-episode ones (permutation $p=0.65$), and emotion does not depend on position in the dialogue ($p=0.23$).
+
+\paragraph{Backbones and serving.} Four backbones run every role in a council: Llama-3.1-8B-Instruct and Llama-3.3-70B-Instruct \citep{grattafiori2024llama3}, and Qwen3-14B \citep{yang2025qwen3} with thinking off (\cond{QN}) and on (\cond{QT}). Comparing \cond{QN} with \cond{QT} isolates the reasoning mode with the weights held fixed. All calls go through OpenRouter with the provider \emph{pinned} and fallbacks disabled: Llama-8B on Groq, the host of the original council runs; Qwen3-14B and Llama-70B on DeepInfra (fp8). Temperature is 0. Max new tokens are 200 for single prompts, 1{,}200 per council call, and 4{,}096 whenever thinking is on. A failed call is retried and never recorded as a label. Every row logs the provider, finish reason, tokens and cost.
+
+\paragraph{Conditions.} For each backbone we run four single prompts (\cond{utt}, \cond{ctx}, \cond{bio}, \cond{ctx+bio}) and the full council. On the cached specialist outputs of a council we then re-run \emph{only the aggregator} under controlled changes: identical repeats (noise floor), removal of policy rules, removal of the prior-prediction feedback, a packet-only input, and leave-one-specialist-out. Each change is compared with an identical re-run on the same host. That gives 56 conditions $\times$ 700 utterances, each complete (Appendix~\ref{app:settings}).
+
+\paragraph{Metrics and statistics.} We report weighted F1 (WF1, the MELD convention), macro F1 (MF1), neutral recall, and mean recall over the six non-neutral classes (``minority recall''). Uncertainty comes from a dialogue-clustered bootstrap \citep{efron1993bootstrap} with 2{,}000 resamples of whole dialogues, since utterances within a dialogue are not independent. Differences between two systems are \emph{paired} on the same resamples, and a difference is marked \sig{} when its 95\% interval excludes zero \citep{dror2018hitchhiker}.
+
+\paragraph{Noise floor.} Identical aggregator re-runs at temperature 0 are not identical: label agreement is 98.5\% (Llama-8B, 3 runs), 97.3\% (Qwen-think, 2 runs) and 93.4\% (Llama-70B, 2 runs). WF1 ranges are 0.004, 0.005 and 0.011. We therefore read effects below ${\approx}0.01$ as noise, whatever their bootstrap interval.
+
+% =====================================================================
+\section{Results}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_headline.pdf}
+\caption{Weighted F1 with 95\% dialogue-bootstrap intervals for the four single prompts (grey), the MOSAIC council (blue), and a specialist vote with one cross-validated neutral bias (orange, $\pm$1 s.d.\ over 200 splits).}
+\label{fig:headline}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lcccc}
+\toprule
+ & Llama-3.1-8B & Qwen3-14B (no think) & Qwen3-14B (think) & Llama-3.3-70B \\
+\midrule
+\cond{utt}     & \textbf{.540} {\scriptsize[.50,.58]} & .578 {\scriptsize[.53,.63]} & .502 {\scriptsize[.45,.56]} & .625 {\scriptsize[.58,.67]} \\
+\cond{ctx}     & .439 {\scriptsize[.39,.49]} & \textbf{.597} {\scriptsize[.56,.64]} & .499 {\scriptsize[.45,.55]} & \textbf{.644} {\scriptsize[.61,.68]} \\
+\cond{bio}     & .378 {\scriptsize[.34,.42]} & .564 {\scriptsize[.53,.61]} & .466 {\scriptsize[.41,.52]} & .616 {\scriptsize[.58,.66]} \\
+\cond{ctx+bio} & .381 {\scriptsize[.33,.43]} & .581 {\scriptsize[.54,.62]} & .520 {\scriptsize[.47,.57]} & .628 {\scriptsize[.59,.67]} \\
+council        & .489 {\scriptsize[.45,.53]} & .528 {\scriptsize[.49,.57]} & \textbf{.530} {\scriptsize[.48,.58]} & .547 {\scriptsize[.51,.59]} \\
+CV-tuned vote  & .478 {\scriptsize$\pm$.027} & .526 {\scriptsize$\pm$.022} & .528 {\scriptsize$\pm$.022} & .546 {\scriptsize$\pm$.024} \\
+\midrule
+\multicolumn{5}{l}{\emph{macro F1}} \\
+\cond{utt} / \cond{ctx+bio} / council & .380 / .351 / .360 & .415 / .460 / .391 & .338 / .355 / .386 & .491 / .529 / .436 \\
+\bottomrule
+\end{tabular}
+\caption{Main results (WF1, 95\% CI). Bold: best per backbone. All single prompts use the same prompt template; council runs use identical prompts across backbones.}
+\label{tab:main}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{3}{c}{RQ1: single prompt vs \cond{utt}} & \multicolumn{2}{c}{RQ2: council vs} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+backbone & $+$ctx & $+$bio & $+$ctx+bio & \cond{ctx+bio} & \cond{utt} \\
+\midrule
+Llama-3.1-8B         & $-.100$\sig & $-.161$\sig & $-.159$\sig & $+.109$\sig & $-.051$\sig \\
+Qwen3-14B (no think) & $+.019$     & $-.015$     & $+.003$     & $-.053$\sig & $-.050$\sig \\
+Qwen3-14B (think)    & $-.003$     & $-.036$\sig & $+.018$     & $+.010$     & $+.028$ \\
+Llama-3.3-70B        & $+.018$     & $-.009$     & $+.003$     & $-.081$\sig & $-.078$\sig \\
+\bottomrule
+\end{tabular}
+\caption{Paired WF1 differences. \sig: 95\% dialogue-bootstrap interval excludes 0.}
+\label{tab:deltas}
+\end{table}
+
+\subsection{RQ1: context contamination is a small-model effect}
+\label{sec:rq1}
+
+Table~\ref{tab:main} and Figure~\ref{fig:headline} give all scores, and Table~\ref{tab:deltas} the paired differences. For Llama-3.1-8B, adding context, the bio card, or both to a single prompt costs 0.10--0.16 WF1. This is the failure the original study called \emph{context contamination}. The mechanism is visible in recall. Neutral recall falls from 0.57 to 0.21 with \cond{ctx+bio}, while joy and surprise recall rise (0.59$\to$0.71, 0.48$\to$0.72): the extra text reads as emotional evidence and the model stops saying neutral. None of the other three backbones show the effect. For Qwen3-14B (either mode) and Llama-3.3-70B every change is within $\pm0.02$ and not significant, except a small bio-card penalty for \cond{QT} ($-0.036$). Context helps slightly at 70B ($+0.018$, n.s.). Fixing the context leak in the original baseline did not change its score ($-0.014$, n.s.; Appendix~\ref{app:repro}). Contamination is real, but it is a property of the 8B model, not of single-prompt ERC.
+
+\subsection{RQ2: the council never beats the best single prompt}
+\label{sec:rq2}
+
+Given the same raw information, the council beats the single prompt \emph{only where that prompt is contaminated}. For Llama-8B the council is $+0.109$ over \cond{ctx+bio}. For Qwen3-14B without thinking and for Llama-70B it is \emph{worse} ($-0.053$, $-0.081$). With thinking on the two are tied ($+0.010$). Against the plain utterance-only prompt the council loses significantly for three backbones ($-0.050$ to $-0.078$) and ties for \cond{QT} ($+0.028$, n.s.). For no backbone does the council beat the best single prompt. Scale does not change this. Going from 8B to 70B improves \cond{utt} by $+0.086$\sig{} and the council by $+0.058$\sig{}, so the gap widens. The 70B council (0.547) sits below every 70B single prompt (0.616--0.644). The council costs about $19\times$ the input tokens and $18\times$ the output tokens of \cond{ctx+bio} (7.3k vs.\ 0.37--0.39k input tokens, 1.1k vs.\ 0.06k output tokens per utterance; Appendix~\ref{app:settings}).
+
+\subsection{RQ3: the aggregator is a tuned vote}
+\label{sec:rq3}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+council & WF1 & plain vote & CV-tuned vote & follows plurality & overrides +/$-$ & errors w/ a right specialist \\
+\midrule
+Llama-3.1-8B   & .489 & .459 & .478 & 62\% & 79 / 93 & 63\% \\
+Qwen3-14B (no think) & .528 & .502 & .526 & 81\% & 52 / 32 & 42\% \\
+Qwen3-14B (think)    & .530 & .511 & .528 & 88\% & 42 / 17 & 32\% \\
+Llama-3.3-70B  & .547 & .513 & .546 & 73\% & 65 / 66 & 46\% \\
+\bottomrule
+\end{tabular}}
+\caption{Council vs.\ votes over its own six specialists. Plain vote: confidence-weighted, no bias. CV-tuned vote: neutral bias chosen on half the dialogues and scored on the other half, mean of 200 splits. Overrides: cases where the council departs from the specialist plurality and is then right / wrong.}
+\label{tab:vote}
+\end{table}
+
+If the aggregator only weighed the specialists' opinions, a vote should do as well. We score each class by summing the confidences of the specialists that predict it, add a single bias $b$ to the neutral score, and take the argmax. With $b$ tuned by cross-validation over dialogues, this vote comes within 0.001--0.011 WF1 of every council (Table~\ref{tab:vote}). That gap is inside both the vote's split-to-split s.d.\ (${\approx}0.02$) and the re-run noise floor. Sweeping $b$ traces the full neutral-recall vs.\ minority-recall curve available from the specialists. Every council lies on or next to this curve (Figure~\ref{fig:curves}): its distance above the curve, in minority recall at equal neutral recall, is between $+0.001$ and $+0.033$. The aggregator follows the specialist plurality 62--88\% of the time. When it overrides the plurality it is net-harmful for Llama-8B (79 right, 93 wrong), break-even for Llama-70B (65 / 66) and net-helpful for Qwen, yet in no case does this lift it above the tuned vote. The information it lacks is \emph{which} specialist to trust: for 32--63\% of council errors, some specialist had the right label.
+
+The same analysis on the original runs (Llama-8B, Qwen3-VL-8B-Thinking, and a 70B-aggregator variant) gives the same picture (Appendix~\ref{app:repro}). Upgrading only the aggregator to 70B on 8B specialists changes WF1 by $+0.002$ (n.s.).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_operating_curves.pdf}
+\caption{Neutral recall vs.\ mean non-neutral recall. Line: specialist vote with the neutral bias swept. Squares: council. Triangles: aggregator re-run with its policy rules removed or inverted. Diamond: utterance-only single prompt. Councils sit on their vote curves, and the rules move them along it.}
+\label{fig:curves}
+\end{figure}
+
+\subsection{RQ4: what the policy and the specialists contribute}
+\label{sec:rq4}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrr}
+\toprule
+aggregator re-run vs.\ identical control & Llama-8B & Llama-70B & Qwen-14B no think & Qwen-14B think \\
+\midrule
+\emph{noise: second identical re-run} & $-.001$ / $-.004$ & $-.011$ & -- & $-.005$ \\
+\midrule
+all three rules removed               & $-.046$\sig & $-.034$\sig & $+.014$ & $+.033$\sig \\
+rules inverted (original ``no-rule'') & $-.064$\sig & -- & -- & $+.031$\sig \\
+\quad neutral default removed         & $-.029$ & -- & -- & -- \\
+\quad challenge-non-neutral removed   & $-.041$\sig & -- & -- & -- \\
+\quad surprise/disgust/fear exceptions removed & $+.001$ & -- & -- & -- \\
+no previous-prediction feedback       & $-.031$\sig & $-.014$ & $-.001$ & $+.010$ \\
+packet only (no raw context / bio)    & $-.007$ & -- & -- & -- \\
+\midrule
+$-$ emotional\_shift\_detector        & $-.059$\sig & -- & $-.020$\sig & $-.020$\sig \\
+$-$ social\_dynamics\_expert          & $-.031$\sig & -- & -- & $-.008$ \\
+$-$ context\_manager                  & $-.014$ & -- & -- & $-.026$\sig \\
+$-$ empathy\_reasoner                 & $-.013$ & -- & -- & $-.028$\sig \\
+\bottomrule
+\end{tabular}
+\caption{Aggregator-only ablations on cached specialist outputs, as paired WF1 differences against an identical re-run on the same host. -- = not run (budget).}
+\label{tab:ablations}
+\end{table}
+
+\paragraph{Rules set the operating point; the best point depends on the model.} Removing all three neutral-leaning rules \emph{hurts} both Llama aggregators ($-0.046$, $-0.034$) and \emph{helps} Qwen with thinking ($+0.033$; Table~\ref{tab:ablations}). In Figure~\ref{fig:curves} the ablated runs move along the vote curve towards lower neutral recall rather than off it. The sign flip follows from where each council's specialists already sit. Qwen-think's specialists label 68--91\% of utterances neutral (gold: 48\%), so rules that push further towards neutral overshoot. Llama-8B's specialists are split: three say neutral 60--94\% of the time and two only 25--28\% (Appendix~\ref{app:perclass}), and the rules help it arbitrate. For Llama-8B the decomposition shows that the \emph{challenge-non-neutral} step does the work ($-0.041$\sig{} when removed), the neutral default matters somewhat ($-0.029$, borderline), and the label-specific exceptions do nothing ($+0.001$). The ``conservative bias'' of the original study is therefore not structural. It is an adjustable operating point, and the right setting depends on the backbone.
+
+\paragraph{Feedback and inputs.} Feeding the aggregator its own previous prediction helps only Llama-8B ($-0.031$\sig{} without it). An analysis of the original runs shows that this loop makes labels \emph{sticky} without causing error cascades: when the gold label changes between consecutive utterances, the council repeats its previous label 7--9 points more often than a context-only prompt, but an error does not raise the chance of the next error. Hiding the raw context and bio from the aggregator changes nothing ($-0.007$). It decides from the packet.
+
+\paragraph{Specialists.} The \agent{emotional\_shift\_detector} is the only specialist whose removal hurts every backbone tested ($-0.059$, $-0.020$, $-0.020$, all \sig). The others matter for one model and not another. In Llama-8B, \agent{social\_dynamics\_expert} nearly copies \agent{relational\_graph\_manager}, its input (Cohen's $\kappa=0.93$ in the original run), yet removing it still costs $-0.031$. We also re-ran the original single-provider ablations on a pinned host, and none changed significantly (all $|\Delta|\le0.02$; Appendix~\ref{app:repro}). The original ablation conclusions were therefore not artefacts of the provider change.
+
+\subsection{RQ5: thinking makes single prompts too cautious}
+\label{sec:rq5}
+
+With the Qwen3-14B weights fixed, turning thinking on lowers WF1 on all four single prompts: $-0.076$, $-0.098$, $-0.098$ and $-0.061$ (\cond{utt}, \cond{ctx}, \cond{bio}, \cond{ctx+bio}; all \sig). Minority recall drops by 0.08--0.20. The thinking model labels 81--84\% of utterances neutral, against 56--74\% without thinking and 48\% in the gold data. It reasons itself out of non-neutral readings, much like the explicit ``challenge non-neutral claims'' step that helps the Llama aggregator. Inside the council the difference vanishes ($+0.002$, n.s.), because the council's own vote and rules already fix the neutral operating point. This matches the observation that deliberation can hurt on tasks with fast, intuitive judgements \citep{liu2025mindyourstep}. For ERC, more reasoning tokens bought a more conservative classifier, not a better one.
+
+% =====================================================================
+\section{Analysis}
+
+\paragraph{Where councils lose.} Per-class recall (Appendix~\ref{app:perclass}) shows one failure shared by all four councils: \textbf{joy}. Council joy recall is 0.19--0.27, against 0.30--0.71 for the single prompts of the same backbone. Of the gold-joy utterances, 41--66\% become neutral and 12--21\% become surprise. Surprise recall in turn is the highest of any condition (0.53--0.79), at low precision (0.24--0.49). This matches the policy text. The \agent{character\_profiler} is told that high-energy characters at their usual intensity are \emph{neutral}, not joyful, and the aggregator has an explicit exception that pushes short exclamations to surprise. Hand-written priors of this kind are easy to add to a multi-agent prompt and hard to see in aggregate scores.
+
+\paragraph{Specialists as the conservative component.} In every council the \agent{character\_profiler} labels 87--94\% of utterances neutral, and the \agent{relational\_graph\_manager} 60--91\%. In the original Llama run, 196 of 248 aggregator overrides moved \emph{away} from a neutral plurality and only 16 moved towards neutral. The neutral pull of the system therefore comes from the specialists' gates, and the aggregator partly counteracts it.
+
+\paragraph{Cost.} A council utterance takes 7 calls and ${\approx}7.3$k input tokens, against one call and 0.22--0.39k input tokens for a single prompt. With thinking on, council output grows to 3.5k tokens per utterance. At the provider prices we paid, a 700-utterance council run cost \$0.32--\$1.19, against \$0.01--\$0.10 for a single prompt. The full study, including the aggregator ablations, cost about \$10 (Table~\ref{tab:cost}).
+
+% =====================================================================
+\section{Discussion}
+
+\paragraph{What the council is.} In MOSAIC, deliberation reduces to six noisy, mostly cautious votes and one threshold. The aggregator's long policy prompt behaves like a single neutral bias, and a cross-validated vote reproduces it. This mirrors the debate-or-vote result for reasoning tasks \citep{choi2025debate}, here in an affective task where a ``majority'' is not even well defined. The council's apparent virtue, robustness to contamination, appears only for a backbone that a single prompt with less context already beats.
+
+\paragraph{Practical guidance.} (1)~Before building a council, check whether added context actually hurts the chosen backbone; for three of our four it did not. (2)~Report a specialist-vote baseline; it is free once specialist outputs are cached, and here it matched every council. (3)~Treat neutral-default rules and thinking as an operating-point choice and tune them on validation data per backbone. (4)~Pin the inference host and measure a re-run noise floor: temperature 0 still produced 1.5--6.6\% label changes between identical runs.
+
+\paragraph{Where a council could still help.} Some specialist held the right answer for 32--63\% of council errors, so the information exists. Neither the LLM aggregator nor a vote can tell which minority to trust. Per-specialist reliability estimates, calibrated per class on held-out data, are the natural next step, as are richer inputs than three turns of text, such as the audio and video channels that MELD provides.
+
+% =====================================================================
+\section*{Limitations}
+
+\textbf{One dataset, text only.} All results are on MELD's English sitcom dialogue, with its 48\% neutral majority. The operating-point account predicts that the best rule setting will shift on a dataset with a different neutral share (e.g.\ IEMOCAP). We have not tested this.
+\textbf{Subsample.} We evaluate on 700 of 2{,}610 test utterances. Our checks show that the subsample preserves rankings and paired differences, but absolute scores are ${\approx}0.02$ lower than on the full set, and effects below ${\approx}0.02$ should be read with the CIs.
+\textbf{Prompts were developed on the test subsample.} The aggregator prompt went through several versions scored on this subsample (archived in the repository); the single-prompt baselines did not. Any resulting optimism favours the council, which strengthens rather than weakens the negative result in RQ2.
+\textbf{Bio cards use training labels} (\S\ref{sec:mosaic}). This leaks a speaker-level label prior from the training split. It applies equally to \cond{bio}, \cond{ctx+bio} and the council.
+\textbf{Ablation coverage.} The decomposed rule removals were run only for Llama-8B, and leave-one-out only for three backbones (Table~\ref{tab:ablations}).
+\textbf{Out-of-taxonomy labels.} 0.5--4\% of aggregator outputs (16\% for the 70B aggregator once the rules are removed) are labels such as ``frustration'' or ``amusement''. These are scored as neutral, as in the original pipeline. Mapping them to the nearest MELD label makes the rule-removal deficits larger, not smaller (Appendix~\ref{app:oot}).
+\textbf{Model availability.} The original reasoning arm (Qwen3-VL-8B-Thinking) is no longer served and could not be re-run under the controlled protocol. We replaced it with Qwen3-14B with thinking on and off, and report the original numbers only in Appendix~\ref{app:repro}.
+
+\section*{Ethics Statement}
+
+MELD consists of scripted television dialogue with no private individuals, and we use it under its research licence. Inferring emotion from text is error-prone and culturally specific. The systems studied here should not be used to make decisions about people. The persona bio cards describe fictional characters and minor named roles. The per-utterance outputs we release contain model-generated rationales about fictional speakers only.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% =====================================================================
+\appendix
+
+\section{Reproducibility map}
+\label{app:settings}
+
+All code, prompts and per-call logs are in the repository. \texttt{analysis/b\_tier\_results.py} produces every Tier~B/C number, \texttt{analysis/c\_paper\_assets.py} the figures, vote numbers, per-class and cost tables, and \texttt{analysis/paper\_tables.py} the original-run numbers. Runs were produced by \texttt{scripts/run\_pipeline.py} (single prompts and councils) and \texttt{scripts/run\_aggregator.py} (aggregator-only re-runs). The exact batches are in \texttt{scripts/tier\_b/}.
+
+\begin{table}[h]
+\centering\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+backbone & condition & calls/utt & input tok/utt & output tok/utt & USD / 1k utt \\
+\midrule
+Llama-3.1-8B (Groq) & \cond{utt} / \cond{ctx+bio} / council & 1 / 1 / 7 & 246 / 391 / 7{,}451 & 63 / 65 / 1{,}136 & 0.02 / 0.02 / 0.46 \\
+Qwen3-14B no think (DeepInfra) & \cond{utt} / \cond{ctx+bio} / council & 1 / 1 / 7 & 223 / 376 / 7{,}342 & 53 / 61 / 1{,}120 & 0.04 / 0.06 / 1.15 \\
+Qwen3-14B think (DeepInfra) & \cond{utt} / \cond{ctx+bio} / council & 1 / 1 / 7 & 220 / 373 / 7{,}315 & 285 / 390 / 3{,}450 & 0.09 / 0.14 / 1.71 \\
+Llama-3.3-70B (DeepInfra) & \cond{utt} / \cond{ctx+bio} / council & 1 / 1 / 7 & 220 / 366 / 7{,}302 & 55 / 62 / 1{,}167 & 0.04 / 0.06 / 1.10 \\
+\bottomrule
+\end{tabular}}
+\caption{Run settings and measured cost (OpenRouter-reported usage). Temperature 0; max new tokens 200 (single prompt), 1{,}200 (council call), 4{,}096 (thinking on). Of all single-prompt responses, 4 (Llama-8B \cond{utt}) hit the token limit.}
+\label{tab:cost}
+\end{table}
+
+\section{Subsample validity}
+\label{app:subsample}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/a1_sampling_error.pdf}
+\caption{WF1 on a ${\sim}$700-utterance sample minus WF1 on the full test set, for 8 conditions run on both. Each scheme is drawn 2{,}000 times (40 times for stratified annealing). Episode-clustered sampling is no worse than random dialogues, so we find no episode-arc confound. Our subsample (diamonds) is uniformly 0.012--0.026 harder and preserves the full-set ranking.}
+\end{figure}
+
+\section{Per-class recall}
+\label{app:perclass}
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccccccc|c}
+\toprule
+backbone & condition & ang & dis & fear & joy & neu & sad & sur & pred.\ neutral \\
+\midrule
+\multirow{3}{*}{Llama-3.1-8B} & \cond{utt} & .46 & .16 & .08 & .59 & .57 & .50 & .48 & 34\% \\
+ & \cond{ctx+bio} & .48 & .16 & .15 & .71 & .21 & .45 & .72 & 12\% \\
+ & council & .39 & .37 & .15 & .27 & .61 & .29 & .55 & 43\% \\
+\midrule
+\multirow{3}{*}{Qwen3-14B no think} & \cond{utt} & .24 & .11 & .15 & .40 & .95 & .25 & .43 & 74\% \\
+ & \cond{ctx+bio} & .29 & .21 & .38 & .59 & .79 & .38 & .41 & 58\% \\
+ & council & .25 & .21 & .23 & .20 & .88 & .21 & .53 & 70\% \\
+\midrule
+\multirow{3}{*}{Qwen3-14B think} & \cond{utt} & .13 & .11 & .15 & .30 & .96 & .13 & .29 & 83\% \\
+ & \cond{ctx+bio} & .19 & .16 & .15 & .35 & .97 & .07 & .28 & 81\% \\
+ & council & .24 & .21 & .23 & .19 & .94 & .13 & .56 & 76\% \\
+\midrule
+\multirow{3}{*}{Llama-3.3-70B} & \cond{utt} & .52 & .26 & .38 & .55 & .80 & .46 & .39 & 53\% \\
+ & \cond{ctx+bio} & .51 & .53 & .46 & .64 & .75 & .43 & .44 & 49\% \\
+ & council & .26 & .47 & .38 & .27 & .75 & .30 & .79 & 55\% \\
+\bottomrule
+\end{tabular}
+\caption{Per-class recall. Gold support in the subsample: neutral 337, joy 108, anger 92, surprise 75, sadness 56, disgust 19, fear 13. Gold neutral share: 48\%.}
+\end{table}
+
+Specialist neutral rates (share of utterances labelled neutral) across the four councils: \agent{character\_profiler} 0.87--0.94, \agent{relational\_graph\_manager} 0.60--0.91, \agent{social\_dynamics\_expert} 0.60--0.86, \agent{emotional\_shift\_detector} 0.43--0.73, \agent{empathy\_reasoner} 0.28--0.68, \agent{context\_manager} 0.25--0.74.
+
+\section{Reproduction of the original runs}
+\label{app:repro}
+
+The original study used Groq (directly) for the Llama-8B single prompts and council, and OpenRouter without provider pinning for its aggregator ablations and the Qwen3-VL-8B-Thinking arm. Table~\ref{tab:repro} compares the original runs with their controlled re-runs.
+
+\begin{table}[h]
+\centering\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccl}
+\toprule
+original & re-run & orig.\ WF1 & re-run WF1 & $\Delta$ [95\% CI] & what changed \\
+\midrule
+L-\cond{utt} & LG-\cond{utt} & .553 & .540 & $-.014$ [$-.023$, $-.005$] & serving path (96\% label agreement) \\
+L-\cond{ctx} & LG-\cond{ctx} & .453 & .439 & $-.014$ [$-.039$, $+.014$] & cross-dialogue context leak fixed \\
+L-\cond{bio} & LG-\cond{bio} & .385 & .378 & $-.007$ [$-.039$, $+.027$] & bio-only prompt no longer includes history \\
+L-\cond{ctx+bio} & LG-\cond{ctx+bio} & .376 & .381 & $+.005$ [$-.010$, $+.022$] & 5 $\to$ 3 context turns \\
+L-council & LG aggregator re-run & .506 & .518 & $+.012$ [$-.002$, $+.027$] & aggregator re-run, same packets \\
+L-council & LG-council & .506 & .489 & $-.017$ [$-.051$, $+.017$] & full end-to-end re-run \\
+L-no-rule (inverted) & same, pinned & .441 & .454 & $+.013$ [$-.017$, $+.043$] & provider pinned \\
+L$-$ctx / $-$emp / $-$shf / $-$soc & same, pinned & & & $+.011$ / $-.007$ / $-.003$ / $+.020$ & provider pinned; all n.s. \\
+\bottomrule
+\end{tabular}}
+\caption{Original runs vs.\ controlled re-runs (paired dialogue bootstrap). The only significant change is a 0.014 shift in the utterance-only baseline from the serving path.}
+\label{tab:repro}
+\end{table}
+
+The withdrawn Qwen3-VL-8B-Thinking arm scored 0.569 (\cond{utt}), 0.584 (\cond{ctx}) and 0.545 (council). On that council a CV-tuned specialist vote scored 0.571 $\pm$ 0.021, \emph{above} the council. Seventy-seven of its original ablation rows were API failures that had been logged as neutral. We exclude this arm from all claims above. The original 70B-aggregator variant (8B specialists, 70B aggregator) scored 0.509 against 0.506 for the 8B council ($+0.002$, n.s.).
+
+\section{Out-of-taxonomy labels}
+\label{app:oot}
+
+Aggregators sometimes answer with a label outside MELD's seven (most often ``frustration'', then ``amusement'', ``annoyance'' and ``concern''). Following the original pipeline, these are scored as neutral. As a sensitivity check we map them to the nearest MELD label (frustration/annoyance/irritation$\to$anger, amusement/gratitude/relief$\to$joy, concern/anxiety/insecurity$\to$fear, embarrassment/pain$\to$sadness) in \emph{both} arms of the comparison. The rule-removal effect becomes larger: Llama-70B $-0.034\to-0.075$ [$-0.114$, $-0.037$], Llama-8B $-0.046\to-0.058$ [$-0.089$, $-0.026$]. No conclusion changes.
+
+\end{document}

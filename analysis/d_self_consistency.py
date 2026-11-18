@@ -75,9 +75,9 @@ def main():
         return load_log(path, usecols=[]).reindex(rids)["pred"].fillna("unknown").values if path.exists() else None
 
     def paired(pa, pb):
-        lo, hi = boot.ci(lambda ix: wf1(gold[ix], pb[ix]) - wf1(gold[ix], pa[ix]))
         d = wf1(gold, pb) - wf1(gold, pa)
-        return d, lo, hi, bool(lo > 0 or hi < 0)
+        lo, hi, p, _ = boot.test(lambda ix: wf1(gold[ix], pb[ix]) - wf1(gold[ix], pa[ix]), d)
+        return d, lo, hi, bool(lo > 0 or hi < 0), p
 
     rows, deltas = [], []
     for pre, (stem, nice) in BACKBONES.items():
@@ -118,14 +118,14 @@ def main():
                                       ("council", council)):
                     if ref is None:
                         continue
-                    d, dlo, dhi, sig = paired(ref, p)
+                    d, dlo, dhi, sig, pv = paired(ref, p)
                     deltas.append({"backbone": nice, "prompt": mname, "n_samples": n, "vs": ref_name,
-                                   "d_wf1": d, "lo": dlo, "hi": dhi, "sig": sig, "agreement": float(np.mean(ref == p))})
+                                   "d_wf1": d, "lo": dlo, "hi": dhi, "sig": sig, "p": pv, "agreement": float(np.mean(ref == p))})
             if len(samples) >= 3:  # does voting help beyond the temperature change? n=1 vs n=max, same samples
                 p1, pn = samples[0], majority(samples)
-                d, dlo, dhi, sig = paired(p1, pn)
+                d, dlo, dhi, sig, pv = paired(p1, pn)
                 deltas.append({"backbone": nice, "prompt": mname, "n_samples": len(samples), "vs": "1 sample (voting gain)",
-                               "d_wf1": d, "lo": dlo, "hi": dhi, "sig": sig, "agreement": float(np.mean(p1 == pn))})
+                               "d_wf1": d, "lo": dlo, "hi": dhi, "sig": sig, "p": pv, "agreement": float(np.mean(p1 == pn))})
 
     R, D = pd.DataFrame(rows), pd.DataFrame(deltas)
     if R.empty:

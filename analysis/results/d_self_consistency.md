@@ -33,85 +33,85 @@ CIs: dialogue bootstrap (2000). `cv_bias_wf1`: vote with a neutral bias tuned on
 
 ## Paired WF1 differences (self-consistency minus reference)
 
-| backbone           | prompt   |   n_samples | vs                     |   d_wf1 |     lo |     hi | sig   |   agreement |
-|:-------------------|:---------|------------:|:-----------------------|--------:|-------:|-------:|:------|------------:|
-| Llama-3.1-8B       | utt      |           1 | temp-0 same prompt     |  -0.008 | -0.027 |  0.011 | False |       0.873 |
-| Llama-3.1-8B       | utt      |           1 | best single (utt)      |  -0.008 | -0.027 |  0.011 | False |       0.873 |
-| Llama-3.1-8B       | utt      |           1 | council                |   0.042 |  0.005 |  0.084 | True  |       0.484 |
-| Llama-3.1-8B       | utt      |           3 | temp-0 same prompt     |  -0.008 | -0.026 |  0.011 | False |       0.899 |
-| Llama-3.1-8B       | utt      |           3 | best single (utt)      |  -0.008 | -0.026 |  0.011 | False |       0.899 |
-| Llama-3.1-8B       | utt      |           3 | council                |   0.043 |  0.000 |  0.090 | True  |       0.481 |
-| Llama-3.1-8B       | utt      |           5 | temp-0 same prompt     |   0.006 | -0.008 |  0.022 | False |       0.934 |
-| Llama-3.1-8B       | utt      |           5 | best single (utt)      |   0.006 | -0.008 |  0.022 | False |       0.934 |
-| Llama-3.1-8B       | utt      |           5 | council                |   0.057 |  0.016 |  0.101 | True  |       0.493 |
-| Llama-3.1-8B       | utt      |           5 | 1 sample (voting gain) |   0.015 | -0.001 |  0.031 | False |       0.904 |
-| Llama-3.1-8B       | ctx+bio  |           1 | temp-0 same prompt     |  -0.035 | -0.065 | -0.006 | True  |       0.807 |
-| Llama-3.1-8B       | ctx+bio  |           1 | best single (utt)      |  -0.194 | -0.243 | -0.146 | True  |       0.510 |
-| Llama-3.1-8B       | ctx+bio  |           1 | council                |  -0.143 | -0.199 | -0.087 | True  |       0.410 |
-| Llama-3.1-8B       | ctx+bio  |           3 | temp-0 same prompt     |  -0.021 | -0.042 | -0.001 | True  |       0.880 |
-| Llama-3.1-8B       | ctx+bio  |           3 | best single (utt)      |  -0.180 | -0.225 | -0.137 | True  |       0.544 |
-| Llama-3.1-8B       | ctx+bio  |           3 | council                |  -0.130 | -0.181 | -0.077 | True  |       0.436 |
-| Llama-3.1-8B       | ctx+bio  |           5 | temp-0 same prompt     |  -0.019 | -0.040 |  0.000 | False |       0.893 |
-| Llama-3.1-8B       | ctx+bio  |           5 | best single (utt)      |  -0.178 | -0.223 | -0.136 | True  |       0.553 |
-| Llama-3.1-8B       | ctx+bio  |           5 | council                |  -0.128 | -0.180 | -0.075 | True  |       0.436 |
-| Llama-3.1-8B       | ctx+bio  |           5 | 1 sample (voting gain) |   0.015 | -0.011 |  0.042 | False |       0.833 |
-| Qwen3-14B no think | utt      |           1 | temp-0 same prompt     |  -0.009 | -0.017 | -0.002 | True  |       0.984 |
-| Qwen3-14B no think | utt      |           1 | best single (ctx)      |  -0.028 | -0.062 |  0.005 | False |       0.797 |
-| Qwen3-14B no think | utt      |           1 | council                |   0.041 |  0.003 |  0.078 | True  |       0.744 |
-| Qwen3-14B no think | utt      |           3 | temp-0 same prompt     |  -0.000 | -0.006 |  0.007 | False |       0.984 |
-| Qwen3-14B no think | utt      |           3 | best single (ctx)      |  -0.019 | -0.053 |  0.014 | False |       0.799 |
-| Qwen3-14B no think | utt      |           3 | council                |   0.050 |  0.012 |  0.086 | True  |       0.746 |
-| Qwen3-14B no think | utt      |           5 | temp-0 same prompt     |  -0.004 | -0.010 |  0.002 | False |       0.983 |
-| Qwen3-14B no think | utt      |           5 | best single (ctx)      |  -0.023 | -0.057 |  0.011 | False |       0.801 |
-| Qwen3-14B no think | utt      |           5 | council                |   0.046 |  0.009 |  0.083 | True  |       0.746 |
-| Qwen3-14B no think | utt      |           5 | 1 sample (voting gain) |   0.005 |  0.000 |  0.011 | True  |       0.989 |
-| Qwen3-14B no think | ctx+bio  |           1 | temp-0 same prompt     |  -0.002 | -0.015 |  0.011 | False |       0.959 |
-| Qwen3-14B no think | ctx+bio  |           1 | best single (ctx)      |  -0.019 | -0.045 |  0.007 | False |       0.850 |
-| Qwen3-14B no think | ctx+bio  |           1 | council                |   0.050 |  0.014 |  0.089 | True  |       0.679 |
-| Qwen3-14B no think | ctx+bio  |           3 | temp-0 same prompt     |  -0.002 | -0.015 |  0.013 | False |       0.960 |
-| Qwen3-14B no think | ctx+bio  |           3 | best single (ctx)      |  -0.018 | -0.046 |  0.008 | False |       0.850 |
-| Qwen3-14B no think | ctx+bio  |           3 | council                |   0.051 |  0.015 |  0.087 | True  |       0.683 |
-| Qwen3-14B no think | ctx+bio  |           5 | temp-0 same prompt     |  -0.001 | -0.011 |  0.009 | False |       0.970 |
-| Qwen3-14B no think | ctx+bio  |           5 | best single (ctx)      |  -0.018 | -0.047 |  0.010 | False |       0.836 |
-| Qwen3-14B no think | ctx+bio  |           5 | council                |   0.051 |  0.014 |  0.091 | True  |       0.673 |
-| Qwen3-14B no think | ctx+bio  |           5 | 1 sample (voting gain) |   0.001 | -0.011 |  0.011 | False |       0.964 |
-| Qwen3-14B think    | utt      |           1 | temp-0 same prompt     |  -0.015 | -0.038 |  0.007 | False |       0.927 |
-| Qwen3-14B think    | utt      |           1 | best single (ctx+bio)  |  -0.033 | -0.074 |  0.002 | False |       0.830 |
-| Qwen3-14B think    | utt      |           1 | council                |  -0.043 | -0.085 | -0.006 | True  |       0.800 |
-| Qwen3-14B think    | utt      |           3 | temp-0 same prompt     |  -0.013 | -0.034 |  0.007 | False |       0.936 |
-| Qwen3-14B think    | utt      |           3 | best single (ctx+bio)  |  -0.031 | -0.067 |  0.002 | False |       0.853 |
-| Qwen3-14B think    | utt      |           3 | council                |  -0.041 | -0.082 | -0.003 | True  |       0.809 |
-| Qwen3-14B think    | utt      |           5 | temp-0 same prompt     |  -0.008 | -0.027 |  0.011 | False |       0.939 |
-| Qwen3-14B think    | utt      |           5 | best single (ctx+bio)  |  -0.026 | -0.065 |  0.009 | False |       0.851 |
-| Qwen3-14B think    | utt      |           5 | council                |  -0.036 | -0.077 |  0.003 | False |       0.819 |
-| Qwen3-14B think    | utt      |           5 | 1 sample (voting gain) |   0.007 | -0.016 |  0.031 | False |       0.939 |
-| Qwen3-14B think    | ctx+bio  |           1 | temp-0 same prompt     |  -0.003 | -0.033 |  0.029 | False |       0.884 |
-| Qwen3-14B think    | ctx+bio  |           1 | best single (ctx+bio)  |  -0.003 | -0.033 |  0.029 | False |       0.884 |
-| Qwen3-14B think    | ctx+bio  |           1 | council                |  -0.012 | -0.054 |  0.028 | False |       0.800 |
-| Qwen3-14B think    | ctx+bio  |           3 | temp-0 same prompt     |  -0.013 | -0.038 |  0.011 | False |       0.899 |
-| Qwen3-14B think    | ctx+bio  |           3 | best single (ctx+bio)  |  -0.013 | -0.038 |  0.011 | False |       0.899 |
-| Qwen3-14B think    | ctx+bio  |           3 | council                |  -0.023 | -0.057 |  0.011 | False |       0.823 |
-| Qwen3-14B think    | ctx+bio  |           5 | temp-0 same prompt     |  -0.012 | -0.036 |  0.011 | False |       0.910 |
-| Qwen3-14B think    | ctx+bio  |           5 | best single (ctx+bio)  |  -0.012 | -0.036 |  0.011 | False |       0.910 |
-| Qwen3-14B think    | ctx+bio  |           5 | council                |  -0.021 | -0.061 |  0.015 | False |       0.814 |
-| Qwen3-14B think    | ctx+bio  |           5 | 1 sample (voting gain) |  -0.009 | -0.032 |  0.014 | False |       0.924 |
-| Llama-3.3-70B      | utt      |           1 | temp-0 same prompt     |  -0.004 | -0.017 |  0.010 | False |       0.953 |
-| Llama-3.3-70B      | utt      |           1 | best single (ctx)      |  -0.022 | -0.054 |  0.012 | False |       0.763 |
-| Llama-3.3-70B      | utt      |           1 | council                |   0.074 |  0.037 |  0.115 | True  |       0.627 |
-| Llama-3.3-70B      | utt      |           3 | temp-0 same prompt     |  -0.001 | -0.011 |  0.010 | False |       0.969 |
-| Llama-3.3-70B      | utt      |           3 | best single (ctx)      |  -0.019 | -0.049 |  0.012 | False |       0.771 |
-| Llama-3.3-70B      | utt      |           3 | council                |   0.078 |  0.041 |  0.116 | True  |       0.626 |
-| Llama-3.3-70B      | utt      |           5 | temp-0 same prompt     |   0.005 | -0.006 |  0.015 | False |       0.970 |
-| Llama-3.3-70B      | utt      |           5 | best single (ctx)      |  -0.014 | -0.043 |  0.017 | False |       0.774 |
-| Llama-3.3-70B      | utt      |           5 | council                |   0.083 |  0.046 |  0.122 | True  |       0.624 |
-| Llama-3.3-70B      | utt      |           5 | 1 sample (voting gain) |   0.009 | -0.002 |  0.019 | False |       0.970 |
-| Llama-3.3-70B      | ctx+bio  |           1 | temp-0 same prompt     |   0.007 | -0.006 |  0.021 | False |       0.957 |
-| Llama-3.3-70B      | ctx+bio  |           1 | best single (ctx)      |  -0.008 | -0.033 |  0.014 | False |       0.869 |
-| Llama-3.3-70B      | ctx+bio  |           1 | council                |   0.088 |  0.051 |  0.127 | True  |       0.627 |
-| Llama-3.3-70B      | ctx+bio  |           3 | temp-0 same prompt     |  -0.001 | -0.015 |  0.012 | False |       0.963 |
-| Llama-3.3-70B      | ctx+bio  |           3 | best single (ctx)      |  -0.016 | -0.038 |  0.004 | False |       0.879 |
-| Llama-3.3-70B      | ctx+bio  |           3 | council                |   0.080 |  0.041 |  0.121 | True  |       0.627 |
-| Llama-3.3-70B      | ctx+bio  |           5 | temp-0 same prompt     |   0.004 | -0.008 |  0.016 | False |       0.969 |
-| Llama-3.3-70B      | ctx+bio  |           5 | best single (ctx)      |  -0.012 | -0.033 |  0.009 | False |       0.881 |
-| Llama-3.3-70B      | ctx+bio  |           5 | council                |   0.085 |  0.046 |  0.125 | True  |       0.631 |
-| Llama-3.3-70B      | ctx+bio  |           5 | 1 sample (voting gain) |  -0.003 | -0.015 |  0.008 | False |       0.970 |
+| backbone           | prompt   |   n_samples | vs                     |   d_wf1 |     lo |     hi | sig   |     p |   agreement |
+|:-------------------|:---------|------------:|:-----------------------|--------:|-------:|-------:|:------|------:|------------:|
+| Llama-3.1-8B       | utt      |           1 | temp-0 same prompt     |  -0.008 | -0.027 |  0.011 | False | 0.410 |       0.873 |
+| Llama-3.1-8B       | utt      |           1 | best single (utt)      |  -0.008 | -0.027 |  0.011 | False | 0.410 |       0.873 |
+| Llama-3.1-8B       | utt      |           1 | council                |   0.042 |  0.005 |  0.084 | True  | 0.037 |       0.484 |
+| Llama-3.1-8B       | utt      |           3 | temp-0 same prompt     |  -0.008 | -0.026 |  0.011 | False | 0.398 |       0.899 |
+| Llama-3.1-8B       | utt      |           3 | best single (utt)      |  -0.008 | -0.026 |  0.011 | False | 0.398 |       0.899 |
+| Llama-3.1-8B       | utt      |           3 | council                |   0.043 |  0.000 |  0.090 | True  | 0.056 |       0.481 |
+| Llama-3.1-8B       | utt      |           5 | temp-0 same prompt     |   0.006 | -0.008 |  0.022 | False | 0.389 |       0.934 |
+| Llama-3.1-8B       | utt      |           5 | best single (utt)      |   0.006 | -0.008 |  0.022 | False | 0.389 |       0.934 |
+| Llama-3.1-8B       | utt      |           5 | council                |   0.057 |  0.016 |  0.101 | True  | 0.007 |       0.493 |
+| Llama-3.1-8B       | utt      |           5 | 1 sample (voting gain) |   0.015 | -0.001 |  0.031 | False | 0.082 |       0.904 |
+| Llama-3.1-8B       | ctx+bio  |           1 | temp-0 same prompt     |  -0.035 | -0.065 | -0.006 | True  | 0.020 |       0.807 |
+| Llama-3.1-8B       | ctx+bio  |           1 | best single (utt)      |  -0.194 | -0.243 | -0.146 | True  | 0.000 |       0.510 |
+| Llama-3.1-8B       | ctx+bio  |           1 | council                |  -0.143 | -0.199 | -0.087 | True  | 0.000 |       0.410 |
+| Llama-3.1-8B       | ctx+bio  |           3 | temp-0 same prompt     |  -0.021 | -0.042 | -0.001 | True  | 0.044 |       0.880 |
+| Llama-3.1-8B       | ctx+bio  |           3 | best single (utt)      |  -0.180 | -0.225 | -0.137 | True  | 0.000 |       0.544 |
+| Llama-3.1-8B       | ctx+bio  |           3 | council                |  -0.130 | -0.181 | -0.077 | True  | 0.000 |       0.436 |
+| Llama-3.1-8B       | ctx+bio  |           5 | temp-0 same prompt     |  -0.019 | -0.040 |  0.000 | False | 0.054 |       0.893 |
+| Llama-3.1-8B       | ctx+bio  |           5 | best single (utt)      |  -0.178 | -0.223 | -0.136 | True  | 0.000 |       0.553 |
+| Llama-3.1-8B       | ctx+bio  |           5 | council                |  -0.128 | -0.180 | -0.075 | True  | 0.000 |       0.436 |
+| Llama-3.1-8B       | ctx+bio  |           5 | 1 sample (voting gain) |   0.015 | -0.011 |  0.042 | False | 0.259 |       0.833 |
+| Qwen3-14B no think | utt      |           1 | temp-0 same prompt     |  -0.009 | -0.017 | -0.002 | True  | 0.018 |       0.984 |
+| Qwen3-14B no think | utt      |           1 | best single (ctx)      |  -0.028 | -0.062 |  0.005 | False | 0.093 |       0.797 |
+| Qwen3-14B no think | utt      |           1 | council                |   0.041 |  0.003 |  0.078 | True  | 0.030 |       0.744 |
+| Qwen3-14B no think | utt      |           3 | temp-0 same prompt     |  -0.000 | -0.006 |  0.007 | False | 0.983 |       0.984 |
+| Qwen3-14B no think | utt      |           3 | best single (ctx)      |  -0.019 | -0.053 |  0.014 | False | 0.241 |       0.799 |
+| Qwen3-14B no think | utt      |           3 | council                |   0.050 |  0.012 |  0.086 | True  | 0.008 |       0.746 |
+| Qwen3-14B no think | utt      |           5 | temp-0 same prompt     |  -0.004 | -0.010 |  0.002 | False | 0.248 |       0.983 |
+| Qwen3-14B no think | utt      |           5 | best single (ctx)      |  -0.023 | -0.057 |  0.011 | False | 0.166 |       0.801 |
+| Qwen3-14B no think | utt      |           5 | council                |   0.046 |  0.009 |  0.083 | True  | 0.014 |       0.746 |
+| Qwen3-14B no think | utt      |           5 | 1 sample (voting gain) |   0.005 |  0.000 |  0.011 | True  | 0.062 |       0.989 |
+| Qwen3-14B no think | ctx+bio  |           1 | temp-0 same prompt     |  -0.002 | -0.015 |  0.011 | False | 0.741 |       0.959 |
+| Qwen3-14B no think | ctx+bio  |           1 | best single (ctx)      |  -0.019 | -0.045 |  0.007 | False | 0.171 |       0.850 |
+| Qwen3-14B no think | ctx+bio  |           1 | council                |   0.050 |  0.014 |  0.089 | True  | 0.009 |       0.679 |
+| Qwen3-14B no think | ctx+bio  |           3 | temp-0 same prompt     |  -0.002 | -0.015 |  0.013 | False | 0.785 |       0.960 |
+| Qwen3-14B no think | ctx+bio  |           3 | best single (ctx)      |  -0.018 | -0.046 |  0.008 | False | 0.187 |       0.850 |
+| Qwen3-14B no think | ctx+bio  |           3 | council                |   0.051 |  0.015 |  0.087 | True  | 0.006 |       0.683 |
+| Qwen3-14B no think | ctx+bio  |           5 | temp-0 same prompt     |  -0.001 | -0.011 |  0.009 | False | 0.781 |       0.970 |
+| Qwen3-14B no think | ctx+bio  |           5 | best single (ctx)      |  -0.018 | -0.047 |  0.010 | False | 0.215 |       0.836 |
+| Qwen3-14B no think | ctx+bio  |           5 | council                |   0.051 |  0.014 |  0.091 | True  | 0.009 |       0.673 |
+| Qwen3-14B no think | ctx+bio  |           5 | 1 sample (voting gain) |   0.001 | -0.011 |  0.011 | False | 0.900 |       0.964 |
+| Qwen3-14B think    | utt      |           1 | temp-0 same prompt     |  -0.015 | -0.038 |  0.007 | False | 0.199 |       0.927 |
+| Qwen3-14B think    | utt      |           1 | best single (ctx+bio)  |  -0.033 | -0.074 |  0.002 | False | 0.085 |       0.830 |
+| Qwen3-14B think    | utt      |           1 | council                |  -0.043 | -0.085 | -0.006 | True  | 0.036 |       0.800 |
+| Qwen3-14B think    | utt      |           3 | temp-0 same prompt     |  -0.013 | -0.034 |  0.007 | False | 0.219 |       0.936 |
+| Qwen3-14B think    | utt      |           3 | best single (ctx+bio)  |  -0.031 | -0.067 |  0.002 | False | 0.078 |       0.853 |
+| Qwen3-14B think    | utt      |           3 | council                |  -0.041 | -0.082 | -0.003 | True  | 0.042 |       0.809 |
+| Qwen3-14B think    | utt      |           5 | temp-0 same prompt     |  -0.008 | -0.027 |  0.011 | False | 0.414 |       0.939 |
+| Qwen3-14B think    | utt      |           5 | best single (ctx+bio)  |  -0.026 | -0.065 |  0.009 | False | 0.163 |       0.851 |
+| Qwen3-14B think    | utt      |           5 | council                |  -0.036 | -0.077 |  0.003 | False | 0.084 |       0.819 |
+| Qwen3-14B think    | utt      |           5 | 1 sample (voting gain) |   0.007 | -0.016 |  0.031 | False | 0.573 |       0.939 |
+| Qwen3-14B think    | ctx+bio  |           1 | temp-0 same prompt     |  -0.003 | -0.033 |  0.029 | False | 0.877 |       0.884 |
+| Qwen3-14B think    | ctx+bio  |           1 | best single (ctx+bio)  |  -0.003 | -0.033 |  0.029 | False | 0.877 |       0.884 |
+| Qwen3-14B think    | ctx+bio  |           1 | council                |  -0.012 | -0.054 |  0.028 | False | 0.551 |       0.800 |
+| Qwen3-14B think    | ctx+bio  |           3 | temp-0 same prompt     |  -0.013 | -0.038 |  0.011 | False | 0.300 |       0.899 |
+| Qwen3-14B think    | ctx+bio  |           3 | best single (ctx+bio)  |  -0.013 | -0.038 |  0.011 | False | 0.300 |       0.899 |
+| Qwen3-14B think    | ctx+bio  |           3 | council                |  -0.023 | -0.057 |  0.011 | False | 0.209 |       0.823 |
+| Qwen3-14B think    | ctx+bio  |           5 | temp-0 same prompt     |  -0.012 | -0.036 |  0.011 | False | 0.345 |       0.910 |
+| Qwen3-14B think    | ctx+bio  |           5 | best single (ctx+bio)  |  -0.012 | -0.036 |  0.011 | False | 0.345 |       0.910 |
+| Qwen3-14B think    | ctx+bio  |           5 | council                |  -0.021 | -0.061 |  0.015 | False | 0.280 |       0.814 |
+| Qwen3-14B think    | ctx+bio  |           5 | 1 sample (voting gain) |  -0.009 | -0.032 |  0.014 | False | 0.444 |       0.924 |
+| Llama-3.3-70B      | utt      |           1 | temp-0 same prompt     |  -0.004 | -0.017 |  0.010 | False | 0.546 |       0.953 |
+| Llama-3.3-70B      | utt      |           1 | best single (ctx)      |  -0.022 | -0.054 |  0.012 | False | 0.186 |       0.763 |
+| Llama-3.3-70B      | utt      |           1 | council                |   0.074 |  0.037 |  0.115 | True  | 0.000 |       0.627 |
+| Llama-3.3-70B      | utt      |           3 | temp-0 same prompt     |  -0.001 | -0.011 |  0.010 | False | 0.868 |       0.969 |
+| Llama-3.3-70B      | utt      |           3 | best single (ctx)      |  -0.019 | -0.049 |  0.012 | False | 0.221 |       0.771 |
+| Llama-3.3-70B      | utt      |           3 | council                |   0.078 |  0.041 |  0.116 | True  | 0.000 |       0.626 |
+| Llama-3.3-70B      | utt      |           5 | temp-0 same prompt     |   0.005 | -0.006 |  0.015 | False | 0.389 |       0.970 |
+| Llama-3.3-70B      | utt      |           5 | best single (ctx)      |  -0.014 | -0.043 |  0.017 | False | 0.373 |       0.774 |
+| Llama-3.3-70B      | utt      |           5 | council                |   0.083 |  0.046 |  0.122 | True  | 0.000 |       0.624 |
+| Llama-3.3-70B      | utt      |           5 | 1 sample (voting gain) |   0.009 | -0.002 |  0.019 | False | 0.113 |       0.970 |
+| Llama-3.3-70B      | ctx+bio  |           1 | temp-0 same prompt     |   0.007 | -0.006 |  0.021 | False | 0.280 |       0.957 |
+| Llama-3.3-70B      | ctx+bio  |           1 | best single (ctx)      |  -0.008 | -0.033 |  0.014 | False | 0.466 |       0.869 |
+| Llama-3.3-70B      | ctx+bio  |           1 | council                |   0.088 |  0.051 |  0.127 | True  | 0.000 |       0.627 |
+| Llama-3.3-70B      | ctx+bio  |           3 | temp-0 same prompt     |  -0.001 | -0.015 |  0.012 | False | 0.907 |       0.963 |
+| Llama-3.3-70B      | ctx+bio  |           3 | best single (ctx)      |  -0.016 | -0.038 |  0.004 | False | 0.118 |       0.879 |
+| Llama-3.3-70B      | ctx+bio  |           3 | council                |   0.080 |  0.041 |  0.121 | True  | 0.000 |       0.627 |
+| Llama-3.3-70B      | ctx+bio  |           5 | temp-0 same prompt     |   0.004 | -0.008 |  0.016 | False | 0.513 |       0.969 |
+| Llama-3.3-70B      | ctx+bio  |           5 | best single (ctx)      |  -0.012 | -0.033 |  0.009 | False | 0.274 |       0.881 |
+| Llama-3.3-70B      | ctx+bio  |           5 | council                |   0.085 |  0.046 |  0.125 | True  | 0.000 |       0.631 |
+| Llama-3.3-70B      | ctx+bio  |           5 | 1 sample (voting gain) |  -0.003 | -0.015 |  0.008 | False | 0.574 |       0.970 |

@@ -290,6 +290,18 @@ class Bootstrapper:
         lo, hi = np.percentile(vals, [2.5, 97.5])
         return float(lo), float(hi)
 
+    def test(self, stat, point: float) -> tuple[float, float, float, float]:
+        """(lo, hi, p_normal, p_percentile) for a paired difference whose full-sample value is `point`.
+        p_normal = two-sided normal approximation from the bootstrap SE (resolves small p, used for Holm);
+        p_percentile = 2 * min(share <= 0, share >= 0), floored at 1/n (cannot go below 1/n resamples)."""
+        from math import erfc, sqrt
+        vals = np.array([stat(ix) for ix in self.samples])
+        lo, hi = np.percentile(vals, [2.5, 97.5])
+        se = vals.std(ddof=1)
+        p_norm = 1.0 if se == 0 else float(erfc(abs(point) / se / sqrt(2)))
+        p_perc = max(2 * min(np.mean(vals <= 0), np.mean(vals >= 0)), 1 / len(vals))
+        return float(lo), float(hi), p_norm, float(min(p_perc, 1.0))
+
 
 # ----------------------------------------------------------------------------- output
 def write_md(name: str, sections: list[str]) -> Path:

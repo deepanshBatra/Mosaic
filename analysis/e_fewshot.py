@@ -65,8 +65,9 @@ def main():
         return load_log(path, usecols=[]).reindex(rids)["pred"].fillna("unknown").values if path.exists() else None
 
     def paired(pa, pb):
-        lo, hi = boot.ci(lambda ix: wf1(gold[ix], pb[ix]) - wf1(gold[ix], pa[ix]))
-        return wf1(gold, pb) - wf1(gold, pa), lo, hi, bool(lo > 0 or hi < 0)
+        dd = wf1(gold, pb) - wf1(gold, pa)
+        lo, hi, p, _ = boot.test(lambda ix: wf1(gold[ix], pb[ix]) - wf1(gold[ix], pa[ix]), dd)
+        return dd, lo, hi, bool(lo > 0 or hi < 0), p
 
     rows, deltas = [], []
 
@@ -113,8 +114,8 @@ def main():
         for q, ref, mode in comps:
             if ref is None or mode not in fs:
                 continue
-            dd, lo, hi, sig = paired(ref, fs[mode])
-            deltas.append({"backbone": nice, "question": q, "system": mode, "d_wf1": dd, "lo": lo, "hi": hi, "sig": sig,
+            dd, lo, hi, sig, pv = paired(ref, fs[mode])
+            deltas.append({"backbone": nice, "question": q, "system": mode, "d_wf1": dd, "lo": lo, "hi": hi, "sig": sig, "p": pv,
                            "d_pred_neutral": float(np.mean(fs[mode] == "neutral") - np.mean(ref == "neutral"))})
 
     R, D = pd.DataFrame(rows), pd.DataFrame(deltas)

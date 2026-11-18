@@ -62,9 +62,9 @@ def main():
         if not (available(a) and available(b)):
             return None
         pa, pb = get(a), get(b)
-        lo, hi = boot.ci(lambda ix: wf1(gold[ix], pb[ix]) - wf1(gold[ix], pa[ix]))
         ma, mb = metrics(gold, pa), metrics(gold, pb)
-        return {"question": q, "a": a, "b": b, "d_wf1": mb["wf1"] - ma["wf1"], "lo": lo, "hi": hi, "sig": bool(lo > 0 or hi < 0),
+        lo, hi, p, p_perc = boot.test(lambda ix: wf1(gold[ix], pb[ix]) - wf1(gold[ix], pa[ix]), mb["wf1"] - ma["wf1"])
+        return {"question": q, "a": a, "b": b, "d_wf1": mb["wf1"] - ma["wf1"], "lo": lo, "hi": hi, "sig": bool(lo > 0 or hi < 0), "p": p, "p_perc": p_perc,
                 "d_mf1": mb["mf1"] - ma["mf1"], "d_R_neutral": mb["R_neutral"] - ma["R_neutral"],
                 "d_minority_recall": mb["minority_recall"] - ma["minority_recall"], "agreement": float(np.mean(pa == pb))}
 

@@ -38,57 +38,57 @@ CIs: dialogue bootstrap (2000). `gap_above_utt_curve`: minority recall minus tha
 
 ## Paired WF1 differences (system minus reference)
 
-| backbone           | question                    | system        |   d_wf1 |     lo |     hi | sig   |   d_pred_neutral |
-|:-------------------|:----------------------------|:--------------|--------:|-------:|-------:|:------|-----------------:|
-| Llama-3.1-8B       | E1 vs zero-shot utt         | fs_retr       |  -0.012 | -0.051 |  0.028 | False |            0.037 |
-| Llama-3.1-8B       | E1 vs zero-shot utt         | fs_rand       |   0.014 | -0.014 |  0.042 | False |            0.090 |
-| Llama-3.1-8B       | E1 vs zero-shot utt         | fs_bal        |   0.022 | -0.010 |  0.058 | False |            0.131 |
-| Llama-3.1-8B       | E1 vs zero-shot utt         | fs_retr_nolab |  -0.029 | -0.066 |  0.006 | False |           -0.003 |
-| Llama-3.1-8B       | E1 vs council               | fs_retr       |   0.038 | -0.011 |  0.092 | False |           -0.059 |
-| Llama-3.1-8B       | E1 vs council               | fs_rand       |   0.064 |  0.022 |  0.108 | True  |           -0.006 |
-| Llama-3.1-8B       | E1 vs council               | fs_bal        |   0.073 |  0.031 |  0.117 | True  |            0.036 |
-| Llama-3.1-8B       | E1 vs council               | fs_retr_nolab |   0.022 | -0.020 |  0.064 | False |           -0.099 |
-| Llama-3.1-8B       | E2 retrieved vs random      | fs_retr       |  -0.026 | -0.066 |  0.019 | False |           -0.053 |
-| Llama-3.1-8B       | E3 balanced vs random       | fs_bal        |   0.009 | -0.023 |  0.039 | False |            0.041 |
-| Llama-3.1-8B       | E4 labels vs no labels      | fs_retr       |   0.016 | -0.020 |  0.058 | False |            0.040 |
-| Llama-3.1-8B       | E5 vs kNN majority (no LLM) | fs_retr       |   0.007 | -0.042 |  0.060 | False |           -0.286 |
-| Qwen3-14B no think | E1 vs zero-shot utt         | fs_retr       |   0.002 | -0.028 |  0.032 | False |           -0.073 |
-| Qwen3-14B no think | E1 vs zero-shot utt         | fs_rand       |  -0.022 | -0.045 |  0.001 | False |            0.004 |
-| Qwen3-14B no think | E1 vs zero-shot utt         | fs_bal        |  -0.002 | -0.027 |  0.024 | False |           -0.023 |
-| Qwen3-14B no think | E1 vs zero-shot utt         | fs_retr_nolab |  -0.038 | -0.066 | -0.009 | True  |            0.051 |
-| Qwen3-14B no think | E1 vs council               | fs_retr       |   0.052 |  0.017 |  0.087 | True  |           -0.026 |
-| Qwen3-14B no think | E1 vs council               | fs_rand       |   0.028 | -0.008 |  0.065 | False |            0.051 |
-| Qwen3-14B no think | E1 vs council               | fs_bal        |   0.047 |  0.011 |  0.082 | True  |            0.024 |
-| Qwen3-14B no think | E1 vs council               | fs_retr_nolab |   0.012 | -0.027 |  0.051 | False |            0.099 |
-| Qwen3-14B no think | E2 retrieved vs random      | fs_retr       |   0.024 | -0.007 |  0.053 | False |           -0.077 |
-| Qwen3-14B no think | E3 balanced vs random       | fs_bal        |   0.019 | -0.002 |  0.040 | False |           -0.027 |
-| Qwen3-14B no think | E4 labels vs no labels      | fs_retr       |   0.040 |  0.005 |  0.078 | True  |           -0.124 |
-| Qwen3-14B no think | E5 vs kNN majority (no LLM) | fs_retr       |   0.060 |  0.015 |  0.104 | True  |            0.011 |
-| Qwen3-14B think    | E1 vs zero-shot utt         | fs_retr       |   0.039 | -0.003 |  0.080 | False |           -0.074 |
-| Qwen3-14B think    | E1 vs zero-shot utt         | fs_rand       |  -0.007 | -0.031 |  0.018 | False |            0.004 |
-| Qwen3-14B think    | E1 vs zero-shot utt         | fs_bal        |   0.004 | -0.023 |  0.035 | False |           -0.009 |
-| Qwen3-14B think    | E1 vs zero-shot utt         | fs_retr_nolab |  -0.006 | -0.035 |  0.025 | False |           -0.006 |
-| Qwen3-14B think    | E1 vs council               | fs_retr       |   0.011 | -0.034 |  0.055 | False |           -0.006 |
-| Qwen3-14B think    | E1 vs council               | fs_rand       |  -0.035 | -0.073 |  0.001 | False |            0.073 |
-| Qwen3-14B think    | E1 vs council               | fs_bal        |  -0.024 | -0.068 |  0.018 | False |            0.060 |
-| Qwen3-14B think    | E1 vs council               | fs_retr_nolab |  -0.034 | -0.073 |  0.002 | False |            0.063 |
-| Qwen3-14B think    | E2 retrieved vs random      | fs_retr       |   0.047 |  0.008 |  0.082 | True  |           -0.079 |
-| Qwen3-14B think    | E3 balanced vs random       | fs_bal        |   0.011 | -0.013 |  0.036 | False |           -0.013 |
-| Qwen3-14B think    | E4 labels vs no labels      | fs_retr       |   0.045 |  0.016 |  0.074 | True  |           -0.069 |
-| Qwen3-14B think    | E5 vs kNN majority (no LLM) | fs_retr       |   0.021 | -0.027 |  0.066 | False |            0.094 |
-| Llama-3.3-70B      | E1 vs zero-shot utt         | fs_retr       |  -0.039 | -0.075 | -0.004 | True  |           -0.003 |
-| Llama-3.3-70B      | E1 vs zero-shot utt         | fs_rand       |   0.019 | -0.001 |  0.042 | False |            0.036 |
-| Llama-3.3-70B      | E1 vs zero-shot utt         | fs_bal        |   0.004 | -0.020 |  0.027 | False |            0.016 |
-| Llama-3.3-70B      | E1 vs zero-shot utt         | fs_retr_nolab |  -0.024 | -0.053 |  0.003 | False |            0.064 |
-| Llama-3.3-70B      | E1 vs council               | fs_retr       |   0.039 |  0.007 |  0.072 | True  |           -0.016 |
-| Llama-3.3-70B      | E1 vs council               | fs_rand       |   0.098 |  0.059 |  0.139 | True  |            0.023 |
-| Llama-3.3-70B      | E1 vs council               | fs_bal        |   0.083 |  0.044 |  0.123 | True  |            0.003 |
-| Llama-3.3-70B      | E1 vs council               | fs_retr_nolab |   0.054 |  0.013 |  0.095 | True  |            0.051 |
-| Llama-3.3-70B      | E2 retrieved vs random      | fs_retr       |  -0.059 | -0.097 | -0.022 | True  |           -0.039 |
-| Llama-3.3-70B      | E3 balanced vs random       | fs_bal        |  -0.015 | -0.043 |  0.013 | False |           -0.020 |
-| Llama-3.3-70B      | E4 labels vs no labels      | fs_retr       |  -0.015 | -0.049 |  0.021 | False |           -0.067 |
-| Llama-3.3-70B      | E5 vs kNN majority (no LLM) | fs_retr       |   0.066 |  0.021 |  0.112 | True  |           -0.129 |
-| Gemma-3-27B        | E1 vs zero-shot utt         | fs_retr       |  -0.010 | -0.044 |  0.026 | False |            0.019 |
-| Gemma-3-27B        | E1 vs zero-shot utt         | fs_rand       |   0.015 | -0.011 |  0.041 | False |            0.060 |
-| Gemma-3-27B        | E2 retrieved vs random      | fs_retr       |  -0.024 | -0.060 |  0.014 | False |           -0.041 |
-| Gemma-3-27B        | E5 vs kNN majority (no LLM) | fs_retr       |   0.091 |  0.046 |  0.141 | True  |           -0.193 |
+| backbone           | question                    | system        |   d_wf1 |     lo |     hi | sig   |     p |   d_pred_neutral |
+|:-------------------|:----------------------------|:--------------|--------:|-------:|-------:|:------|------:|-----------------:|
+| Llama-3.1-8B       | E1 vs zero-shot utt         | fs_retr       |  -0.012 | -0.051 |  0.028 | False | 0.541 |            0.037 |
+| Llama-3.1-8B       | E1 vs zero-shot utt         | fs_rand       |   0.014 | -0.014 |  0.042 | False | 0.358 |            0.090 |
+| Llama-3.1-8B       | E1 vs zero-shot utt         | fs_bal        |   0.022 | -0.010 |  0.058 | False | 0.205 |            0.131 |
+| Llama-3.1-8B       | E1 vs zero-shot utt         | fs_retr_nolab |  -0.029 | -0.066 |  0.006 | False | 0.122 |           -0.003 |
+| Llama-3.1-8B       | E1 vs council               | fs_retr       |   0.038 | -0.011 |  0.092 | False | 0.138 |           -0.059 |
+| Llama-3.1-8B       | E1 vs council               | fs_rand       |   0.064 |  0.022 |  0.108 | True  | 0.004 |           -0.006 |
+| Llama-3.1-8B       | E1 vs council               | fs_bal        |   0.073 |  0.031 |  0.117 | True  | 0.001 |            0.036 |
+| Llama-3.1-8B       | E1 vs council               | fs_retr_nolab |   0.022 | -0.020 |  0.064 | False | 0.316 |           -0.099 |
+| Llama-3.1-8B       | E2 retrieved vs random      | fs_retr       |  -0.026 | -0.066 |  0.019 | False | 0.220 |           -0.053 |
+| Llama-3.1-8B       | E3 balanced vs random       | fs_bal        |   0.009 | -0.023 |  0.039 | False | 0.589 |            0.041 |
+| Llama-3.1-8B       | E4 labels vs no labels      | fs_retr       |   0.016 | -0.020 |  0.058 | False | 0.414 |            0.040 |
+| Llama-3.1-8B       | E5 vs kNN majority (no LLM) | fs_retr       |   0.007 | -0.042 |  0.060 | False | 0.777 |           -0.286 |
+| Qwen3-14B no think | E1 vs zero-shot utt         | fs_retr       |   0.002 | -0.028 |  0.032 | False | 0.888 |           -0.073 |
+| Qwen3-14B no think | E1 vs zero-shot utt         | fs_rand       |  -0.022 | -0.045 |  0.001 | False | 0.071 |            0.004 |
+| Qwen3-14B no think | E1 vs zero-shot utt         | fs_bal        |  -0.002 | -0.027 |  0.024 | False | 0.863 |           -0.023 |
+| Qwen3-14B no think | E1 vs zero-shot utt         | fs_retr_nolab |  -0.038 | -0.066 | -0.009 | True  | 0.009 |            0.051 |
+| Qwen3-14B no think | E1 vs council               | fs_retr       |   0.052 |  0.017 |  0.087 | True  | 0.004 |           -0.026 |
+| Qwen3-14B no think | E1 vs council               | fs_rand       |   0.028 | -0.008 |  0.065 | False | 0.131 |            0.051 |
+| Qwen3-14B no think | E1 vs council               | fs_bal        |   0.047 |  0.011 |  0.082 | True  | 0.010 |            0.024 |
+| Qwen3-14B no think | E1 vs council               | fs_retr_nolab |   0.012 | -0.027 |  0.051 | False | 0.546 |            0.099 |
+| Qwen3-14B no think | E2 retrieved vs random      | fs_retr       |   0.024 | -0.007 |  0.053 | False | 0.123 |           -0.077 |
+| Qwen3-14B no think | E3 balanced vs random       | fs_bal        |   0.019 | -0.002 |  0.040 | False | 0.073 |           -0.027 |
+| Qwen3-14B no think | E4 labels vs no labels      | fs_retr       |   0.040 |  0.005 |  0.078 | True  | 0.031 |           -0.124 |
+| Qwen3-14B no think | E5 vs kNN majority (no LLM) | fs_retr       |   0.060 |  0.015 |  0.104 | True  | 0.007 |            0.011 |
+| Qwen3-14B think    | E1 vs zero-shot utt         | fs_retr       |   0.039 | -0.003 |  0.080 | False | 0.063 |           -0.074 |
+| Qwen3-14B think    | E1 vs zero-shot utt         | fs_rand       |  -0.007 | -0.031 |  0.018 | False | 0.569 |            0.004 |
+| Qwen3-14B think    | E1 vs zero-shot utt         | fs_bal        |   0.004 | -0.023 |  0.035 | False | 0.785 |           -0.009 |
+| Qwen3-14B think    | E1 vs zero-shot utt         | fs_retr_nolab |  -0.006 | -0.035 |  0.025 | False | 0.698 |           -0.006 |
+| Qwen3-14B think    | E1 vs council               | fs_retr       |   0.011 | -0.034 |  0.055 | False | 0.619 |           -0.006 |
+| Qwen3-14B think    | E1 vs council               | fs_rand       |  -0.035 | -0.073 |  0.001 | False | 0.062 |            0.073 |
+| Qwen3-14B think    | E1 vs council               | fs_bal        |  -0.024 | -0.068 |  0.018 | False | 0.269 |            0.060 |
+| Qwen3-14B think    | E1 vs council               | fs_retr_nolab |  -0.034 | -0.073 |  0.002 | False | 0.080 |            0.063 |
+| Qwen3-14B think    | E2 retrieved vs random      | fs_retr       |   0.047 |  0.008 |  0.082 | True  | 0.015 |           -0.079 |
+| Qwen3-14B think    | E3 balanced vs random       | fs_bal        |   0.011 | -0.013 |  0.036 | False | 0.371 |           -0.013 |
+| Qwen3-14B think    | E4 labels vs no labels      | fs_retr       |   0.045 |  0.016 |  0.074 | True  | 0.002 |           -0.069 |
+| Qwen3-14B think    | E5 vs kNN majority (no LLM) | fs_retr       |   0.021 | -0.027 |  0.066 | False | 0.367 |            0.094 |
+| Llama-3.3-70B      | E1 vs zero-shot utt         | fs_retr       |  -0.039 | -0.075 | -0.004 | True  | 0.033 |           -0.003 |
+| Llama-3.3-70B      | E1 vs zero-shot utt         | fs_rand       |   0.019 | -0.001 |  0.042 | False | 0.081 |            0.036 |
+| Llama-3.3-70B      | E1 vs zero-shot utt         | fs_bal        |   0.004 | -0.020 |  0.027 | False | 0.730 |            0.016 |
+| Llama-3.3-70B      | E1 vs zero-shot utt         | fs_retr_nolab |  -0.024 | -0.053 |  0.003 | False | 0.089 |            0.064 |
+| Llama-3.3-70B      | E1 vs council               | fs_retr       |   0.039 |  0.007 |  0.072 | True  | 0.022 |           -0.016 |
+| Llama-3.3-70B      | E1 vs council               | fs_rand       |   0.098 |  0.059 |  0.139 | True  | 0.000 |            0.023 |
+| Llama-3.3-70B      | E1 vs council               | fs_bal        |   0.083 |  0.044 |  0.123 | True  | 0.000 |            0.003 |
+| Llama-3.3-70B      | E1 vs council               | fs_retr_nolab |   0.054 |  0.013 |  0.095 | True  | 0.007 |            0.051 |
+| Llama-3.3-70B      | E2 retrieved vs random      | fs_retr       |  -0.059 | -0.097 | -0.022 | True  | 0.002 |           -0.039 |
+| Llama-3.3-70B      | E3 balanced vs random       | fs_bal        |  -0.015 | -0.043 |  0.013 | False | 0.306 |           -0.020 |
+| Llama-3.3-70B      | E4 labels vs no labels      | fs_retr       |  -0.015 | -0.049 |  0.021 | False | 0.413 |           -0.067 |
+| Llama-3.3-70B      | E5 vs kNN majority (no LLM) | fs_retr       |   0.066 |  0.021 |  0.112 | True  | 0.005 |           -0.129 |
+| Gemma-3-27B        | E1 vs zero-shot utt         | fs_retr       |  -0.010 | -0.044 |  0.026 | False | 0.588 |            0.019 |
+| Gemma-3-27B        | E1 vs zero-shot utt         | fs_rand       |   0.015 | -0.011 |  0.041 | False | 0.270 |            0.060 |
+| Gemma-3-27B        | E2 retrieved vs random      | fs_retr       |  -0.024 | -0.060 |  0.014 | False | 0.198 |           -0.041 |
+| Gemma-3-27B        | E5 vs kNN majority (no LLM) | fs_retr       |   0.091 |  0.046 |  0.141 | True  | 0.000 |           -0.193 |

@@ -119,6 +119,9 @@ TIER_B = [
     Condition("QN-rm-all", "tier_b/qwen3_14b_nothink_agg_rm_all.csv", _QN, "deepinfra", "aggregator, all three rules removed"),
     Condition("QN-no-prior", "tier_b/qwen3_14b_nothink_agg_no_prior.csv", _QN, "deepinfra", "aggregator, no prior-prediction feedback"),
     Condition("QN-loo-shf", "tier_b/qwen3_14b_nothink_agg_loo_emotional_shift_detector.csv", _QN, "deepinfra", "aggregator, -emotional_shift_detector"),
+    # ---- third model family (Gemma-3-27B-it, DeepInfra fp8): single prompts only, no council
+    Condition("G27-utt", "tier_b/gemma3_27b_utt.csv", "Gemma-3-27B (DeepInfra)", "deepinfra", "single prompt, utterance only"),
+    Condition("G27-ctx", "tier_b/gemma3_27b_ctx.csv", "Gemma-3-27B (DeepInfra)", "deepinfra", "single prompt, +3-turn context"),
 ]
 CONDITIONS = CONDITIONS + TIER_B
 COND = {c.cid: c for c in CONDITIONS}

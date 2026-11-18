@@ -59,6 +59,8 @@ def main():
     knn = knn_baselines(rids)
 
     def base(cid):
+        if cid not in COND:
+            return None
         path = LOGS / COND[cid].log
         return load_log(path, usecols=[]).reindex(rids)["pred"].fillna("unknown").values if path.exists() else None
 

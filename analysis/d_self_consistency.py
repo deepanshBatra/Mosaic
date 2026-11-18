@@ -27,7 +27,8 @@ import a3_operating_curve as a3  # noqa: E402
 
 SC_DIR = LOGS / "tier_b" / "sc"
 BACKBONES = {"LG": ("llama31_8b_groq", "Llama-3.1-8B"), "QN": ("qwen3_14b_nothink", "Qwen3-14B no think"),
-             "QT": ("qwen3_14b_think", "Qwen3-14B think"), "L70": ("llama33_70b", "Llama-3.3-70B")}
+             "QT": ("qwen3_14b_think", "Qwen3-14B think"), "L70": ("llama33_70b", "Llama-3.3-70B"),
+             "G27": ("gemma3_27b", "Gemma-3-27B")}  # G27: no self-consistency samples / council (skipped where absent)
 MODES = {"utt": "utt", "ctxbio": "ctx+bio"}
 SINGLE = ("utt", "ctx", "bio", "ctx+bio")
 NS = (1, 3, 5, 7, 9)
@@ -68,6 +69,8 @@ def main():
     rng = np.random.default_rng(23)
 
     def base(cid):
+        if cid not in COND:
+            return None
         path = LOGS / COND[cid].log
         return load_log(path, usecols=[]).reindex(rids)["pred"].fillna("unknown").values if path.exists() else None
 

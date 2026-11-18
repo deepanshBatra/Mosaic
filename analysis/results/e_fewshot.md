@@ -32,6 +32,9 @@ CIs: dialogue bootstrap (2000). `gap_above_utt_curve`: minority recall minus tha
 | Llama-3.3-70B      | fs_rand                    | 0.645 |    0.605 |    0.688 | 0.499 |       0.852 |             0.428 |          0.570 |                 0.040 |     0.554 |       0.316 |    0.385 |   0.528 |       0.375 |        0.413 | 700.000 |  337.357 |    54.517 |        0.051 |            0.519 |           0.596 |             0.856 |
 | Llama-3.3-70B      | fs_bal                     | 0.630 |    0.588 |    0.674 | 0.485 |       0.822 |             0.433 |          0.550 |                 0.011 |     0.478 |       0.316 |    0.462 |   0.574 |       0.411 |        0.360 | 700.000 |  342.597 |    54.630 |        0.052 |            0.493 |           0.574 |             0.870 |
 | Llama-3.3-70B      | fs_retr_nolab              | 0.601 |    0.557 |    0.647 | 0.470 |       0.846 |             0.382 |          0.599 |                -0.007 |     0.424 |       0.316 |    0.385 |   0.472 |       0.321 |        0.373 | 700.000 |  287.020 |    56.527 |        0.047 |            0.474 |           0.574 |             0.811 |
+| Gemma-3-27B        | zero-shot utt (temp 0)     | 0.620 |    0.585 |    0.657 | 0.481 |       0.718 |             0.461 |          0.449 |               nan     |     0.489 |       0.368 |    0.308 |   0.583 |       0.446 |        0.573 | nan     |  nan     |   nan     |      nan     |          nan     |         nan     |           nan     |
+| Gemma-3-27B        | fs_retr                    | 0.610 |    0.567 |    0.656 | 0.487 |       0.733 |             0.464 |          0.467 |               nan     |     0.424 |       0.263 |    0.538 |   0.556 |       0.375 |        0.627 | 700.000 |  326.583 |    74.877 |        0.038 |            0.577 |           0.599 |             0.730 |
+| Gemma-3-27B        | fs_rand                    | 0.635 |    0.597 |    0.674 | 0.501 |       0.783 |             0.469 |          0.509 |               nan     |     0.500 |       0.368 |    0.462 |   0.556 |       0.464 |        0.467 | 700.000 |  355.034 |    68.230 |        0.039 |            0.486 |           0.561 |             0.823 |
 
 ## Paired WF1 differences (system minus reference)
 
@@ -85,3 +88,7 @@ CIs: dialogue bootstrap (2000). `gap_above_utt_curve`: minority recall minus tha
 | Llama-3.3-70B      | E3 balanced vs random       | fs_bal        |  -0.015 | -0.043 |  0.013 | False |           -0.020 |
 | Llama-3.3-70B      | E4 labels vs no labels      | fs_retr       |  -0.015 | -0.049 |  0.021 | False |           -0.067 |
 | Llama-3.3-70B      | E5 vs kNN majority (no LLM) | fs_retr       |   0.066 |  0.021 |  0.112 | True  |           -0.129 |
+| Gemma-3-27B        | E1 vs zero-shot utt         | fs_retr       |  -0.010 | -0.044 |  0.026 | False |            0.019 |
+| Gemma-3-27B        | E1 vs zero-shot utt         | fs_rand       |   0.015 | -0.011 |  0.041 | False |            0.060 |
+| Gemma-3-27B        | E2 retrieved vs random      | fs_retr       |  -0.024 | -0.060 |  0.014 | False |           -0.041 |
+| Gemma-3-27B        | E5 vs kNN majority (no LLM) | fs_retr       |   0.091 |  0.046 |  0.141 | True  |           -0.193 |

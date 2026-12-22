@@ -1,6 +1,6 @@
 # Tier B/C findings: fixed baselines, controls, three more model arms
 
-Runs: 2026-11-11 → 2026-11-16. 56 conditions, every one 700/700 rows on the fixed subsample.
+Runs: 2026-11-11 → 2026-11-16. 51 conditions, every one 700/700 rows on the fixed subsample.
 Numbers come from `analysis/b_tier_results.py` → `analysis/results/b_tier_*.csv` and `b_tier_results.md`.
 WF1 = weighted F1. CIs are a 2000-sample dialogue-clustered bootstrap. "sig" means the paired 95% CI excludes 0.
 

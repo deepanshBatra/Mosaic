@@ -294,7 +294,10 @@ def evaluate(a):
     sections = ["# Empathy-card pilot (dev sample, 304 lines, 30 dialogues)", "",
                 f"Paired dialogue bootstrap, {a.n_boot} resamples, seed {SEED}. Deltas are condition minus P0.",
                 "Main scoring = council rule (an invalid label counts as neutral). 'strict' = an invalid label counts as wrong.",
-                "Flips (wrong->right, right->wrong) use main scoring.", ""]
+                "Flips (wrong->right, right->wrong) use main scoring. 'invalid: off-list' = parsed JSON with a label outside the 7;",
+                "'invalid: bad JSON' = unparseable output (mostly unescaped quotes in the reasoning field), scored neutral by the council rule.",
+                "Models: Llama 3.1 8B (Groq), Qwen3 14B reasoning off (DeepInfra fp8); temperature 0, max_tokens 1200 for every call.",
+                f"Total logged spend for the pilot incl. smoke tests: ${pilot_spend():.4f} (cap ${TOTAL_CAP_USD:.2f}).", ""]
     for mk in MODELS:
         logs = {}
         for c in ("P0", "P1", "P2", "P3"):
@@ -317,6 +320,8 @@ def evaluate(a):
                  "WF1 strict": wf1(gold, strict[c]), "MF1 strict": mf1(gold, strict[c]),
                  "pred neutral": float(np.mean(p == "neutral")), "invalid label": int((d["parse_status"] != "ok").sum()),
                  "none picked": (float(np.mean(d["cards_shown"] == "[]")) if c == "P1" else np.nan),
+                 "invalid: off-list": int(((d["parse_status"] != "ok") & d["raw_response"].map(lambda t: bool(extract_json_payload(str(t))))).sum()),
+                 "invalid: bad JSON": int(((d["parse_status"] != "ok") & ~d["raw_response"].map(lambda t: bool(extract_json_payload(str(t))))).sum()),
                  "reused P0": int(d["reused_p0"].sum()),
                  "cost $": float(d["cost_usd"].sum())}
             if c != "P0":
@@ -337,7 +342,7 @@ def evaluate(a):
                 r["right->wrong"] = int(((q == gold) & (p != gold)).sum())
                 r["label changed"] = int((q != p).sum())
             rows.append(r)
-        sections += [f"## {mk}", "", md_table(pd.DataFrame(rows).set_index("cond"), floatfmt=".3f"), ""]
+        sections += [f"## {mk}", "", md_table(pd.DataFrame(rows), floatfmt=".3f"), ""]
         pick = []
         for cid in cards:
             pr = {"card": cid, "suggests": cards[cid]["suggests"]}
@@ -346,7 +351,7 @@ def evaluate(a):
                     pr[c] = float(logs[c]["cards_shown"].map(lambda s: cid in json.loads(s)).mean())
             pick.append(pr)
         sections += ["Share of lines on which each card was shown (P1 = agent picked it):", "",
-                     md_table(pd.DataFrame(pick).set_index("card"), floatfmt=".3f"), ""]
+                     md_table(pd.DataFrame(pick), floatfmt=".3f"), ""]
         if "P1" in logs:
             sections += [f"P1 call-1 parse status: {logs['P1']['select_status'].value_counts().to_dict()}", ""]
     path = write_md("empathy_pilot", sections)

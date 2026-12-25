@@ -1,0 +1,75 @@
+{
+  "source": "train_sent_emo.csv",
+  "seed": 2026,
+  "iterations": 200000,
+  "target_utterances": 300,
+  "tolerance": 5,
+  "utterances": 297,
+  "dialogues": 25,
+  "dialogues_also_fewshot_sources": 25,
+  "l1_emotion_distance": 0.00273,
+  "emotion": {
+    "anger": {
+      "count": 33,
+      "sub_pct": 11.11,
+      "dev_pct": 11.1
+    },
+    "disgust": {
+      "count": 8,
+      "sub_pct": 2.69,
+      "dev_pct": 2.71
+    },
+    "fear": {
+      "count": 8,
+      "sub_pct": 2.69,
+      "dev_pct": 2.68
+    },
+    "joy": {
+      "count": 52,
+      "sub_pct": 17.51,
+      "dev_pct": 17.45
+    },
+    "neutral": {
+      "count": 140,
+      "sub_pct": 47.14,
+      "dev_pct": 47.15
+    },
+    "sadness": {
+      "count": 20,
+      "sub_pct": 6.73,
+      "dev_pct": 6.84
+    },
+    "surprise": {
+      "count": 36,
+      "sub_pct": 12.12,
+      "dev_pct": 12.06
+    }
+  },
+  "dialogue_ids": [
+    69,
+    75,
+    119,
+    130,
+    147,
+    169,
+    211,
+    254,
+    276,
+    278,
+    304,
+    317,
+    336,
+    418,
+    504,
+    604,
+    659,
+    664,
+    707,
+    740,
+    765,
+    796,
+    814,
+    823,
+    954
+  ]
+}

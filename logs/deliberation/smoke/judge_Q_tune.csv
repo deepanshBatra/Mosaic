@@ -1,0 +1,23 @@
+record_id,set,Dialogue_ID,gold,Speaker,Utterance,team,condition,valid_agents,vote,text_model,text_in,text_first,text_first_reason,text_talk_msg,text_final,text_final_reason,text_final_raw,text_status,text_reasked,text_changed,context_model,context_in,context_first,context_first_reason,context_talk_msg,context_final,context_final_reason,context_final_raw,context_status,context_reasked,context_changed,speaker_model,speaker_in,speaker_first,speaker_first_reason,speaker_talk_msg,speaker_final,speaker_final_reason,speaker_final_raw,speaker_status,speaker_reasked,speaker_changed,revote,swap,agg_prompt,agg_raw,final,agg_reason,agg_status,agg_reasked,n_calls,prompt_tokens,completion_tokens,cost_usd,timestamp_utc
+dev_23_4,tune,23,sadness,Ross,"Cause Carols a lesbian.  And, and Im not one. And apparently its not a mix and match situation.",Q,judge,"text,context,speaker",anger,qwen3_14b_nothink,1,anger,"The utterance shows frustration and defensive tone, indicating anger.",,,,,,,0,qwen3_14b_nothink,1,sadness,The utterance expresses confusion and distress about a personal situation.,,,,,,,0,qwen3_14b_nothink,1,anger,"The utterance shows frustration and impulsive emotion, typical of Ross's reactive nature.",,,,,,,0,,,"Three analysts each labelled the emotion of the same line of TV dialogue, independently.
+
+Utterance: ""Cause Carols a lesbian.  And, and Im not one. And apparently its not a mix and match situation.""
+
+Their answers, in random order:
+- Label: sadness | Reason: The utterance expresses confusion and distress about a personal situation.
+- Label: anger | Reason: The utterance shows frustration and defensive tone, indicating anger.
+- Label: anger | Reason: The utterance shows frustration and impulsive emotion, typical of Ross's reactive nature.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""anger"", ""reasoning"": ""The utterance exhibits a defensive and frustrated tone, consistent with anger, as indicated by the impulsive and reactive nature of the speaker.""}",anger,"The utterance exhibits a defensive and frustrated tone, consistent with anger, as indicated by the impulsive and reactive nature of the speaker.",ok,0,1,175,42,4.662e-05,2026-12-25T20:57:33.710639+00:00
+dev_82_6,tune,82,surprise,Joey,Ohh!,Q,judge,"text,context,speaker",surprise,qwen3_14b_nothink,1,surprise,The exclamation 'Ohh!' typically indicates surprise or realization.,,,,,,,0,qwen3_14b_nothink,1,sadness,"The utterance 'Ohh!' expresses a reaction to a negative event, indicating sadness.",,,,,,,0,qwen3_14b_nothink,1,surprise,The exclamation 'Ohh!' typically indicates surprise or realization.,,,,,,,0,,,"Three analysts each labelled the emotion of the same line of TV dialogue, independently.
+
+Utterance: ""Ohh!""
+
+Their answers, in random order:
+- Label: sadness | Reason: The utterance 'Ohh!' expresses a reaction to a negative event, indicating sadness.
+- Label: surprise | Reason: The exclamation 'Ohh!' typically indicates surprise or realization.
+- Label: surprise | Reason: The exclamation 'Ohh!' typically indicates surprise or realization.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""surprise"", ""reasoning"": ""Two analysts independently labeled 'surprise' as the emotion, indicating strong support for this label.""}",surprise,"Two analysts independently labeled 'surprise' as the emotion, indicating strong support for this label.",ok,0,1,157,35,4.086e-05,2026-12-25T20:57:44.516220+00:00

@@ -1,0 +1,68 @@
+record_id,set,Dialogue_ID,gold,Speaker,Utterance,team,condition,valid_agents,vote,text_model,text_in,text_first,text_first_reason,text_talk_msg,text_final,text_final_reason,text_final_raw,text_status,text_reasked,text_changed,context_model,context_in,context_first,context_first_reason,context_talk_msg,context_final,context_final_reason,context_final_raw,context_status,context_reasked,context_changed,speaker_model,speaker_in,speaker_first,speaker_first_reason,speaker_talk_msg,speaker_final,speaker_final_reason,speaker_final_raw,speaker_status,speaker_reasked,speaker_changed,revote,swap,agg_prompt,agg_raw,final,agg_reason,agg_status,agg_reasked,n_calls,prompt_tokens,completion_tokens,cost_usd,timestamp_utc
+dev_82_6,tune,82,surprise,Joey,Ohh!,Q,turns,"text,context,speaker",surprise,qwen3_14b_nothink,1,surprise,The exclamation 'Ohh!' typically indicates surprise or realization.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers (and revised answers, for those who have already reconsidered):
+- First answer: surprise | Reason: The exclamation 'Ohh!' typically indicates surprise or realization.
+- First answer: sadness | Reason: The utterance 'Ohh!' expresses a reaction to a negative event, indicating sadness.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,"The utterance 'Ohh!' can express a reaction to a negative event, which aligns with sadness.","{""predicted_emotion"": ""sadness"", ""reasoning"": ""The utterance 'Ohh!' can express a reaction to a negative event, which aligns with sadness.""}",ok,0,1,qwen3_14b_nothink,1,sadness,"The utterance 'Ohh!' expresses a reaction to a negative event, indicating sadness.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers (and revised answers, for those who have already reconsidered):
+- First answer: surprise | Reason: The exclamation 'Ohh!' typically indicates surprise or realization.
+  Revised answer: sadness | Reason: The utterance 'Ohh!' can express a reaction to a negative event, which aligns with sadness.
+- First answer: surprise | Reason: The exclamation 'Ohh!' typically indicates surprise or realization.
+  Revised answer: sadness | Reason: The utterance 'Ohh!' can express a reaction to a negative event, which aligns with sadness.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,The utterance 'Ohh!' is likely expressing disappointment or sadness in response to the negative event described in the preceding dialogue.,"{
+  ""predicted_emotion"": ""sadness"",
+  ""reasoning"": ""The utterance 'Ohh!' is likely expressing disappointment or sadness in response to the negative event described in the preceding dialogue.""
+}",ok,0,0,qwen3_14b_nothink,1,surprise,The exclamation 'Ohh!' typically indicates surprise or realization.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers (and revised answers, for those who have already reconsidered):
+- First answer: surprise | Reason: The exclamation 'Ohh!' typically indicates surprise or realization.
+  Revised answer: sadness | Reason: The utterance 'Ohh!' can express a reaction to a negative event, which aligns with sadness.
+- First answer: sadness | Reason: The utterance 'Ohh!' expresses a reaction to a negative event, indicating sadness.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,"The utterance 'Ohh!' can express a reaction to a negative event, which aligns with sadness.","{""predicted_emotion"": ""sadness"", ""reasoning"": ""The utterance 'Ohh!' can express a reaction to a negative event, which aligns with sadness.""}",ok,0,1,sadness,0,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Ohh!""
+
+Their final answers, in random order:
+- Label: sadness | Reason: The utterance 'Ohh!' can express a reaction to a negative event, which aligns with sadness.
+- Label: sadness | Reason: The utterance 'Ohh!' can express a reaction to a negative event, which aligns with sadness.
+- Label: sadness | Reason: The utterance 'Ohh!' is likely expressing disappointment or sadness in response to the negative event described in the preceding dialogue.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""sadness"", ""reasoning"": ""All three analysts consistently labeled the utterance 'Ohh!' as expressing sadness, citing reactions to negative events or disappointment.""}",sadness,"All three analysts consistently labeled the utterance 'Ohh!' as expressing sadness, citing reactions to negative events or disappointment.",ok,0,4,1601,160,0.00034578,2026-12-25T20:56:15.349153+00:00
+dev_23_4,tune,23,sadness,Ross,"Cause Carols a lesbian.  And, and Im not one. And apparently its not a mix and match situation.",Q,turns,"text,context,speaker",anger,qwen3_14b_nothink,1,anger,"The utterance shows frustration and defensive tone, indicating anger.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers (and revised answers, for those who have already reconsidered):
+- First answer: anger | Reason: The utterance shows frustration and impulsive emotion, typical of Ross's reactive nature.
+- First answer: sadness | Reason: The utterance expresses confusion and distress about a personal situation.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,"The utterance conveys confusion and distress about a personal situation, aligning with the sadness label.","{""predicted_emotion"": ""sadness"", ""reasoning"": ""The utterance conveys confusion and distress about a personal situation, aligning with the sadness label.""}",ok,0,1,qwen3_14b_nothink,1,sadness,The utterance expresses confusion and distress about a personal situation.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers (and revised answers, for those who have already reconsidered):
+- First answer: anger | Reason: The utterance shows frustration and defensive tone, indicating anger.
+  Revised answer: sadness | Reason: The utterance conveys confusion and distress about a personal situation, aligning with the sadness label.
+- First answer: anger | Reason: The utterance shows frustration and impulsive emotion, typical of Ross's reactive nature.
+  Revised answer: sadness | Reason: The utterance conveys confusion and distress about a personal situation, aligning with the sadness label.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,"The utterance conveys confusion and distress about a personal situation, aligning with the sadness label.","{
+  ""predicted_emotion"": ""sadness"",
+  ""reasoning"": ""The utterance conveys confusion and distress about a personal situation, aligning with the sadness label.""
+}",ok,0,0,qwen3_14b_nothink,1,anger,"The utterance shows frustration and impulsive emotion, typical of Ross's reactive nature.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers (and revised answers, for those who have already reconsidered):
+- First answer: anger | Reason: The utterance shows frustration and defensive tone, indicating anger.
+  Revised answer: sadness | Reason: The utterance conveys confusion and distress about a personal situation, aligning with the sadness label.
+- First answer: sadness | Reason: The utterance expresses confusion and distress about a personal situation.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,"The utterance conveys confusion and distress about a personal situation, aligning with the sadness label.","{
+  ""predicted_emotion"": ""sadness"",
+  ""reasoning"": ""The utterance conveys confusion and distress about a personal situation, aligning with the sadness label.""
+}",ok,0,1,sadness,0,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Cause Carols a lesbian.  And, and Im not one. And apparently its not a mix and match situation.""
+
+Their final answers, in random order:
+- Label: sadness | Reason: The utterance conveys confusion and distress about a personal situation, aligning with the sadness label.
+- Label: sadness | Reason: The utterance conveys confusion and distress about a personal situation, aligning with the sadness label.
+- Label: sadness | Reason: The utterance conveys confusion and distress about a personal situation, aligning with the sadness label.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""sadness"", ""reasoning"": ""All three analysts consistently labeled the utterance as sadness, citing confusion and distress about a personal situation as the reason.""}",sadness,"All three analysts consistently labeled the utterance as sadness, citing confusion and distress about a personal situation as the reason.",ok,0,4,1671,153,0.000301596,2026-12-25T20:57:10.007226+00:00

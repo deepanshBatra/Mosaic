@@ -1,0 +1,257 @@
+record_id,Dialogue_ID,Utterance_ID,Speaker,Utterance,gold_emotion,set,condition,model_key,model_name,provider_requested,max_tokens,temperature,has_bio,agent_prompt,raw_response,predicted_emotion,parse_status,finish_reason,provider,first_response,first_label,reasked,reask_fixed,n_calls,prompt_tokens,completion_tokens,cost_usd,timestamp_utc
+dev_4_1,4,1,Guy,"Yeah, we were...we were just looking around.",neutral,tune,single_ctx,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, neutral, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- If the utterance does not clearly express a specific emotion, or if you are uncertain between multiple emotions, classify it as ""neutral""
+- Only assign a non-neutral label when there is clear evidence in the utterance
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Previous lines of the same dialogue (for context only; classify the utterance below):
+dev_4_0 | Ross: Yes? Yes?! How can I help you?
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Yeah, we were...we were just looking around.
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_4_1"",
+      ""predicted_emotion"": ""neutral"",
+      ""reasoning"": ""The utterance lacks strong emotional cues, indicating a neutral tone.""
+    }
+  ]
+}",neutral,ok,stop,Groq,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_4_1"",
+      ""predicted_emotion"": ""neutral"",
+      ""reasoning"": ""The utterance lacks strong emotional cues, indicating a neutral tone.""
+    }
+  ]
+}",neutral,0,0,1,281,55,1.845e-05,2026-12-25T20:35:38.149847+00:00
+dev_3_1,3,1,Ross,Yeah!!,joy,tune,single_ctx,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, neutral, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- If the utterance does not clearly express a specific emotion, or if you are uncertain between multiple emotions, classify it as ""neutral""
+- Only assign a non-neutral label when there is clear evidence in the utterance
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Previous lines of the same dialogue (for context only; classify the utterance below):
+dev_3_0 | Gary: Okay, you guys free tonight?
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Yeah!!
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_3_1"",
+      ""predicted_emotion"": ""joy"",
+      ""reasoning"": ""The exclamation mark and enthusiastic tone suggest excitement and happiness.""
+    }
+  ]
+}",joy,ok,stop,Groq,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_3_1"",
+      ""predicted_emotion"": ""joy"",
+      ""reasoning"": ""The exclamation mark and enthusiastic tone suggest excitement and happiness.""
+    }
+  ]
+}",joy,0,0,1,269,54,1.777e-05,2026-12-25T20:35:38.173743+00:00
+dev_3_0,3,0,Gary,"Okay, you guys free tonight?",neutral,tune,single_ctx,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, neutral, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- If the utterance does not clearly express a specific emotion, or if you are uncertain between multiple emotions, classify it as ""neutral""
+- Only assign a non-neutral label when there is clear evidence in the utterance
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Previous lines of the same dialogue (for context only; classify the utterance below):
+(none, this is the first line)
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Okay, you guys free tonight?
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""neutral"",
+      ""reasoning"": ""The question is casual and does not express a strong emotion.""
+    }
+  ]
+}",neutral,ok,stop,Groq,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""neutral"",
+      ""reasoning"": ""The question is casual and does not express a strong emotion.""
+    }
+  ]
+}",neutral,0,0,1,268,50,1.74e-05,2026-12-25T20:35:38.185009+00:00
+dev_3_2,3,2,Chandler,Tonight? You-you didn't say it was going to be at nighttime.,surprise,tune,single_ctx,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, neutral, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- If the utterance does not clearly express a specific emotion, or if you are uncertain between multiple emotions, classify it as ""neutral""
+- Only assign a non-neutral label when there is clear evidence in the utterance
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Previous lines of the same dialogue (for context only; classify the utterance below):
+dev_3_0 | Gary: Okay, you guys free tonight?
+dev_3_1 | Ross: Yeah!!
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Tonight? You-you didn't say it was going to be at nighttime.
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_3_2"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The use of 'Tonight?' and 'You-you didn't say it was going to be at nighttime' indicates unexpectedness.""
+    }
+  ]
+}",surprise,ok,stop,Groq,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_3_2"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The use of 'Tonight?' and 'You-you didn't say it was going to be at nighttime' indicates unexpectedness.""
+    }
+  ]
+}",surprise,0,0,1,292,68,2.004e-05,2026-12-25T20:35:38.207498+00:00
+dev_4_0,4,0,Ross,Yes? Yes?! How can I help you?,neutral,tune,single_ctx,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, neutral, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- If the utterance does not clearly express a specific emotion, or if you are uncertain between multiple emotions, classify it as ""neutral""
+- Only assign a non-neutral label when there is clear evidence in the utterance
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Previous lines of the same dialogue (for context only; classify the utterance below):
+(none, this is the first line)
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Yes? Yes?! How can I help you?
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The use of multiple exclamation marks indicates a heightened emotional state.""
+    },
+    {
+      ""utterance_id"": ""2"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The repetition of 'Yes?' and 'Yes?!' suggests a sense of urgency or surprise.""
+    },
+    {
+      ""utterance_id"": ""3"",
+      ""predicted_emotion"": ""neutral"",
+      ""reasoning"": ""The utterance is a polite and neutral inquiry.""
+    }
+  ]
+}",surprise,ok,stop,Groq,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The use of multiple exclamation marks indicates a heightened emotional state.""
+    },
+    {
+      ""utterance_id"": ""2"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The repetition of 'Yes?' and 'Yes?!' suggests a sense of urgency or surprise.""
+    },
+    {
+      ""utterance_id"": ""3"",
+      ""predicted_emotion"": ""neutral"",
+      ""reasoning"": ""The utterance is a polite and neutral inquiry.""
+    }
+  ]
+}",surprise,0,0,1,271,138,2.459e-05,2026-12-25T20:35:38.302595+00:00

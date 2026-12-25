@@ -1,0 +1,71 @@
+record_id,set,Dialogue_ID,gold,Speaker,Utterance,team,condition,valid_agents,vote,text_model,text_in,text_first,text_first_reason,text_talk_msg,text_final,text_final_reason,text_final_raw,text_status,text_reasked,text_changed,context_model,context_in,context_first,context_first_reason,context_talk_msg,context_final,context_final_reason,context_final_raw,context_status,context_reasked,context_changed,speaker_model,speaker_in,speaker_first,speaker_first_reason,speaker_talk_msg,speaker_final,speaker_final_reason,speaker_final_raw,speaker_status,speaker_reasked,speaker_changed,revote,swap,agg_prompt,agg_raw,final,agg_reason,agg_status,agg_reasked,n_calls,prompt_tokens,completion_tokens,cost_usd,timestamp_utc
+dev_78_3,tune,78,anger,Ross,What-what are you doing?! Are youOkay thats not funny! Just stop horsing around!,M,talk,"text,context,speaker",anger,llama31_8b,1,surprise,The use of 'what-what' and exclamation marks indicates sudden shock or astonishment.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The utterance shows frustration and irritation, indicating anger.
+- Label: anger | Reason: The use of an exclamation mark and the urgent question suggests a strong negative emotion.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,The use of an exclamation mark and the urgent question suggests a strong negative emotion.,"{
+  ""predicted_emotion"": ""anger"",
+  ""reasoning"": ""The use of an exclamation mark and the urgent question suggests a strong negative emotion.""
+}",ok,0,1,qwen3_14b_nothink,1,anger,"The utterance shows frustration and irritation, indicating anger.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The use of 'what-what' and exclamation marks indicates sudden shock or astonishment.
+- Label: anger | Reason: The use of an exclamation mark and the urgent question suggests a strong negative emotion.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The exclamation marks and urgent tone suggest frustration and irritation, aligning with anger.","{
+  ""predicted_emotion"": ""anger"",
+  ""reasoning"": ""The exclamation marks and urgent tone suggest frustration and irritation, aligning with anger.""
+}",ok,0,0,llama31_8b,1,anger,The use of an exclamation mark and the urgent question suggests a strong negative emotion.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The utterance shows frustration and irritation, indicating anger.
+- Label: surprise | Reason: The use of 'what-what' and exclamation marks indicates sudden shock or astonishment.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,The use of 'what-what' and exclamation marks indicates sudden shock or astonishment.,"{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The use of 'what-what' and exclamation marks indicates sudden shock or astonishment.""
+}",ok,0,1,anger,1,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""What-what are you doing?! Are youOkay thats not funny! Just stop horsing around!""
+
+Their final answers, in random order:
+- Label: anger | Reason: The use of an exclamation mark and the urgent question suggests a strong negative emotion.
+- Label: anger | Reason: The exclamation marks and urgent tone suggest frustration and irritation, aligning with anger.
+- Label: surprise | Reason: The use of 'what-what' and exclamation marks indicates sudden shock or astonishment.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""anger"", ""reasoning"": ""The exclamation marks and urgent tone suggest frustration and irritation, aligning with anger.""}",anger,"The exclamation marks and urgent tone suggest frustration and irritation, aligning with anger.",ok,0,4,1792,140,0.00020951999999999999,2026-12-25T20:55:47.194093+00:00
+dev_13_5,tune,13,surprise,Frank,We got another one!,M,talk,"text,context,speaker",joy,llama31_8b,1,surprise,The use of 'another one' implies unexpectedness.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The use of 'another one' suggests a sense of excitement and enthusiasm.
+- Label: joy | Reason: The exclamation suggests excitement and positive emotion.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",joy,The use of 'another one' suggests a sense of excitement and enthusiasm.,"{
+  ""predicted_emotion"": ""joy"",
+  ""reasoning"": ""The use of 'another one' suggests a sense of excitement and enthusiasm.""
+}",ok,0,1,qwen3_14b_nothink,1,joy,The exclamation suggests excitement and positive emotion.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The use of 'another one' implies unexpectedness.
+- Label: joy | Reason: The use of 'another one' suggests a sense of excitement and enthusiasm.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",joy,The exclamation and context of encouragement suggest excitement rather than unexpectedness.,"{
+  ""predicted_emotion"": ""joy"",
+  ""reasoning"": ""The exclamation and context of encouragement suggest excitement rather than unexpectedness.""
+}",ok,0,0,llama31_8b,1,joy,The use of 'another one' suggests a sense of excitement and enthusiasm.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The use of 'another one' implies unexpectedness.
+- Label: joy | Reason: The exclamation suggests excitement and positive emotion.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,The use of 'another one' implies unexpectedness.,"{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The use of 'another one' implies unexpectedness.""
+}",ok,0,1,joy,1,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""We got another one!""
+
+Their final answers, in random order:
+- Label: joy | Reason: The exclamation and context of encouragement suggest excitement rather than unexpectedness.
+- Label: surprise | Reason: The use of 'another one' implies unexpectedness.
+- Label: joy | Reason: The use of 'another one' suggests a sense of excitement and enthusiasm.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""joy"", ""reasoning"": ""Two out of three analysts labeled the emotion as joy, citing excitement and enthusiasm from the exclamation and context.""}",joy,"Two out of three analysts labeled the emotion as joy, citing excitement and enthusiasm from the exclamation and context.",ok,0,4,1467,132,0.00018357,2026-12-25T20:55:57.400114+00:00

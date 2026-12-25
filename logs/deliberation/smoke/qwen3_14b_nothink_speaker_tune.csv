@@ -1,0 +1,226 @@
+record_id,Dialogue_ID,Utterance_ID,Speaker,Utterance,gold_emotion,set,condition,model_key,model_name,provider_requested,max_tokens,temperature,has_bio,agent_prompt,raw_response,predicted_emotion,parse_status,finish_reason,provider,first_response,first_label,reasked,reask_fixed,n_calls,prompt_tokens,completion_tokens,cost_usd,timestamp_utc
+dev_4_0,4,0,Ross,Yes? Yes?! How can I help you?,neutral,tune,speaker,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,1,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: About the speaker (Ross): A highly reactive, talkative individual who swings between bursts of excitement, impulsive frustration, and nervous anxiety, constantly expressing volatile emotions in interpersonal situations.
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Yes? Yes?! How can I help you?
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""joy"",
+      ""reasoning"": ""The utterance shows excitement and eagerness, consistent with joy.""
+    }
+  ]
+}",joy,ok,stop,DeepInfra,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""joy"",
+      ""reasoning"": ""The utterance shows excitement and eagerness, consistent with joy.""
+    }
+  ]
+}",joy,0,0,1,240,51,6.156e-05,2026-12-25T20:35:55.718803+00:00
+dev_3_1,3,1,Ross,Yeah!!,joy,tune,speaker,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,1,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: About the speaker (Ross): A highly reactive, talkative individual who swings between bursts of excitement, impulsive frustration, and nervous anxiety, constantly expressing volatile emotions in interpersonal situations.
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Yeah!!
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""joy"",
+      ""reasoning"": ""The exclamation 'Yeah!!' indicates excitement and positive emotion.""
+    }
+  ]
+}",joy,ok,stop,DeepInfra,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""joy"",
+      ""reasoning"": ""The exclamation 'Yeah!!' indicates excitement and positive emotion.""
+    }
+  ]
+}",joy,0,0,1,232,51,6.012e-05,2026-12-25T20:35:55.738241+00:00
+dev_4_11,4,11,Woman,"Ross Geller, why do I know that name? Its uhWait!  Did you write this?",surprise,tune,speaker,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,1,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: About the speaker (Woman): A blunt, outspoken woman who flips between enthusiastic praise for things she loves and sharp, impatient sarcasm when annoyed, yet still values being together.
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Ross Geller, why do I know that name? Its uhWait!  Did you write this?
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The utterance shows recognition and confusion, indicating surprise.""
+    }
+  ]
+}",surprise,ok,stop,DeepInfra,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The utterance shows recognition and confusion, indicating surprise.""
+    }
+  ]
+}",surprise,0,0,1,250,50,6.3e-05,2026-12-25T20:35:55.759575+00:00
+dev_4_6,4,6,Ross,"Ah... Ah...Get out of here!  Uh, meeting someone? Or-or are you just here to brush up on Marions views on evolution?",anger,tune,speaker,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,1,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: About the speaker (Ross): A highly reactive, talkative individual who swings between bursts of excitement, impulsive frustration, and nervous anxiety, constantly expressing volatile emotions in interpersonal situations.
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Ah... Ah...Get out of here!  Uh, meeting someone? Or-or are you just here to brush up on Marions views on evolution?
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""anger"",
+      ""reasoning"": ""The utterance shows frustration and impulsive aggression, typical of Ross's emotional volatility.""
+    }
+  ]
+}",anger,ok,stop,DeepInfra,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""anger"",
+      ""reasoning"": ""The utterance shows frustration and impulsive aggression, typical of Ross's emotional volatility.""
+    }
+  ]
+}",anger,0,0,1,261,55,6.678e-05,2026-12-25T20:35:55.815378+00:00
+dev_4_2,4,2,Ross,"Oh-oh, youre-youre fellow scholars.",surprise,tune,speaker,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,1,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: About the speaker (Ross): A highly reactive, talkative individual who swings between bursts of excitement, impulsive frustration, and nervous anxiety, constantly expressing volatile emotions in interpersonal situations.
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Oh-oh, youre-youre fellow scholars.
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""fear"",
+      ""reasoning"": ""The utterance shows hesitation and anxiety, consistent with the speaker's tendency to express nervousness.""
+    }
+  ]
+}",fear,ok,stop,DeepInfra,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""fear"",
+      ""reasoning"": ""The utterance shows hesitation and anxiety, consistent with the speaker's tendency to express nervousness.""
+    }
+  ]
+}",fear,0,0,1,240,58,6.408e-05,2026-12-25T20:35:55.869417+00:00

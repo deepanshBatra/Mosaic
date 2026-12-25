@@ -1,0 +1,167 @@
+record_id,set,Dialogue_ID,gold,Speaker,Utterance,vote,team,text_model,text_first,text_first_reason,text_talk_msg,text_final,text_final_reason,text_final_raw,text_status,text_reasked,text_changed,context_model,context_first,context_first_reason,context_talk_msg,context_final,context_final_reason,context_final_raw,context_status,context_reasked,context_changed,speaker_model,speaker_first,speaker_first_reason,speaker_talk_msg,speaker_final,speaker_final_reason,speaker_final_raw,speaker_status,speaker_reasked,speaker_changed,talk_vote,agg_prompt,agg_raw,talk,agg_reason,agg_status,agg_reasked,n_calls,prompt_tokens,completion_tokens,cost_usd,timestamp_utc
+dev_48_7,sample,48,sadness,Rachel,"Oh, its just like a bloodbath in here today.",anger,M,llama31_8b,anger,"The use of 'bloodbath' implies a violent and chaotic environment, suggesting anger.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The exclamation 'Oh!!' suggests a sudden and unexpected event, indicating surprise.
+- Label: anger | Reason: The use of 'bloodbath' implies a violent and intense atmosphere, suggesting anger.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The exclamation 'Oh!!' suggests a sudden and unexpected event, indicating surprise.","{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The exclamation 'Oh!!' suggests a sudden and unexpected event, indicating surprise.""
+}",ok,0,1,qwen3_14b_nothink,surprise,"The exclamation 'Oh!!' suggests a sudden and unexpected event, indicating surprise.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The use of 'bloodbath' implies a violent and chaotic environment, suggesting anger.
+- Label: anger | Reason: The use of 'bloodbath' implies a violent and intense atmosphere, suggesting anger.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The term 'bloodbath' implies a violent and intense atmosphere, which aligns more strongly with anger than surprise.","{""predicted_emotion"": ""anger"", ""reasoning"": ""The term 'bloodbath' implies a violent and intense atmosphere, which aligns more strongly with anger than surprise.""}",ok,0,1,llama31_8b,anger,"The use of 'bloodbath' implies a violent and intense atmosphere, suggesting anger.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The use of 'bloodbath' implies a violent and chaotic environment, suggesting anger.
+- Label: surprise | Reason: The exclamation 'Oh!!' suggests a sudden and unexpected event, indicating surprise.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The exclamation 'Oh!!' suggests a sudden and unexpected event, indicating surprise.","{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The exclamation 'Oh!!' suggests a sudden and unexpected event, indicating surprise.""
+}",ok,0,1,surprise,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Oh, its just like a bloodbath in here today.""
+
+Their final answers, in random order:
+- Label: surprise | Reason: The exclamation 'Oh!!' suggests a sudden and unexpected event, indicating surprise.
+- Label: anger | Reason: The term 'bloodbath' implies a violent and intense atmosphere, which aligns more strongly with anger than surprise.
+- Label: surprise | Reason: The exclamation 'Oh!!' suggests a sudden and unexpected event, indicating surprise.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The exclamation 'Oh!!' suggests a sudden and unexpected event, indicating surprise.""}",surprise,"The exclamation 'Oh!!' suggests a sudden and unexpected event, indicating surprise.",ok,0,4,1555,144,0.00016204,2026-12-25T20:42:53.747547+00:00
+dev_98_0,sample,98,anger,Jeannine,"All right, I just got changed in thirty seconds so you can be alone with him. You'd better go for it.",anger,M,llama31_8b,anger,"The tone is confrontational and dismissive, indicating anger.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The tone suggests a playful or teasing manner, indicating a positive emotion.
+- Label: anger | Reason: The speaker's tone is confrontational and dismissive.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",joy,"The tone suggests a playful or teasing manner, indicating a positive emotion.","{
+  ""predicted_emotion"": ""joy"",
+  ""reasoning"": ""The tone suggests a playful or teasing manner, indicating a positive emotion.""
+}",ok,0,1,qwen3_14b_nothink,joy,"The tone suggests a playful or teasing manner, indicating a positive emotion.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The tone is confrontational and dismissive, indicating anger.
+- Label: anger | Reason: The speaker's tone is confrontational and dismissive.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The tone is confrontational and dismissive, suggesting anger rather than playful teasing.","{""predicted_emotion"": ""anger"", ""reasoning"": ""The tone is confrontational and dismissive, suggesting anger rather than playful teasing.""}",ok,0,1,llama31_8b,anger,The speaker's tone is confrontational and dismissive.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The tone is confrontational and dismissive, indicating anger.
+- Label: joy | Reason: The tone suggests a playful or teasing manner, indicating a positive emotion.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",joy,"The tone suggests a playful or teasing manner, indicating a positive emotion.","{
+  ""predicted_emotion"": ""joy"",
+  ""reasoning"": ""The tone suggests a playful or teasing manner, indicating a positive emotion.""
+}",ok,0,1,joy,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""All right, I just got changed in thirty seconds so you can be alone with him. You'd better go for it.""
+
+Their final answers, in random order:
+- Label: anger | Reason: The tone is confrontational and dismissive, suggesting anger rather than playful teasing.
+- Label: joy | Reason: The tone suggests a playful or teasing manner, indicating a positive emotion.
+- Label: joy | Reason: The tone suggests a playful or teasing manner, indicating a positive emotion.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""joy"", ""reasoning"": ""Two analysts independently identified joy based on the playful and teasing tone of the dialogue, which is more consistent than the single claim of anger.""}",joy,"Two analysts independently identified joy based on the playful and teasing tone of the dialogue, which is more consistent than the single claim of anger.",ok,0,4,1591,137,0.00016146,2026-12-25T20:42:53.976993+00:00
+dev_26_14,sample,26,anger,Rachel,"Oh, so you just sort of happened to leave it in here?",anger,M,llama31_8b,anger,The tone suggests a sense of accusation and frustration.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The tone suggests a confrontational and possibly accusatory attitude.
+- Label: surprise | Reason: The utterance expresses surprise at the unexpected action of leaving something in a place.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,The utterance expresses surprise at the unexpected action of leaving something in a place.,"{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The utterance expresses surprise at the unexpected action of leaving something in a place.""
+}",ok,0,1,qwen3_14b_nothink,surprise,The utterance expresses surprise at the unexpected action of leaving something in a place.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The tone suggests a confrontational and possibly accusatory attitude.
+- Label: anger | Reason: The tone suggests a sense of accusation and frustration.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The utterance carries an accusatory tone, suggesting frustration and confrontation, which aligns with anger.","{
+  ""predicted_emotion"": ""anger"",
+  ""reasoning"": ""The utterance carries an accusatory tone, suggesting frustration and confrontation, which aligns with anger.""
+}",ok,0,1,llama31_8b,anger,The tone suggests a confrontational and possibly accusatory attitude.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The tone suggests a sense of accusation and frustration.
+- Label: surprise | Reason: The utterance expresses surprise at the unexpected action of leaving something in a place.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,The utterance expresses surprise at the unexpected action of leaving something in a place.,"{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The utterance expresses surprise at the unexpected action of leaving something in a place.""
+}",ok,0,1,surprise,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Oh, so you just sort of happened to leave it in here?""
+
+Their final answers, in random order:
+- Label: surprise | Reason: The utterance expresses surprise at the unexpected action of leaving something in a place.
+- Label: anger | Reason: The utterance carries an accusatory tone, suggesting frustration and confrontation, which aligns with anger.
+- Label: surprise | Reason: The utterance expresses surprise at the unexpected action of leaving something in a place.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""surprise"", ""reasoning"": ""Both labels of surprise are based on the expression of surprise at an unexpected action, which is more consistently supported than the single claim of anger.""}",surprise,"Both labels of surprise are based on the expression of surprise at an unexpected action, which is more consistently supported than the single claim of anger.",ok,0,4,1524,152,0.0001966,2026-12-25T20:42:54.057549+00:00
+dev_18_7,sample,18,fear,Phoebe,"Well for the regular guy, its bad, but Chandler, Oh dear God!",fear,M,llama31_8b,sadness,The speaker expresses concern for the regular guy's situation.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The use of 'Oh dear God' indicates a strong reaction, suggesting surprise.
+- Label: fear | Reason: The utterance expresses concern and alarm about Chandler hearing the news, indicating fear.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The use of 'Oh dear God' indicates a strong reaction, suggesting surprise.","{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The use of 'Oh dear God' indicates a strong reaction, suggesting surprise.""
+}",ok,0,1,qwen3_14b_nothink,fear,"The utterance expresses concern and alarm about Chandler hearing the news, indicating fear.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: sadness | Reason: The speaker expresses concern for the regular guy's situation.
+- Label: surprise | Reason: The use of 'Oh dear God' indicates a strong reaction, suggesting surprise.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,The exclamation 'Oh dear God' strongly suggests a surprised reaction to the news about Chandler.,"{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The exclamation 'Oh dear God' strongly suggests a surprised reaction to the news about Chandler.""
+}",ok,0,1,llama31_8b,surprise,"The use of 'Oh dear God' indicates a strong reaction, suggesting surprise.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: fear | Reason: The utterance expresses concern and alarm about Chandler hearing the news, indicating fear.
+- Label: sadness | Reason: The speaker expresses concern for the regular guy's situation.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The use of 'Oh dear God' indicates a strong reaction, suggesting surprise.","{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The use of 'Oh dear God' indicates a strong reaction, suggesting surprise.""
+}",ok,0,0,surprise,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Well for the regular guy, its bad, but Chandler, Oh dear God!""
+
+Their final answers, in random order:
+- Label: surprise | Reason: The exclamation 'Oh dear God' strongly suggests a surprised reaction to the news about Chandler.
+- Label: surprise | Reason: The use of 'Oh dear God' indicates a strong reaction, suggesting surprise.
+- Label: surprise | Reason: The use of 'Oh dear God' indicates a strong reaction, suggesting surprise.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""surprise"", ""reasoning"": ""All three analysts consistently labeled the emotion as surprise, citing the exclamation 'Oh dear God' as a strong indicator of a surprised reaction.""}",surprise,"All three analysts consistently labeled the emotion as surprise, citing the exclamation 'Oh dear God' as a strong indicator of a surprised reaction.",ok,0,4,1655,152,0.00017106,2026-12-25T20:42:54.390678+00:00
+dev_99_7,sample,99,neutral,Rachel,"O-o-o-okay, how did it go? Tell me everything.",neutral,M,llama31_8b,surprise,The user's tone and language suggest a sudden interest or curiosity.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: neutral | Reason: (no reason given)
+- Label: joy | Reason: The use of 'o-o-o-okay' suggests excitement and eagerness to hear the details.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",joy,The use of 'o-o-o-okay' suggests excitement and eagerness to hear the details.,"{
+  ""predicted_emotion"": ""joy"",
+  ""reasoning"": ""The use of 'o-o-o-okay' suggests excitement and eagerness to hear the details.""
+}",ok,0,1,qwen3_14b_nothink,neutral,(no reason given),"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The user's tone and language suggest a sudden interest or curiosity.
+- Label: joy | Reason: The use of 'o-o-o-okay' suggests excitement and eagerness to hear the details.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",joy,The use of 'o-o-o-okay' and the eagerness to hear details suggest a positive and excited tone.,"{""predicted_emotion"": ""joy"", ""reasoning"": ""The use of 'o-o-o-okay' and the eagerness to hear details suggest a positive and excited tone.""}",reask_ok,1,1,llama31_8b,joy,The use of 'o-o-o-okay' suggests excitement and eagerness to hear the details.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The user's tone and language suggest a sudden interest or curiosity.
+- Label: neutral | Reason: (no reason given)
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,The user's tone and language suggest a sudden interest or curiosity.,"{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The user's tone and language suggest a sudden interest or curiosity.""
+}",ok,0,1,joy,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""O-o-o-okay, how did it go? Tell me everything.""
+
+Their final answers, in random order:
+- Label: joy | Reason: The use of 'o-o-o-okay' suggests excitement and eagerness to hear the details.
+- Label: joy | Reason: The use of 'o-o-o-okay' and the eagerness to hear details suggest a positive and excited tone.
+- Label: surprise | Reason: The user's tone and language suggest a sudden interest or curiosity.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""joy"", ""reasoning"": ""Both labels of joy are supported by the use of 'o-o-o-okay' and the eagerness to hear details, indicating a positive and excited tone.""}",joy,"Both labels of joy are supported by the use of 'o-o-o-okay' and the eagerness to hear details, indicating a positive and excited tone.",ok,0,5,2384,195,0.00034963,2026-12-25T20:42:55.116158+00:00

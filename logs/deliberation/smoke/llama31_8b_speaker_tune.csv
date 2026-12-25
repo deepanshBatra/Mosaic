@@ -1,0 +1,246 @@
+record_id,Dialogue_ID,Utterance_ID,Speaker,Utterance,gold_emotion,set,condition,model_key,model_name,provider_requested,max_tokens,temperature,has_bio,agent_prompt,raw_response,predicted_emotion,parse_status,finish_reason,provider,first_response,first_label,reasked,reask_fixed,n_calls,prompt_tokens,completion_tokens,cost_usd,timestamp_utc
+dev_3_1,3,1,Ross,Yeah!!,joy,tune,speaker,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,1,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: About the speaker (Ross): A highly reactive, talkative individual who swings between bursts of excitement, impulsive frustration, and nervous anxiety, constantly expressing volatile emotions in interpersonal situations.
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Yeah!!
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""joy"",
+      ""reasoning"": ""The exclamation mark and enthusiastic tone suggest a strong positive emotion.""
+    }
+  ]
+}",joy,ok,stop,Groq,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""joy"",
+      ""reasoning"": ""The exclamation mark and enthusiastic tone suggest a strong positive emotion.""
+    }
+  ]
+}",joy,0,0,1,255,51,1.683e-05,2026-12-25T20:35:39.878539+00:00
+dev_4_11,4,11,Woman,"Ross Geller, why do I know that name? Its uhWait!  Did you write this?",surprise,tune,speaker,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,1,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: About the speaker (Woman): A blunt, outspoken woman who flips between enthusiastic praise for things she loves and sharp, impatient sarcasm when annoyed, yet still values being together.
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Ross Geller, why do I know that name? Its uhWait!  Did you write this?
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The user's tone and language suggest a sudden realization or unexpected connection.""
+    }
+  ]
+}",surprise,ok,stop,Groq,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The user's tone and language suggest a sudden realization or unexpected connection.""
+    }
+  ]
+}",surprise,0,0,1,273,53,1.789e-05,2026-12-25T20:35:39.884664+00:00
+dev_4_2,4,2,Ross,"Oh-oh, youre-youre fellow scholars.",surprise,tune,speaker,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,1,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: About the speaker (Ross): A highly reactive, talkative individual who swings between bursts of excitement, impulsive frustration, and nervous anxiety, constantly expressing volatile emotions in interpersonal situations.
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Oh-oh, youre-youre fellow scholars.
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The use of 'oh-oh' suggests a sudden or unexpected realization.""
+    }
+  ]
+}",surprise,ok,stop,Groq,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The use of 'oh-oh' suggests a sudden or unexpected realization.""
+    }
+  ]
+}",surprise,0,0,1,263,54,1.747e-05,2026-12-25T20:35:39.888961+00:00
+dev_4_0,4,0,Ross,Yes? Yes?! How can I help you?,neutral,tune,speaker,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,1,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: About the speaker (Ross): A highly reactive, talkative individual who swings between bursts of excitement, impulsive frustration, and nervous anxiety, constantly expressing volatile emotions in interpersonal situations.
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Yes? Yes?! How can I help you?
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The speaker's use of increasing intensity with 'Yes?' and 'Yes?!' suggests a sudden and heightened emotional state.""
+    }
+  ]
+}",surprise,ok,stop,Groq,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The speaker's use of increasing intensity with 'Yes?' and 'Yes?!' suggests a sudden and heightened emotional state.""
+    }
+  ]
+}",surprise,0,0,1,263,63,1.819e-05,2026-12-25T20:35:39.906559+00:00
+dev_4_6,4,6,Ross,"Ah... Ah...Get out of here!  Uh, meeting someone? Or-or are you just here to brush up on Marions views on evolution?",anger,tune,speaker,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,1,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: About the speaker (Ross): A highly reactive, talkative individual who swings between bursts of excitement, impulsive frustration, and nervous anxiety, constantly expressing volatile emotions in interpersonal situations.
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Ah... Ah...Get out of here!  Uh, meeting someone? Or-or are you just here to brush up on Marions views on evolution?
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""anger"",
+      ""reasoning"": ""The speaker uses an imperative tone and aggressive language ('Get out of here') to express frustration.""
+    },
+    {
+      ""utterance_id"": ""2"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The speaker's hesitant and questioning tone ('Uh, meeting someone?') suggests they are taken aback or surprised.""
+    },
+    {
+      ""utterance_id"": ""3"",
+      ""predicted_emotion"": ""fear"",
+      ""reasoning"": ""The speaker's nervous and anxious language ('Or-or are you just here to brush up on Marions views on evolution?') suggests they are fearful of being judged or evaluated.""
+    }
+  ]
+}",anger,ok,stop,Groq,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""anger"",
+      ""reasoning"": ""The speaker uses an imperative tone and aggressive language ('Get out of here') to express frustration.""
+    },
+    {
+      ""utterance_id"": ""2"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The speaker's hesitant and questioning tone ('Uh, meeting someone?') suggests they are taken aback or surprised.""
+    },
+    {
+      ""utterance_id"": ""3"",
+      ""predicted_emotion"": ""fear"",
+      ""reasoning"": ""The speaker's nervous and anxious language ('Or-or are you just here to brush up on Marions views on evolution?') suggests they are fearful of being judged or evaluated.""
+    }
+  ]
+}",anger,0,0,1,284,173,2.804e-05,2026-12-25T20:35:40.036651+00:00

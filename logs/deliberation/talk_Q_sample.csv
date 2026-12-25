@@ -1,0 +1,1042 @@
+record_id,set,Dialogue_ID,gold,Speaker,Utterance,team,condition,valid_agents,vote,text_model,text_in,text_first,text_first_reason,text_talk_msg,text_final,text_final_reason,text_final_raw,text_status,text_reasked,text_changed,context_model,context_in,context_first,context_first_reason,context_talk_msg,context_final,context_final_reason,context_final_raw,context_status,context_reasked,context_changed,speaker_model,speaker_in,speaker_first,speaker_first_reason,speaker_talk_msg,speaker_final,speaker_final_reason,speaker_final_raw,speaker_status,speaker_reasked,speaker_changed,revote,swap,agg_prompt,agg_raw,final,agg_reason,agg_status,agg_reasked,n_calls,prompt_tokens,completion_tokens,cost_usd,timestamp_utc
+dev_2_2,sample,2,surprise,Joey,What are you talkin about? I never left you! Youve always been my agent!,Q,talk,"text,context,speaker",anger,qwen3_14b_nothink,1,anger,"The utterance shows frustration and denial, indicating anger.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The speaker is expressing frustration and disbelief, indicating anger.
+- Label: surprise | Reason: The utterance expresses confusion and disbelief, indicating surprise.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The utterance shows frustration and denial, which are more indicative of anger than surprise.","{""predicted_emotion"": ""anger"", ""reasoning"": ""The utterance shows frustration and denial, which are more indicative of anger than surprise.""}",ok,0,0,qwen3_14b_nothink,1,surprise,"The utterance expresses confusion and disbelief, indicating surprise.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The speaker is expressing frustration and disbelief, indicating anger.
+- Label: anger | Reason: The utterance shows frustration and denial, indicating anger.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The utterance conveys frustration and denial, which are strong indicators of anger.","{
+  ""predicted_emotion"": ""anger"",
+  ""reasoning"": ""The utterance conveys frustration and denial, which are strong indicators of anger.""
+}",ok,0,1,qwen3_14b_nothink,1,anger,"The speaker is expressing frustration and disbelief, indicating anger.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The utterance shows frustration and denial, indicating anger.
+- Label: surprise | Reason: The utterance expresses confusion and disbelief, indicating surprise.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The utterance expresses confusion and disbelief, which aligns more with surprise than anger.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The utterance expresses confusion and disbelief, which aligns more with surprise than anger.""}",ok,0,1,anger,1,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""What are you talkin about? I never left you! Youve always been my agent!""
+
+Their final answers, in random order:
+- Label: anger | Reason: The utterance shows frustration and denial, which are more indicative of anger than surprise.
+- Label: surprise | Reason: The utterance expresses confusion and disbelief, which aligns more with surprise than anger.
+- Label: anger | Reason: The utterance conveys frustration and denial, which are strong indicators of anger.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""anger"", ""reasoning"": ""The utterance conveys frustration and denial, which are strong indicators of anger.""}",anger,"The utterance conveys frustration and denial, which are strong indicators of anger.",ok,0,4,1477,130,0.00031266,2026-12-25T20:58:15.595346+00:00
+dev_8_2,sample,8,neutral,Joey,Its not like its porn!,Q,talk,"text,context,speaker",surprise,qwen3_14b_nothink,1,surprise,The utterance expresses a reaction to something unexpected or shocking.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The statement expresses frustration or irritation, likely in response to a previous comment.
+- Label: surprise | Reason: The exclamation suggests a reaction to something unexpected or shocking.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The utterance 'Its not like its porn!' suggests a reaction to something unexpected or surprising, aligning with the surprise label.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The utterance 'Its not like its porn!' suggests a reaction to something unexpected or surprising, aligning with the surprise label.""}",ok,0,0,qwen3_14b_nothink,1,anger,"The statement expresses frustration or irritation, likely in response to a previous comment.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance expresses a reaction to something unexpected or shocking.
+- Label: surprise | Reason: The exclamation suggests a reaction to something unexpected or shocking.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,The exclamation implies a reaction to something unexpected or surprising.,"{""predicted_emotion"": ""surprise"", ""reasoning"": ""The exclamation implies a reaction to something unexpected or surprising.""}",ok,0,1,qwen3_14b_nothink,1,surprise,The exclamation suggests a reaction to something unexpected or shocking.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance expresses a reaction to something unexpected or shocking.
+- Label: anger | Reason: The statement expresses frustration or irritation, likely in response to a previous comment.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,The exclamation suggests a reaction to something unexpected or shocking.,"{""predicted_emotion"": ""surprise"", ""reasoning"": ""The exclamation suggests a reaction to something unexpected or shocking.""}",ok,0,0,surprise,0,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Its not like its porn!""
+
+Their final answers, in random order:
+- Label: surprise | Reason: The exclamation implies a reaction to something unexpected or surprising.
+- Label: surprise | Reason: The utterance 'Its not like its porn!' suggests a reaction to something unexpected or surprising, aligning with the surprise label.
+- Label: surprise | Reason: The exclamation suggests a reaction to something unexpected or shocking.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""surprise"", ""reasoning"": ""All three labels consistently identify surprise, citing the exclamation as a reaction to something unexpected or surprising.""}",surprise,"All three labels consistently identify surprise, citing the exclamation as a reaction to something unexpected or surprising.",ok,0,4,1434,134,0.00030636,2026-12-25T20:58:15.767903+00:00
+dev_5_0,sample,5,anger,Ross,You had no right to tell me you ever had feelings for me.,Q,talk,"text,context,speaker",sadness,qwen3_14b_nothink,1,sadness,The utterance expresses hurt and disappointment over being told about someone's feelings.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The statement expresses a strong sense of betrayal and indignation.
+- Label: sadness | Reason: The utterance expresses hurt and disappointment over being told about someone's feelings.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,The statement conveys a strong sense of betrayal and indignation about being informed of past feelings.,"{""predicted_emotion"": ""anger"", ""reasoning"": ""The statement conveys a strong sense of betrayal and indignation about being informed of past feelings.""}",ok,0,1,qwen3_14b_nothink,1,sadness,The utterance expresses hurt and disappointment over being told about someone's feelings.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: sadness | Reason: The utterance expresses hurt and disappointment over being told about someone's feelings.
+- Label: anger | Reason: The statement expresses a strong sense of betrayal and indignation.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,The utterance conveys a strong sense of betrayal and indignation about being informed of someone's feelings.,"{""predicted_emotion"": ""anger"", ""reasoning"": ""The utterance conveys a strong sense of betrayal and indignation about being informed of someone's feelings.""}",ok,0,1,qwen3_14b_nothink,1,anger,The statement expresses a strong sense of betrayal and indignation.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: sadness | Reason: The utterance expresses hurt and disappointment over being told about someone's feelings.
+- Label: sadness | Reason: The utterance expresses hurt and disappointment over being told about someone's feelings.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,The utterance conveys emotional hurt and disappointment rather than anger or indignation.,"{""predicted_emotion"": ""sadness"", ""reasoning"": ""The utterance conveys emotional hurt and disappointment rather than anger or indignation.""}",ok,0,1,anger,1,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""You had no right to tell me you ever had feelings for me.""
+
+Their final answers, in random order:
+- Label: sadness | Reason: The utterance conveys emotional hurt and disappointment rather than anger or indignation.
+- Label: anger | Reason: The statement conveys a strong sense of betrayal and indignation about being informed of past feelings.
+- Label: anger | Reason: The utterance conveys a strong sense of betrayal and indignation about being informed of someone's feelings.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""anger"", ""reasoning"": ""The statement expresses betrayal and indignation, which are strong indicators of anger.""}",anger,"The statement expresses betrayal and indignation, which are strong indicators of anger.",ok,0,4,1452,132,0.00030888,2026-12-25T20:58:15.784596+00:00
+dev_11_4,sample,11,anger,Phoebe,"Rachel Karen Green, where's the other earring?!",Q,talk,"text,context,speaker",surprise,qwen3_14b_nothink,1,surprise,The exclamation indicates a sudden realization or shock about the missing earring.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance shows surprise at the missing earring.
+- Label: anger | Reason: The exclamation and direct question suggest frustration or irritation.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,The exclamation and direct question suggest frustration or irritation rather than surprise.,"{""predicted_emotion"": ""anger"", ""reasoning"": ""The exclamation and direct question suggest frustration or irritation rather than surprise.""}",ok,0,1,qwen3_14b_nothink,1,surprise,The utterance shows surprise at the missing earring.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The exclamation and direct question suggest frustration or irritation.
+- Label: surprise | Reason: The exclamation indicates a sudden realization or shock about the missing earring.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,The exclamation indicates a sudden realization or shock about the missing earring.,"{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The exclamation indicates a sudden realization or shock about the missing earring.""
+}",ok,0,0,qwen3_14b_nothink,1,anger,The exclamation and direct question suggest frustration or irritation.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance shows surprise at the missing earring.
+- Label: surprise | Reason: The exclamation indicates a sudden realization or shock about the missing earring.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,The exclamation reflects a sudden realization or shock about the missing earring.,"{""predicted_emotion"": ""surprise"", ""reasoning"": ""The exclamation reflects a sudden realization or shock about the missing earring.""}",ok,0,1,surprise,1,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Rachel Karen Green, where's the other earring?!""
+
+Their final answers, in random order:
+- Label: anger | Reason: The exclamation and direct question suggest frustration or irritation rather than surprise.
+- Label: surprise | Reason: The exclamation indicates a sudden realization or shock about the missing earring.
+- Label: surprise | Reason: The exclamation reflects a sudden realization or shock about the missing earring.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The exclamation and focus on the missing earring suggest a sudden realization or shock, which aligns with surprise.""}",surprise,"The exclamation and focus on the missing earring suggest a sudden realization or shock, which aligns with surprise.",ok,0,4,1470,133,0.00031248,2026-12-25T20:58:15.933637+00:00
+dev_5_5,sample,5,anger,Ross,"I don't need this right now, OK.",Q,talk,"text,context,speaker",sadness,qwen3_14b_nothink,1,sadness,"The utterance expresses a sense of not needing something, which may indicate emotional withdrawal or sadness.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The utterance shows frustration and impatience, aligning with anger.
+- Label: sadness | Reason: The utterance reflects frustration and emotional distress.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,"The utterance reflects emotional distress rather than direct frustration or impatience, aligning more with sadness than anger.","{""predicted_emotion"": ""sadness"", ""reasoning"": ""The utterance reflects emotional distress rather than direct frustration or impatience, aligning more with sadness than anger.""}",ok,0,0,qwen3_14b_nothink,1,sadness,The utterance reflects frustration and emotional distress.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The utterance shows frustration and impatience, aligning with anger.
+- Label: sadness | Reason: The utterance expresses a sense of not needing something, which may indicate emotional withdrawal or sadness.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,"The utterance reflects emotional withdrawal and a desire to avoid a situation, which aligns more with sadness than anger.","{
+  ""predicted_emotion"": ""sadness"",
+  ""reasoning"": ""The utterance reflects emotional withdrawal and a desire to avoid a situation, which aligns more with sadness than anger.""
+}",ok,0,0,qwen3_14b_nothink,1,anger,"The utterance shows frustration and impatience, aligning with anger.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: sadness | Reason: The utterance reflects frustration and emotional distress.
+- Label: sadness | Reason: The utterance expresses a sense of not needing something, which may indicate emotional withdrawal or sadness.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,"The utterance conveys emotional distress and withdrawal, which aligns more with sadness than anger.","{""predicted_emotion"": ""sadness"", ""reasoning"": ""The utterance conveys emotional distress and withdrawal, which aligns more with sadness than anger.""}",ok,0,1,sadness,0,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""I don't need this right now, OK.""
+
+Their final answers, in random order:
+- Label: sadness | Reason: The utterance conveys emotional distress and withdrawal, which aligns more with sadness than anger.
+- Label: sadness | Reason: The utterance reflects emotional withdrawal and a desire to avoid a situation, which aligns more with sadness than anger.
+- Label: sadness | Reason: The utterance reflects emotional distress rather than direct frustration or impatience, aligning more with sadness than anger.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""sadness"", ""reasoning"": ""All three analysts consistently labeled the emotion as sadness, citing emotional distress, withdrawal, and avoidance as key indicators.""}",sadness,"All three analysts consistently labeled the emotion as sadness, citing emotional distress, withdrawal, and avoidance as key indicators.",ok,0,4,1513,154,0.00032778,2026-12-25T20:58:16.314153+00:00
+dev_26_9,sample,26,sadness,Monica,"Really, Rachel, I was thinking of you the whole time.",Q,talk,"text,context,speaker",joy,qwen3_14b_nothink,1,joy,"The utterance expresses a positive sentiment of thinking about someone, indicating affection or happiness.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: sadness | Reason: The utterance shows a defensive and dismissive tone, indicating sadness or hurt feelings.
+- Label: joy | Reason: The utterance expresses a positive sentiment with enthusiasm and affection.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",joy,"The utterance conveys a positive and affectionate sentiment, which aligns more strongly with joy than sadness.","{""predicted_emotion"": ""joy"", ""reasoning"": ""The utterance conveys a positive and affectionate sentiment, which aligns more strongly with joy than sadness.""}",ok,0,0,qwen3_14b_nothink,1,sadness,"The utterance shows a defensive and dismissive tone, indicating sadness or hurt feelings.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The utterance expresses a positive sentiment of thinking about someone, indicating affection or happiness.
+- Label: joy | Reason: The utterance expresses a positive sentiment with enthusiasm and affection.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",joy,"The utterance conveys a positive sentiment of thinking about someone with affection, aligning with joy.","{
+  ""predicted_emotion"": ""joy"",
+  ""reasoning"": ""The utterance conveys a positive sentiment of thinking about someone with affection, aligning with joy.""
+}",ok,0,1,qwen3_14b_nothink,1,joy,The utterance expresses a positive sentiment with enthusiasm and affection.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The utterance expresses a positive sentiment of thinking about someone, indicating affection or happiness.
+- Label: sadness | Reason: The utterance shows a defensive and dismissive tone, indicating sadness or hurt feelings.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",joy,"The utterance conveys a positive sentiment of thinking about someone, indicating affection or happiness, which is better supported by the evidence.","{""predicted_emotion"": ""joy"", ""reasoning"": ""The utterance conveys a positive sentiment of thinking about someone, indicating affection or happiness, which is better supported by the evidence.""}",ok,0,0,joy,0,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Really, Rachel, I was thinking of you the whole time.""
+
+Their final answers, in random order:
+- Label: joy | Reason: The utterance conveys a positive and affectionate sentiment, which aligns more strongly with joy than sadness.
+- Label: joy | Reason: The utterance conveys a positive sentiment of thinking about someone, indicating affection or happiness, which is better supported by the evidence.
+- Label: joy | Reason: The utterance conveys a positive sentiment of thinking about someone with affection, aligning with joy.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""joy"", ""reasoning"": ""All three labels consistently identify the emotion as joy, citing positive and affectionate sentiment as the primary evidence.""}",joy,"All three labels consistently identify the emotion as joy, citing positive and affectionate sentiment as the primary evidence.",ok,0,4,1521,152,0.0003285,2026-12-25T20:58:21.679863+00:00
+dev_18_7,sample,18,fear,Phoebe,"Well for the regular guy, its bad, but Chandler, Oh dear God!",Q,talk,"text,context,speaker",surprise,qwen3_14b_nothink,1,surprise,The exclamation 'Oh dear God!' indicates a reaction of surprise or shock.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: fear | Reason: The utterance expresses concern and alarm about Chandler hearing the news, indicating fear.
+- Label: surprise | Reason: The exclamation 'Oh dear God!' indicates a sudden reaction, suggesting surprise.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The exclamation 'Oh dear God!' is a clear indicator of a sudden reaction, aligning with surprise rather than fear.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The exclamation 'Oh dear God!' is a clear indicator of a sudden reaction, aligning with surprise rather than fear.""}",ok,0,0,qwen3_14b_nothink,1,fear,"The utterance expresses concern and alarm about Chandler hearing the news, indicating fear.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The exclamation 'Oh dear God!' indicates a reaction of surprise or shock.
+- Label: surprise | Reason: The exclamation 'Oh dear God!' indicates a sudden reaction, suggesting surprise.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The exclamation 'Oh dear God!' strongly indicates a sudden reaction, aligning with surprise.","{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The exclamation 'Oh dear God!' strongly indicates a sudden reaction, aligning with surprise.""
+}",ok,0,1,qwen3_14b_nothink,1,surprise,"The exclamation 'Oh dear God!' indicates a sudden reaction, suggesting surprise.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: fear | Reason: The utterance expresses concern and alarm about Chandler hearing the news, indicating fear.
+- Label: surprise | Reason: The exclamation 'Oh dear God!' indicates a reaction of surprise or shock.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The exclamation 'Oh dear God!' is a clear indicator of a surprised or shocked reaction, which aligns with the surprise label.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The exclamation 'Oh dear God!' is a clear indicator of a surprised or shocked reaction, which aligns with the surprise label.""}",ok,0,0,surprise,0,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Well for the regular guy, its bad, but Chandler, Oh dear God!""
+
+Their final answers, in random order:
+- Label: surprise | Reason: The exclamation 'Oh dear God!' strongly indicates a sudden reaction, aligning with surprise.
+- Label: surprise | Reason: The exclamation 'Oh dear God!' is a clear indicator of a surprised or shocked reaction, which aligns with the surprise label.
+- Label: surprise | Reason: The exclamation 'Oh dear God!' is a clear indicator of a sudden reaction, aligning with surprise rather than fear.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""surprise"", ""reasoning"": ""All three analysts consistently labeled the emotion as surprise, citing the exclamation 'Oh dear God!' as a clear indicator of a sudden or shocked reaction.""}",surprise,"All three analysts consistently labeled the emotion as surprise, citing the exclamation 'Oh dear God!' as a clear indicator of a sudden or shocked reaction.",ok,0,4,1554,168,0.00034020000000000003,2026-12-25T20:58:21.765619+00:00
+dev_26_14,sample,26,anger,Rachel,"Oh, so you just sort of happened to leave it in here?",Q,talk,"text,context,speaker",surprise,qwen3_14b_nothink,1,surprise,The utterance expresses surprise or confusion about something unexpected.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance expresses surprise at the unexpected action of leaving something in a place.
+- Label: disgust | Reason: The tone suggests irritation or annoyance at the situation.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The utterance reflects surprise at an unexpected action, which is more directly supported by the phrasing than irritation or annoyance.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The utterance reflects surprise at an unexpected action, which is more directly supported by the phrasing than irritation or annoyance.""}",ok,0,0,qwen3_14b_nothink,1,surprise,The utterance expresses surprise at the unexpected action of leaving something in a place.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: disgust | Reason: The tone suggests irritation or annoyance at the situation.
+- Label: surprise | Reason: The utterance expresses surprise or confusion about something unexpected.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The utterance reflects surprise or confusion about an unexpected event, which aligns with the context of the dialogue.","{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The utterance reflects surprise or confusion about an unexpected event, which aligns with the context of the dialogue.""
+}",ok,0,0,qwen3_14b_nothink,1,disgust,The tone suggests irritation or annoyance at the situation.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance expresses surprise or confusion about something unexpected.
+- Label: surprise | Reason: The utterance expresses surprise at the unexpected action of leaving something in a place.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,The utterance conveys surprise or confusion about an unexpected action.,"{""predicted_emotion"": ""surprise"", ""reasoning"": ""The utterance conveys surprise or confusion about an unexpected action.""}",ok,0,1,surprise,0,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Oh, so you just sort of happened to leave it in here?""
+
+Their final answers, in random order:
+- Label: surprise | Reason: The utterance reflects surprise or confusion about an unexpected event, which aligns with the context of the dialogue.
+- Label: surprise | Reason: The utterance conveys surprise or confusion about an unexpected action.
+- Label: surprise | Reason: The utterance reflects surprise at an unexpected action, which is more directly supported by the phrasing than irritation or annoyance.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""surprise"", ""reasoning"": ""All three labels consistently identify surprise as the emotion, citing the utterance's reflection of surprise or confusion about an unexpected event or action.""}",surprise,"All three labels consistently identify surprise as the emotion, citing the utterance's reflection of surprise or confusion about an unexpected event or action.",ok,0,4,1485,153,0.00032238,2026-12-25T21:00:51.519890+00:00
+dev_27_7,sample,27,neutral,Phoebe,"Okay, okay. Its James Brolin. James Brolin is the father of my baby.",Q,talk,"text,context,speaker",joy,qwen3_14b_nothink,1,joy,The utterance expresses a positive realization about a personal connection.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The utterance reveals a surprising and positive piece of information with excitement.
+- Label: surprise | Reason: The utterance expresses a sudden realization or revelation, indicating surprise.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The utterance indicates a sudden realization or revelation, aligning more with surprise than joy.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The utterance indicates a sudden realization or revelation, aligning more with surprise than joy.""}",ok,0,1,qwen3_14b_nothink,1,joy,The utterance reveals a surprising and positive piece of information with excitement.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The utterance expresses a positive realization about a personal connection.
+- Label: surprise | Reason: The utterance expresses a sudden realization or revelation, indicating surprise.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The utterance conveys a sudden revelation about a personal connection, aligning more with surprise than joy.","{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The utterance conveys a sudden revelation about a personal connection, aligning more with surprise than joy.""
+}",ok,0,1,qwen3_14b_nothink,1,surprise,"The utterance expresses a sudden realization or revelation, indicating surprise.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The utterance expresses a positive realization about a personal connection.
+- Label: joy | Reason: The utterance reveals a surprising and positive piece of information with excitement.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",joy,"The utterance conveys a positive and excited revelation about a personal connection, aligning with joy.","{""predicted_emotion"": ""joy"", ""reasoning"": ""The utterance conveys a positive and excited revelation about a personal connection, aligning with joy.""}",ok,0,1,surprise,1,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Okay, okay. Its James Brolin. James Brolin is the father of my baby.""
+
+Their final answers, in random order:
+- Label: surprise | Reason: The utterance indicates a sudden realization or revelation, aligning more with surprise than joy.
+- Label: joy | Reason: The utterance conveys a positive and excited revelation about a personal connection, aligning with joy.
+- Label: surprise | Reason: The utterance conveys a sudden revelation about a personal connection, aligning more with surprise than joy.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The utterance conveys a sudden revelation about a personal connection, aligning more with surprise than joy.""}",surprise,"The utterance conveys a sudden revelation about a personal connection, aligning more with surprise than joy.",ok,0,4,1531,146,0.00032814,2026-12-25T21:00:51.547158+00:00
+dev_8_7,sample,8,joy,Monica,"No! No you should! A lot of major actors do nude scenes! I mean, the chance to star in a movie? Come on!",Q,talk,"text,context,speaker",anger,qwen3_14b_nothink,1,anger,"The utterance shows frustration and insistence, indicating anger.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The utterance shows frustration and insistence, indicating anger.
+- Label: joy | Reason: The utterance expresses enthusiasm and encouragement with exclamation marks and positive framing.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",joy,The utterance uses exclamation marks and positive framing to express enthusiasm and encouragement.,"{""predicted_emotion"": ""joy"", ""reasoning"": ""The utterance uses exclamation marks and positive framing to express enthusiasm and encouragement.""}",ok,0,1,qwen3_14b_nothink,1,joy,The utterance expresses enthusiasm and encouragement with exclamation marks and positive framing.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The utterance shows frustration and insistence, indicating anger.
+- Label: anger | Reason: The utterance shows frustration and insistence, indicating anger.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The use of exclamation marks and forceful insistence suggests frustration and anger, aligning with the other analysts' reasoning.","{
+  ""predicted_emotion"": ""anger"",
+  ""reasoning"": ""The use of exclamation marks and forceful insistence suggests frustration and anger, aligning with the other analysts' reasoning.""
+}",ok,0,1,qwen3_14b_nothink,1,anger,"The utterance shows frustration and insistence, indicating anger.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The utterance expresses enthusiasm and encouragement with exclamation marks and positive framing.
+- Label: anger | Reason: The utterance shows frustration and insistence, indicating anger.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",joy,The use of exclamation marks and enthusiastic tone suggests joy rather than anger.,"{""predicted_emotion"": ""joy"", ""reasoning"": ""The use of exclamation marks and enthusiastic tone suggests joy rather than anger.""}",ok,0,1,joy,1,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""No! No you should! A lot of major actors do nude scenes! I mean, the chance to star in a movie? Come on!""
+
+Their final answers, in random order:
+- Label: joy | Reason: The use of exclamation marks and enthusiastic tone suggests joy rather than anger.
+- Label: joy | Reason: The utterance uses exclamation marks and positive framing to express enthusiasm and encouragement.
+- Label: anger | Reason: The use of exclamation marks and forceful insistence suggests frustration and anger, aligning with the other analysts' reasoning.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""joy"", ""reasoning"": ""The use of exclamation marks and positive framing in the utterance suggests enthusiasm and encouragement, aligning with the majority reasoning.""}",joy,"The use of exclamation marks and positive framing in the utterance suggests enthusiasm and encouragement, aligning with the majority reasoning.",ok,0,4,1542,143,0.00032904,2026-12-25T21:00:52.977553+00:00
+dev_31_1,sample,31,surprise,Chandler,I didn't know Ross and you were so close.,Q,talk,"text,context,speaker",surprise,qwen3_14b_nothink,1,surprise,The utterance expresses unexpected information about the closeness of Ross and the speaker.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The statement expresses unexpectedness about the closeness of Ross and the speaker.
+- Label: sadness | Reason: The utterance reflects empathy and acknowledgment of the speaker's sadness about Ross's departure.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,"The utterance may imply a sense of loss or empathy related to Ross's departure, aligning with the sadness label.","{""predicted_emotion"": ""sadness"", ""reasoning"": ""The utterance may imply a sense of loss or empathy related to Ross's departure, aligning with the sadness label.""}",ok,0,1,qwen3_14b_nothink,1,sadness,The utterance reflects empathy and acknowledgment of the speaker's sadness about Ross's departure.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The statement expresses unexpectedness about the closeness of Ross and the speaker.
+- Label: surprise | Reason: The utterance expresses unexpected information about the closeness of Ross and the speaker.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The utterance conveys unexpected information about the closeness between Ross and the speaker, aligning with the surprise label.","{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The utterance conveys unexpected information about the closeness between Ross and the speaker, aligning with the surprise label.""
+}",ok,0,1,qwen3_14b_nothink,1,surprise,The statement expresses unexpectedness about the closeness of Ross and the speaker.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance expresses unexpected information about the closeness of Ross and the speaker.
+- Label: sadness | Reason: The utterance reflects empathy and acknowledgment of the speaker's sadness about Ross's departure.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,The utterance expresses unexpected information about the closeness of Ross and the speaker.,"{""predicted_emotion"": ""surprise"", ""reasoning"": ""The utterance expresses unexpected information about the closeness of Ross and the speaker.""}",ok,0,0,surprise,1,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""I didn't know Ross and you were so close.""
+
+Their final answers, in random order:
+- Label: surprise | Reason: The utterance conveys unexpected information about the closeness between Ross and the speaker, aligning with the surprise label.
+- Label: sadness | Reason: The utterance may imply a sense of loss or empathy related to Ross's departure, aligning with the sadness label.
+- Label: surprise | Reason: The utterance expresses unexpected information about the closeness of Ross and the speaker.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""surprise"", ""reasoning"": ""Both labels of surprise are supported by the utterance conveying unexpected information about the closeness between Ross and the speaker, which is more consistently aligned with surprise than sadness.""}",surprise,"Both labels of surprise are supported by the utterance conveying unexpected information about the closeness between Ross and the speaker, which is more consistently aligned with surprise than sadness.",ok,0,4,1491,164,0.00032742,2026-12-25T21:01:38.852465+00:00
+dev_31_4,sample,31,neutral,Chandler,"And if heaven has a    door, I'm sure he's pressing his ear up against it and listening intently.",Q,talk,"text,context,speaker",joy,qwen3_14b_nothink,1,sadness,"The utterance expresses a longing and sorrowful hope, indicating sadness.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The utterance expresses a positive and hopeful sentiment about the person being in heaven.
+- Label: joy | Reason: The utterance uses humor and sarcasm, reflecting Chandler's tendency to use wit to mask emotions, likely indicating a lighthearted or joyful tone.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",joy,"The utterance may imply a hopeful and lighthearted perspective, aligning with joy as suggested by the analysts.","{""predicted_emotion"": ""joy"", ""reasoning"": ""The utterance may imply a hopeful and lighthearted perspective, aligning with joy as suggested by the analysts.""}",ok,0,1,qwen3_14b_nothink,1,joy,The utterance expresses a positive and hopeful sentiment about the person being in heaven.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: sadness | Reason: The utterance expresses a longing and sorrowful hope, indicating sadness.
+- Label: joy | Reason: The utterance uses humor and sarcasm, reflecting Chandler's tendency to use wit to mask emotions, likely indicating a lighthearted or joyful tone.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,"The utterance reflects a longing and sorrowful hope, suggesting a deeper emotional tone of sadness rather than joy.","{
+  ""predicted_emotion"": ""sadness"",
+  ""reasoning"": ""The utterance reflects a longing and sorrowful hope, suggesting a deeper emotional tone of sadness rather than joy.""
+}",ok,0,1,qwen3_14b_nothink,1,joy,"The utterance uses humor and sarcasm, reflecting Chandler's tendency to use wit to mask emotions, likely indicating a lighthearted or joyful tone.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The utterance expresses a positive and hopeful sentiment about the person being in heaven.
+- Label: sadness | Reason: The utterance expresses a longing and sorrowful hope, indicating sadness.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,"The utterance reflects a longing and sorrowful hope, suggesting a deeper emotional undercurrent of sadness rather than purely lighthearted joy.","{
+  ""predicted_emotion"": ""sadness"",
+  ""reasoning"": ""The utterance reflects a longing and sorrowful hope, suggesting a deeper emotional undercurrent of sadness rather than purely lighthearted joy.""
+}",ok,0,1,sadness,1,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""And if heaven has a    door, I'm sure he's pressing his ear up against it and listening intently.""
+
+Their final answers, in random order:
+- Label: sadness | Reason: The utterance reflects a longing and sorrowful hope, suggesting a deeper emotional undercurrent of sadness rather than purely lighthearted joy.
+- Label: sadness | Reason: The utterance reflects a longing and sorrowful hope, suggesting a deeper emotional tone of sadness rather than joy.
+- Label: joy | Reason: The utterance may imply a hopeful and lighthearted perspective, aligning with joy as suggested by the analysts.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""sadness"", ""reasoning"": ""The utterance conveys a sense of longing and sorrowful hope, which aligns more closely with sadness than joy.""}",sadness,"The utterance conveys a sense of longing and sorrowful hope, which aligns more closely with sadness than joy.",ok,0,4,1650,169,0.00035784,2026-12-25T21:01:40.025894+00:00
+dev_31_2,sample,31,sadness,Kori,We weren't but we had one class together. He was such a great    guy and he talked so passionately about science. I always remembered him.,Q,talk,"text,context,speaker",joy,qwen3_14b_nothink,1,joy,The utterance expresses positive memories and admiration for someone.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The utterance expresses positive memories and admiration for someone.
+- Label: sadness | Reason: The utterance expresses怀念 and sadness over Ross's passing.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,"The utterance implies a sense of loss and remembrance, suggesting sadness over someone's passing.","{""predicted_emotion"": ""sadness"", ""reasoning"": ""The utterance implies a sense of loss and remembrance, suggesting sadness over someone's passing.""}",ok,0,1,qwen3_14b_nothink,1,sadness,The utterance expresses怀念 and sadness over Ross's passing.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The utterance expresses positive memories and admiration for someone.
+- Label: joy | Reason: The utterance expresses positive memories and admiration for someone.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",joy,"The utterance reflects positive memories and admiration for Ross, indicating joy.","{
+  ""predicted_emotion"": ""joy"",
+  ""reasoning"": ""The utterance reflects positive memories and admiration for Ross, indicating joy.""
+}",ok,0,1,qwen3_14b_nothink,1,joy,The utterance expresses positive memories and admiration for someone.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The utterance expresses positive memories and admiration for someone.
+- Label: sadness | Reason: The utterance expresses怀念 and sadness over Ross's passing.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,The utterance expresses nostalgia and sadness over the loss of someone remembered fondly.,"{""predicted_emotion"": ""sadness"", ""reasoning"": ""The utterance expresses nostalgia and sadness over the loss of someone remembered fondly.""}",ok,0,1,sadness,1,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""We weren't but we had one class together. He was such a great    guy and he talked so passionately about science. I always remembered him.""
+
+Their final answers, in random order:
+- Label: sadness | Reason: The utterance implies a sense of loss and remembrance, suggesting sadness over someone's passing.
+- Label: joy | Reason: The utterance reflects positive memories and admiration for Ross, indicating joy.
+- Label: sadness | Reason: The utterance expresses nostalgia and sadness over the loss of someone remembered fondly.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""sadness"", ""reasoning"": ""The utterance conveys nostalgia and remembrance of a deceased person, which aligns with sadness.""}",sadness,"The utterance conveys nostalgia and remembrance of a deceased person, which aligns with sadness.",ok,0,4,1502,135,0.00031896,2026-12-25T21:01:43.970125+00:00
+dev_11_12,sample,11,anger,Rachel,Because I lose her stuff!,Q,talk,"text,context,speaker",sadness,qwen3_14b_nothink,1,sadness,"The utterance expresses frustration and loss, indicating sadness.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The exclamation suggests frustration or irritation over losing someone's belongings.
+- Label: sadness | Reason: The utterance expresses regret and concern about losing something important.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,The exclamation suggests frustration or irritation over losing someone's belongings.,"{""predicted_emotion"": ""anger"", ""reasoning"": ""The exclamation suggests frustration or irritation over losing someone's belongings.""}",ok,0,1,qwen3_14b_nothink,1,sadness,The utterance expresses regret and concern about losing something important.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: sadness | Reason: The utterance expresses frustration and loss, indicating sadness.
+- Label: anger | Reason: The exclamation suggests frustration or irritation over losing someone's belongings.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,"The utterance reflects concern and regret over losing something important, aligning more with sadness than anger.","{
+  ""predicted_emotion"": ""sadness"",
+  ""reasoning"": ""The utterance reflects concern and regret over losing something important, aligning more with sadness than anger.""
+}",ok,0,0,qwen3_14b_nothink,1,anger,The exclamation suggests frustration or irritation over losing someone's belongings.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: sadness | Reason: The utterance expresses frustration and loss, indicating sadness.
+- Label: sadness | Reason: The utterance expresses regret and concern about losing something important.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,"The utterance conveys a sense of loss and regret, aligning more closely with sadness than anger.","{""predicted_emotion"": ""sadness"", ""reasoning"": ""The utterance conveys a sense of loss and regret, aligning more closely with sadness than anger.""}",ok,0,1,sadness,1,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Because I lose her stuff!""
+
+Their final answers, in random order:
+- Label: anger | Reason: The exclamation suggests frustration or irritation over losing someone's belongings.
+- Label: sadness | Reason: The utterance conveys a sense of loss and regret, aligning more closely with sadness than anger.
+- Label: sadness | Reason: The utterance reflects concern and regret over losing something important, aligning more with sadness than anger.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""sadness"", ""reasoning"": ""The utterance reflects concern and regret over losing something important, aligning more with sadness than anger.""}",sadness,"The utterance reflects concern and regret over losing something important, aligning more with sadness than anger.",ok,0,4,1449,140,0.00031122,2026-12-25T21:01:44.400855+00:00
+dev_18_8,sample,18,fear,Monica,I know! I know! And he totally freaked out and I cant find him anywhere!,Q,talk,"text,context,speaker",joy,qwen3_14b_nothink,1,surprise,The utterance expresses shock and confusion about someone's reaction and disappearance.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The exclamation and enthusiastic tone suggest excitement or happiness.
+- Label: joy | Reason: The exclamation and enthusiastic tone indicate excitement and happiness.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",joy,"The exclamation and enthusiastic tone suggest excitement and happiness, aligning with the other analysts' interpretations.","{""predicted_emotion"": ""joy"", ""reasoning"": ""The exclamation and enthusiastic tone suggest excitement and happiness, aligning with the other analysts' interpretations.""}",ok,0,1,qwen3_14b_nothink,1,joy,The exclamation and enthusiastic tone suggest excitement or happiness.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The exclamation and enthusiastic tone indicate excitement and happiness.
+- Label: surprise | Reason: The utterance expresses shock and confusion about someone's reaction and disappearance.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The mention of someone 'freaking out' and being 'nowhere' suggests shock and confusion, aligning with surprise.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The mention of someone 'freaking out' and being 'nowhere' suggests shock and confusion, aligning with surprise.""}",ok,0,1,qwen3_14b_nothink,1,joy,The exclamation and enthusiastic tone indicate excitement and happiness.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The exclamation and enthusiastic tone suggest excitement or happiness.
+- Label: surprise | Reason: The utterance expresses shock and confusion about someone's reaction and disappearance.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The mention of someone 'freaking out' and being 'nowhere' suggests shock and confusion, aligning more with surprise.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The mention of someone 'freaking out' and being 'nowhere' suggests shock and confusion, aligning more with surprise.""}",ok,0,1,surprise,1,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""I know! I know! And he totally freaked out and I cant find him anywhere!""
+
+Their final answers, in random order:
+- Label: surprise | Reason: The mention of someone 'freaking out' and being 'nowhere' suggests shock and confusion, aligning more with surprise.
+- Label: surprise | Reason: The mention of someone 'freaking out' and being 'nowhere' suggests shock and confusion, aligning with surprise.
+- Label: joy | Reason: The exclamation and enthusiastic tone suggest excitement and happiness, aligning with the other analysts' interpretations.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The mention of someone 'freaking out' and being 'nowhere' suggests shock and confusion, aligning with surprise.""}",surprise,"The mention of someone 'freaking out' and being 'nowhere' suggests shock and confusion, aligning with surprise.",ok,0,4,1515,162,0.00033102,2026-12-25T21:01:44.470011+00:00
+dev_31_6,sample,31,joy,Ross,But you didn't!,Q,talk,"text,context,speaker",anger,qwen3_14b_nothink,1,anger,The utterance expresses frustration or irritation due to a perceived failure or oversight.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The utterance expresses frustration and impatience, typical of Ross's reactive and volatile emotional state.
+- Label: sadness | Reason: The utterance expresses regret and a sense of missed opportunity, indicating sadness.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The utterance conveys frustration and impatience, aligning with the emotion of anger.","{""predicted_emotion"": ""anger"", ""reasoning"": ""The utterance conveys frustration and impatience, aligning with the emotion of anger.""}",ok,0,0,qwen3_14b_nothink,1,sadness,"The utterance expresses regret and a sense of missed opportunity, indicating sadness.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The utterance expresses frustration and impatience, typical of Ross's reactive and volatile emotional state.
+- Label: anger | Reason: The utterance expresses frustration or irritation due to a perceived failure or oversight.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The utterance 'But you didn't!' implies frustration or irritation over a perceived failure or oversight, aligning with anger.","{
+  ""predicted_emotion"": ""anger"",
+  ""reasoning"": ""The utterance 'But you didn't!' implies frustration or irritation over a perceived failure or oversight, aligning with anger.""
+}",ok,0,1,qwen3_14b_nothink,1,anger,"The utterance expresses frustration and impatience, typical of Ross's reactive and volatile emotional state.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The utterance expresses frustration or irritation due to a perceived failure or oversight.
+- Label: sadness | Reason: The utterance expresses regret and a sense of missed opportunity, indicating sadness.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The utterance 'But you didn't!' is more indicative of frustration or irritation than regret, aligning better with anger than sadness.","{""predicted_emotion"": ""anger"", ""reasoning"": ""The utterance 'But you didn't!' is more indicative of frustration or irritation than regret, aligning better with anger than sadness.""}",ok,0,0,anger,0,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""But you didn't!""
+
+Their final answers, in random order:
+- Label: anger | Reason: The utterance conveys frustration and impatience, aligning with the emotion of anger.
+- Label: anger | Reason: The utterance 'But you didn't!' is more indicative of frustration or irritation than regret, aligning better with anger than sadness.
+- Label: anger | Reason: The utterance 'But you didn't!' implies frustration or irritation over a perceived failure or oversight, aligning with anger.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""anger"", ""reasoning"": ""All three labels consistently identify anger, citing frustration, irritation, and impatience as key indicators aligned with the emotion of anger.""}",anger,"All three labels consistently identify anger, citing frustration, irritation, and impatience as key indicators aligned with the emotion of anger.",ok,0,4,1535,160,0.0003339,2026-12-25T21:01:45.041095+00:00
+dev_18_3,sample,18,neutral,Phoebe,No! Why?,Q,talk,"text,context,speaker",surprise,qwen3_14b_nothink,1,surprise,"The utterance expresses a sudden reaction, indicating surprise.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The utterance 'No! Why?' reflects frustration and irritation, consistent with anger.
+- Label: surprise | Reason: The utterance 'No! Why?' suggests a sudden realization or shock, indicating surprise.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The utterance 'No! Why?' suggests a sudden realization or shock, indicating surprise.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The utterance 'No! Why?' suggests a sudden realization or shock, indicating surprise.""}",ok,0,0,qwen3_14b_nothink,1,surprise,"The utterance 'No! Why?' suggests a sudden realization or shock, indicating surprise.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance expresses a sudden reaction, indicating surprise.
+- Label: anger | Reason: The utterance 'No! Why?' reflects frustration and irritation, consistent with anger.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The utterance 'No! Why?' reflects frustration and irritation, consistent with anger.","{""predicted_emotion"": ""anger"", ""reasoning"": ""The utterance 'No! Why?' reflects frustration and irritation, consistent with anger.""}",ok,0,1,qwen3_14b_nothink,1,anger,"The utterance 'No! Why?' reflects frustration and irritation, consistent with anger.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance expresses a sudden reaction, indicating surprise.
+- Label: surprise | Reason: The utterance 'No! Why?' suggests a sudden realization or shock, indicating surprise.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The utterance 'No! Why?' implies a sudden reaction or realization, aligning better with surprise than anger.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The utterance 'No! Why?' implies a sudden reaction or realization, aligning better with surprise than anger.""}",ok,0,1,surprise,1,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""No! Why?""
+
+Their final answers, in random order:
+- Label: surprise | Reason: The utterance 'No! Why?' implies a sudden reaction or realization, aligning better with surprise than anger.
+- Label: surprise | Reason: The utterance 'No! Why?' suggests a sudden realization or shock, indicating surprise.
+- Label: anger | Reason: The utterance 'No! Why?' reflects frustration and irritation, consistent with anger.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""surprise"", ""reasoning"": ""Both labels of surprise are supported by the interpretation of 'No! Why?' as indicating sudden realization or shock, which is more consistent with surprise than anger.""}",surprise,"Both labels of surprise are supported by the interpretation of 'No! Why?' as indicating sudden realization or shock, which is more consistent with surprise than anger.",ok,0,4,1466,152,0.0003186,2026-12-25T21:01:45.090061+00:00
+dev_47_5,sample,47,surprise,Ross,"Ahh.  Ooh, is this a ah, is this a bad time?",Q,talk,"text,context,speaker",surprise,qwen3_14b_nothink,1,surprise,The utterance shows hesitation and surprise at the possibility of it being a bad time.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: fear | Reason: The hesitant and uncertain tone suggests nervousness or anxiety.
+- Label: surprise | Reason: The utterance shows hesitation and uncertainty, suggesting surprise at the situation.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The hesitation and uncertainty in the utterance align more with surprise than fear, as the speaker is questioning the timing rather than showing clear signs of anxiety.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The hesitation and uncertainty in the utterance align more with surprise than fear, as the speaker is questioning the timing rather than showing clear signs of anxiety.""}",ok,0,0,qwen3_14b_nothink,1,surprise,"The utterance shows hesitation and uncertainty, suggesting surprise at the situation.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance shows hesitation and surprise at the possibility of it being a bad time.
+- Label: fear | Reason: The hesitant and uncertain tone suggests nervousness or anxiety.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",fear,"The hesitant and uncertain tone suggests nervousness or anxiety, which aligns more closely with fear than surprise.","{
+  ""predicted_emotion"": ""fear"",
+  ""reasoning"": ""The hesitant and uncertain tone suggests nervousness or anxiety, which aligns more closely with fear than surprise.""
+}",ok,0,1,qwen3_14b_nothink,1,fear,The hesitant and uncertain tone suggests nervousness or anxiety.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance shows hesitation and uncertainty, suggesting surprise at the situation.
+- Label: surprise | Reason: The utterance shows hesitation and surprise at the possibility of it being a bad time.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,The hesitation and uncertainty align with surprise at the possibility of it being a bad time.,"{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The hesitation and uncertainty align with surprise at the possibility of it being a bad time.""
+}",ok,0,1,surprise,1,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Ahh.  Ooh, is this a ah, is this a bad time?""
+
+Their final answers, in random order:
+- Label: surprise | Reason: The hesitation and uncertainty align with surprise at the possibility of it being a bad time.
+- Label: surprise | Reason: The hesitation and uncertainty in the utterance align more with surprise than fear, as the speaker is questioning the timing rather than showing clear signs of anxiety.
+- Label: fear | Reason: The hesitant and uncertain tone suggests nervousness or anxiety, which aligns more closely with fear than surprise.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The hesitation and uncertainty in the utterance align more with surprise than fear, as the speaker is questioning the timing rather than showing clear signs of anxiety.""}",surprise,"The hesitation and uncertainty in the utterance align more with surprise than fear, as the speaker is questioning the timing rather than showing clear signs of anxiety.",ok,0,4,1561,168,0.00034146000000000003,2026-12-25T21:01:46.284410+00:00
+dev_48_4,sample,48,neutral,Monica,Give it. Give it.,Q,talk,"text,context,speaker",anger,qwen3_14b_nothink,1,anger,The repetition and shortness of the utterance suggest frustration or impatience.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The utterance shows excitement and eagerness, indicating joy.
+- Label: anger | Reason: The repetition and shortness suggest frustration or impatience.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,The repetition and shortness of the utterance are more indicative of frustration or impatience than excitement.,"{""predicted_emotion"": ""anger"", ""reasoning"": ""The repetition and shortness of the utterance are more indicative of frustration or impatience than excitement.""}",ok,0,0,qwen3_14b_nothink,1,joy,"The utterance shows excitement and eagerness, indicating joy.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The repetition and shortness suggest frustration or impatience.
+- Label: anger | Reason: The repetition and shortness of the utterance suggest frustration or impatience.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,The repetition and shortness of the utterance suggest frustration or impatience.,"{
+  ""predicted_emotion"": ""anger"",
+  ""reasoning"": ""The repetition and shortness of the utterance suggest frustration or impatience.""
+}",ok,0,1,qwen3_14b_nothink,1,anger,The repetition and shortness suggest frustration or impatience.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The utterance shows excitement and eagerness, indicating joy.
+- Label: anger | Reason: The repetition and shortness of the utterance suggest frustration or impatience.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,The repetition and shortness of the utterance are more indicative of frustration or impatience than excitement.,"{""predicted_emotion"": ""anger"", ""reasoning"": ""The repetition and shortness of the utterance are more indicative of frustration or impatience than excitement.""}",ok,0,0,anger,0,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Give it. Give it.""
+
+Their final answers, in random order:
+- Label: anger | Reason: The repetition and shortness of the utterance are more indicative of frustration or impatience than excitement.
+- Label: anger | Reason: The repetition and shortness of the utterance suggest frustration or impatience.
+- Label: anger | Reason: The repetition and shortness of the utterance are more indicative of frustration or impatience than excitement.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""anger"", ""reasoning"": ""All three analysts consistently labeled the emotion as anger, citing the repetition and shortness of the utterance as indicative of frustration or impatience.""}",anger,"All three analysts consistently labeled the emotion as anger, citing the repetition and shortness of the utterance as indicative of frustration or impatience.",ok,0,4,1474,150,0.00031932,2026-12-25T21:01:49.440090+00:00
+dev_66_3,sample,66,surprise,Ross,I think it means he freaked out and left!,Q,talk,"text,context,speaker",surprise,qwen3_14b_nothink,1,surprise,"The utterance suggests an unexpected reaction, indicating surprise.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance suggests a sudden and unexpected event, indicating surprise.
+- Label: fear | Reason: The utterance suggests uncertainty and concern about Chandler's sudden departure.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The utterance focuses on the unexpected nature of the action, aligning more with surprise than fear.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The utterance focuses on the unexpected nature of the action, aligning more with surprise than fear.""}",ok,0,0,qwen3_14b_nothink,1,fear,The utterance suggests uncertainty and concern about Chandler's sudden departure.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance suggests an unexpected reaction, indicating surprise.
+- Label: surprise | Reason: The utterance suggests a sudden and unexpected event, indicating surprise.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The utterance implies an unexpected and sudden action by Chandler, aligning with surprise.","{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The utterance implies an unexpected and sudden action by Chandler, aligning with surprise.""
+}",ok,0,1,qwen3_14b_nothink,1,surprise,"The utterance suggests a sudden and unexpected event, indicating surprise.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: fear | Reason: The utterance suggests uncertainty and concern about Chandler's sudden departure.
+- Label: surprise | Reason: The utterance suggests an unexpected reaction, indicating surprise.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The utterance indicates an unexpected reaction, aligning with the surprise label.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The utterance indicates an unexpected reaction, aligning with the surprise label.""}",ok,0,0,surprise,0,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""I think it means he freaked out and left!""
+
+Their final answers, in random order:
+- Label: surprise | Reason: The utterance focuses on the unexpected nature of the action, aligning more with surprise than fear.
+- Label: surprise | Reason: The utterance implies an unexpected and sudden action by Chandler, aligning with surprise.
+- Label: surprise | Reason: The utterance indicates an unexpected reaction, aligning with the surprise label.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""surprise"", ""reasoning"": ""All three labels consistently identify surprise due to the unexpected and sudden nature of the action described in the utterance.""}",surprise,All three labels consistently identify surprise due to the unexpected and sudden nature of the action described in the utterance.,ok,0,4,1508,141,0.0003222,2026-12-25T21:01:50.228599+00:00
+dev_48_7,sample,48,sadness,Rachel,"Oh, its just like a bloodbath in here today.",Q,talk,"text,context,speaker",disgust,qwen3_14b_nothink,1,disgust,"The phrase 'bloodbath' suggests a violent and unpleasant scene, indicating disgust.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The exclamation 'Oh!!' suggests a sudden and unexpected event, indicating surprise.
+- Label: disgust | Reason: The phrase 'bloodbath' suggests a strong negative reaction, likely indicating disgust at the situation.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",disgust,"The phrase 'bloodbath' strongly implies a negative, aversive reaction, which aligns more with disgust than the surprise suggested by the exclamation 'Oh!!'.","{""predicted_emotion"": ""disgust"", ""reasoning"": ""The phrase 'bloodbath' strongly implies a negative, aversive reaction, which aligns more with disgust than the surprise suggested by the exclamation 'Oh!!'.""}",ok,0,0,qwen3_14b_nothink,1,surprise,"The exclamation 'Oh!!' suggests a sudden and unexpected event, indicating surprise.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: disgust | Reason: The phrase 'bloodbath' suggests a strong negative reaction, likely indicating disgust at the situation.
+- Label: disgust | Reason: The phrase 'bloodbath' suggests a violent and unpleasant scene, indicating disgust.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",disgust,"The use of 'bloodbath' implies a violent and unpleasant scene, which aligns with the emotion of disgust.","{""predicted_emotion"": ""disgust"", ""reasoning"": ""The use of 'bloodbath' implies a violent and unpleasant scene, which aligns with the emotion of disgust.""}",ok,0,1,qwen3_14b_nothink,1,disgust,"The phrase 'bloodbath' suggests a strong negative reaction, likely indicating disgust at the situation.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: disgust | Reason: The phrase 'bloodbath' suggests a violent and unpleasant scene, indicating disgust.
+- Label: surprise | Reason: The exclamation 'Oh!!' suggests a sudden and unexpected event, indicating surprise.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",disgust,"The use of 'bloodbath' strongly implies a negative, unpleasant scene, which aligns more with disgust than the exclamation 'Oh!!' suggesting surprise.","{""predicted_emotion"": ""disgust"", ""reasoning"": ""The use of 'bloodbath' strongly implies a negative, unpleasant scene, which aligns more with disgust than the exclamation 'Oh!!' suggesting surprise.""}",ok,0,0,disgust,0,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Oh, its just like a bloodbath in here today.""
+
+Their final answers, in random order:
+- Label: disgust | Reason: The phrase 'bloodbath' strongly implies a negative, aversive reaction, which aligns more with disgust than the surprise suggested by the exclamation 'Oh!!'.
+- Label: disgust | Reason: The use of 'bloodbath' implies a violent and unpleasant scene, which aligns with the emotion of disgust.
+- Label: disgust | Reason: The use of 'bloodbath' strongly implies a negative, unpleasant scene, which aligns more with disgust than the exclamation 'Oh!!' suggesting surprise.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""disgust"", ""reasoning"": ""All three analysts consistently labeled the emotion as disgust, citing the negative and unpleasant connotation of 'bloodbath' as the primary evidence.""}",disgust,"All three analysts consistently labeled the emotion as disgust, citing the negative and unpleasant connotation of 'bloodbath' as the primary evidence.",ok,0,4,1549,188,0.0003465,2026-12-25T21:01:51.249656+00:00
+dev_58_3,sample,58,neutral,Ross,"Oh no-no-no, Im there.",Q,talk,"text,context,speaker",surprise,qwen3_14b_nothink,1,sadness,"The utterance expresses concern or distress, indicating sadness.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance shows a reaction to an unexpected or shocking statement.
+- Label: fear | Reason: The utterance shows a reaction of concern or alarm, typical of nervous anxiety.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,"The utterance 'Oh no-no-no, I'm there.' conveys a sense of distress or concern, aligning more with sadness than the other proposed emotions.","{""predicted_emotion"": ""sadness"", ""reasoning"": ""The utterance 'Oh no-no-no, I'm there.' conveys a sense of distress or concern, aligning more with sadness than the other proposed emotions.""}",ok,0,0,qwen3_14b_nothink,1,surprise,The utterance shows a reaction to an unexpected or shocking statement.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: fear | Reason: The utterance shows a reaction of concern or alarm, typical of nervous anxiety.
+- Label: sadness | Reason: The utterance expresses concern or distress, indicating sadness.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The utterance 'Oh no-no-no, I'm there.' reflects an immediate, reactive response to a surprising or shocking statement, aligning with surprise rather than fear or sadness.","{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The utterance 'Oh no-no-no, I'm there.' reflects an immediate, reactive response to a surprising or shocking statement, aligning with surprise rather than fear or sadness.""
+}",ok,0,0,qwen3_14b_nothink,1,fear,"The utterance shows a reaction of concern or alarm, typical of nervous anxiety.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance shows a reaction to an unexpected or shocking statement.
+- Label: sadness | Reason: The utterance expresses concern or distress, indicating sadness.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",fear,"The utterance 'Oh no-no-no, I'm there' reflects a reaction of concern or alarm, consistent with nervous anxiety rather than surprise or sadness.","{""predicted_emotion"": ""fear"", ""reasoning"": ""The utterance 'Oh no-no-no, I'm there' reflects a reaction of concern or alarm, consistent with nervous anxiety rather than surprise or sadness.""}",ok,0,0,surprise,0,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Oh no-no-no, Im there.""
+
+Their final answers, in random order:
+- Label: sadness | Reason: The utterance 'Oh no-no-no, I'm there.' conveys a sense of distress or concern, aligning more with sadness than the other proposed emotions.
+- Label: surprise | Reason: The utterance 'Oh no-no-no, I'm there.' reflects an immediate, reactive response to a surprising or shocking statement, aligning with surprise rather than fear or sadness.
+- Label: fear | Reason: The utterance 'Oh no-no-no, I'm there' reflects a reaction of concern or alarm, consistent with nervous anxiety rather than surprise or sadness.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""sadness"", ""reasoning"": ""The utterance 'Oh no-no-no, I'm there.' conveys a sense of distress or concern, aligning more with sadness than the other proposed emotions.""}",sadness,"The utterance 'Oh no-no-no, I'm there.' conveys a sense of distress or concern, aligning more with sadness than the other proposed emotions.",ok,0,4,1538,200,0.00034884,2026-12-25T21:01:51.741340+00:00
+dev_66_4,sample,66,anger,Phoebe,Dont be so negative! Good God! Isnt it possible that Sorry is sitting in there  right now?!,Q,talk,"text,context,speaker",surprise,qwen3_14b_nothink,1,anger,The utterance expresses frustration and impatience with negativity.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance expresses shock or disbelief, indicated by 'Good God!' and the unexpected scenario of 'Sorry sitting in there.'
+- Label: surprise | Reason: The utterance expresses shock at the possibility of 'Sorry' being present.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The exclamation 'Good God!' and the unexpected scenario suggest shock or disbelief, aligning with surprise.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The exclamation 'Good God!' and the unexpected scenario suggest shock or disbelief, aligning with surprise.""}",ok,0,1,qwen3_14b_nothink,1,surprise,The utterance expresses shock at the possibility of 'Sorry' being present.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance expresses shock or disbelief, indicated by 'Good God!' and the unexpected scenario of 'Sorry sitting in there.'
+- Label: anger | Reason: The utterance expresses frustration and impatience with negativity.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The use of 'Good God!' and the unexpected scenario of 'Sorry sitting in there' strongly indicate shock or disbelief, aligning with the surprise label.","{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The use of 'Good God!' and the unexpected scenario of 'Sorry sitting in there' strongly indicate shock or disbelief, aligning with the surprise label.""
+}",ok,0,0,qwen3_14b_nothink,1,surprise,"The utterance expresses shock or disbelief, indicated by 'Good God!' and the unexpected scenario of 'Sorry sitting in there.'","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance expresses shock at the possibility of 'Sorry' being present.
+- Label: anger | Reason: The utterance expresses frustration and impatience with negativity.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The utterance shows frustration and impatience with negativity, as indicated by 'Dont be so negative!' and the exclamation 'Good God!'.","{
+  ""predicted_emotion"": ""anger"",
+  ""reasoning"": ""The utterance shows frustration and impatience with negativity, as indicated by 'Dont be so negative!' and the exclamation 'Good God!'.""
+}",ok,0,1,surprise,1,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Dont be so negative! Good God! Isnt it possible that Sorry is sitting in there  right now?!""
+
+Their final answers, in random order:
+- Label: anger | Reason: The utterance shows frustration and impatience with negativity, as indicated by 'Dont be so negative!' and the exclamation 'Good God!'.
+- Label: surprise | Reason: The use of 'Good God!' and the unexpected scenario of 'Sorry sitting in there' strongly indicate shock or disbelief, aligning with the surprise label.
+- Label: surprise | Reason: The exclamation 'Good God!' and the unexpected scenario suggest shock or disbelief, aligning with surprise.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The exclamation 'Good God!' and the unexpected scenario of 'Sorry sitting in there' strongly indicate shock or disbelief, aligning with the surprise label.""}",surprise,"The exclamation 'Good God!' and the unexpected scenario of 'Sorry sitting in there' strongly indicate shock or disbelief, aligning with the surprise label.",ok,0,4,1637,184,0.0003609,2026-12-25T21:01:51.800677+00:00
+dev_66_6,sample,66,neutral,Ross,"LookOkay, Im just gonnaIm gonna have to go find him and bring him back!",Q,talk,"text,context,speaker",sadness,qwen3_14b_nothink,1,fear,The urgency and need to find someone suggest anxiety or fear.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: sadness | Reason: The speaker expresses concern and uncertainty about the situation, indicating sadness.
+- Label: anger | Reason: The utterance shows impulsive frustration and urgency, typical of Ross's emotional volatility.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,The impulsive frustration and urgency in the utterance align more closely with anger than fear or sadness.,"{""predicted_emotion"": ""anger"", ""reasoning"": ""The impulsive frustration and urgency in the utterance align more closely with anger than fear or sadness.""}",ok,0,1,qwen3_14b_nothink,1,sadness,"The speaker expresses concern and uncertainty about the situation, indicating sadness.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The utterance shows impulsive frustration and urgency, typical of Ross's emotional volatility.
+- Label: fear | Reason: The urgency and need to find someone suggest anxiety or fear.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The urgency and determination to find someone immediately suggest frustration and impatience, aligning with anger.","{
+  ""predicted_emotion"": ""anger"",
+  ""reasoning"": ""The urgency and determination to find someone immediately suggest frustration and impatience, aligning with anger.""
+}",ok,0,1,qwen3_14b_nothink,1,anger,"The utterance shows impulsive frustration and urgency, typical of Ross's emotional volatility.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: sadness | Reason: The speaker expresses concern and uncertainty about the situation, indicating sadness.
+- Label: fear | Reason: The urgency and need to find someone suggest anxiety or fear.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",fear,"The urgency and need to find someone suggest anxiety or fear, which aligns with the speaker's nervous anxiety and reactive nature.","{""predicted_emotion"": ""fear"", ""reasoning"": ""The urgency and need to find someone suggest anxiety or fear, which aligns with the speaker's nervous anxiety and reactive nature.""}",ok,0,1,anger,1,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""LookOkay, Im just gonnaIm gonna have to go find him and bring him back!""
+
+Their final answers, in random order:
+- Label: anger | Reason: The impulsive frustration and urgency in the utterance align more closely with anger than fear or sadness.
+- Label: anger | Reason: The urgency and determination to find someone immediately suggest frustration and impatience, aligning with anger.
+- Label: fear | Reason: The urgency and need to find someone suggest anxiety or fear, which aligns with the speaker's nervous anxiety and reactive nature.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""anger"", ""reasoning"": ""The urgency, impatience, and determination in the utterance strongly align with anger rather than fear or other emotions.""}",anger,"The urgency, impatience, and determination in the utterance strongly align with anger rather than fear or other emotions.",ok,0,4,1555,153,0.00033498,2026-12-25T21:01:52.043480+00:00
+dev_66_11,sample,66,neutral,Ross,"I will, I will find him.",Q,talk,"text,context,speaker",anger,qwen3_14b_nothink,1,anger,"The utterance shows determination and intensity, commonly associated with anger.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The utterance shows determination and intensity, consistent with anger.
+- Label: fear | Reason: The utterance shows a sense of urgency and concern about a potential negative outcome.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",fear,"The utterance implies urgency and concern about a potential negative outcome, which aligns more closely with fear.","{""predicted_emotion"": ""fear"", ""reasoning"": ""The utterance implies urgency and concern about a potential negative outcome, which aligns more closely with fear.""}",ok,0,1,qwen3_14b_nothink,1,fear,The utterance shows a sense of urgency and concern about a potential negative outcome.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The utterance shows determination and intensity, consistent with anger.
+- Label: anger | Reason: The utterance shows determination and intensity, commonly associated with anger.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The utterance conveys determination and intensity, which align more strongly with anger than fear.","{
+  ""predicted_emotion"": ""anger"",
+  ""reasoning"": ""The utterance conveys determination and intensity, which align more strongly with anger than fear.""
+}",ok,0,1,qwen3_14b_nothink,1,anger,"The utterance shows determination and intensity, consistent with anger.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: fear | Reason: The utterance shows a sense of urgency and concern about a potential negative outcome.
+- Label: anger | Reason: The utterance shows determination and intensity, commonly associated with anger.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The utterance reflects strong determination and resolve, which aligns more with anger than fear.","{""predicted_emotion"": ""anger"", ""reasoning"": ""The utterance reflects strong determination and resolve, which aligns more with anger than fear.""}",ok,0,0,anger,1,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""I will, I will find him.""
+
+Their final answers, in random order:
+- Label: anger | Reason: The utterance conveys determination and intensity, which align more strongly with anger than fear.
+- Label: anger | Reason: The utterance reflects strong determination and resolve, which aligns more with anger than fear.
+- Label: fear | Reason: The utterance implies urgency and concern about a potential negative outcome, which aligns more closely with fear.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""anger"", ""reasoning"": ""The utterance conveys determination and intensity, which align more strongly with anger than fear.""}",anger,"The utterance conveys determination and intensity, which align more strongly with anger than fear.",ok,0,4,1480,139,0.00031644,2026-12-25T21:01:55.055185+00:00
+dev_83_1,sample,83,surprise,Monica,What is going on with you? Since when are you so crazy about babies?,Q,talk,"text,context,speaker",surprise,qwen3_14b_nothink,1,surprise,The utterance expresses surprise at a change in behavior.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The utterance expresses frustration and hostility towards the idea of stealing a baby.
+- Label: surprise | Reason: The utterance expresses confusion and surprise at the speaker's sudden interest in babies.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The utterance reflects confusion and surprise at a sudden change in interest, not frustration or hostility.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The utterance reflects confusion and surprise at a sudden change in interest, not frustration or hostility.""}",ok,0,0,qwen3_14b_nothink,1,anger,The utterance expresses frustration and hostility towards the idea of stealing a baby.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance expresses surprise at a change in behavior.
+- Label: surprise | Reason: The utterance expresses confusion and surprise at the speaker's sudden interest in babies.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,The utterance reflects confusion and surprise at the speaker's sudden and intense interest in babies.,"{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The utterance reflects confusion and surprise at the speaker's sudden and intense interest in babies.""
+}",ok,0,1,qwen3_14b_nothink,1,surprise,The utterance expresses confusion and surprise at the speaker's sudden interest in babies.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The utterance expresses frustration and hostility towards the idea of stealing a baby.
+- Label: surprise | Reason: The utterance expresses surprise at a change in behavior.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The utterance reflects surprise at the speaker's unexpected change in behavior, which is better supported by the context provided.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The utterance reflects surprise at the speaker's unexpected change in behavior, which is better supported by the context provided.""}",ok,0,0,surprise,0,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""What is going on with you? Since when are you so crazy about babies?""
+
+Their final answers, in random order:
+- Label: surprise | Reason: The utterance reflects surprise at the speaker's unexpected change in behavior, which is better supported by the context provided.
+- Label: surprise | Reason: The utterance reflects confusion and surprise at the speaker's sudden and intense interest in babies.
+- Label: surprise | Reason: The utterance reflects confusion and surprise at a sudden change in interest, not frustration or hostility.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""surprise"", ""reasoning"": ""All three labels consistently identify surprise, emphasizing confusion and unexpected change in behavior or interest.""}",surprise,"All three labels consistently identify surprise, emphasizing confusion and unexpected change in behavior or interest.",ok,0,4,1481,144,0.00031842000000000003,2026-12-25T21:01:56.296481+00:00
+dev_87_4,sample,87,joy,Charlie,"Stop it, stop it! He talks slow but he might pee fast! Ok,    let's go!!",Q,talk,"text,context,speaker",anger,qwen3_14b_nothink,1,fear,The utterance expresses urgency and concern about a potential negative outcome.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance expresses a sudden realization or unexpected thought, aligning with surprise.
+- Label: anger | Reason: The utterance shows frustration and impatience, indicating anger.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The utterance contains an unexpected and abrupt statement about someone peeing fast, suggesting a sudden realization or surprise.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The utterance contains an unexpected and abrupt statement about someone peeing fast, suggesting a sudden realization or surprise.""}",ok,0,1,qwen3_14b_nothink,1,anger,"The utterance shows frustration and impatience, indicating anger.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance expresses a sudden realization or unexpected thought, aligning with surprise.
+- Label: fear | Reason: The utterance expresses urgency and concern about a potential negative outcome.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The utterance shows frustration and impatience, indicating anger.","{
+  ""predicted_emotion"": ""anger"",
+  ""reasoning"": ""The utterance shows frustration and impatience, indicating anger.""
+}",ok,0,0,qwen3_14b_nothink,1,surprise,"The utterance expresses a sudden realization or unexpected thought, aligning with surprise.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: fear | Reason: The utterance expresses urgency and concern about a potential negative outcome.
+- Label: anger | Reason: The utterance shows frustration and impatience, indicating anger.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",fear,The mention of a potential negative outcome ('he might pee fast') aligns better with fear than surprise or anger.,"{
+  ""predicted_emotion"": ""fear"",
+  ""reasoning"": ""The mention of a potential negative outcome ('he might pee fast') aligns better with fear than surprise or anger.""
+}",ok,0,1,anger,1,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Stop it, stop it! He talks slow but he might pee fast! Ok,    let's go!!""
+
+Their final answers, in random order:
+- Label: surprise | Reason: The utterance contains an unexpected and abrupt statement about someone peeing fast, suggesting a sudden realization or surprise.
+- Label: anger | Reason: The utterance shows frustration and impatience, indicating anger.
+- Label: fear | Reason: The mention of a potential negative outcome ('he might pee fast') aligns better with fear than surprise or anger.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The utterance contains an unexpected and abrupt statement about someone peeing fast, suggesting a sudden realization or surprise.""}",surprise,"The utterance contains an unexpected and abrupt statement about someone peeing fast, suggesting a sudden realization or surprise.",ok,0,4,1535,149,0.00032994,2026-12-25T21:01:56.609537+00:00
+dev_91_3,sample,91,neutral,Rachel,"Phoebe, that is juice, squeezed from a person.",Q,talk,"text,context,speaker",disgust,qwen3_14b_nothink,1,disgust,The statement implies something unsettling or repulsive about the juice being squeezed from a person.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: disgust | Reason: The statement implies a negative and repulsive view of the subject.
+- Label: surprise | Reason: The utterance expresses surprise at the revelation of what was licked.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",disgust,"The statement implies a negative and repulsive view of the subject, aligning with the disgust label.","{""predicted_emotion"": ""disgust"", ""reasoning"": ""The statement implies a negative and repulsive view of the subject, aligning with the disgust label.""}",ok,0,0,qwen3_14b_nothink,1,surprise,The utterance expresses surprise at the revelation of what was licked.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: disgust | Reason: The statement implies something unsettling or repulsive about the juice being squeezed from a person.
+- Label: disgust | Reason: The statement implies a negative and repulsive view of the subject.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",disgust,The statement implies a negative and repulsive view of the subject.,"{
+  ""predicted_emotion"": ""disgust"",
+  ""reasoning"": ""The statement implies a negative and repulsive view of the subject.""
+}",ok,0,1,qwen3_14b_nothink,1,disgust,The statement implies a negative and repulsive view of the subject.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: disgust | Reason: The statement implies something unsettling or repulsive about the juice being squeezed from a person.
+- Label: surprise | Reason: The utterance expresses surprise at the revelation of what was licked.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",disgust,The statement implies something unsettling or repulsive about the juice being squeezed from a person.,"{""predicted_emotion"": ""disgust"", ""reasoning"": ""The statement implies something unsettling or repulsive about the juice being squeezed from a person.""}",ok,0,0,disgust,0,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Phoebe, that is juice, squeezed from a person.""
+
+Their final answers, in random order:
+- Label: disgust | Reason: The statement implies a negative and repulsive view of the subject.
+- Label: disgust | Reason: The statement implies a negative and repulsive view of the subject, aligning with the disgust label.
+- Label: disgust | Reason: The statement implies something unsettling or repulsive about the juice being squeezed from a person.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""disgust"", ""reasoning"": ""All three labels consistently identify disgust, citing the repulsive and unsettling nature of the statement.""}",disgust,"All three labels consistently identify disgust, citing the repulsive and unsettling nature of the statement.",ok,0,4,1481,139,0.00031662,2026-12-25T21:01:56.936406+00:00
+dev_98_0,sample,98,anger,Jeannine,"All right, I just got changed in thirty seconds so you can be alone with him. You'd better go for it.",Q,talk,"text,context,speaker",anger,qwen3_14b_nothink,1,anger,The tone suggests frustration or irritation with the situation.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The tone suggests a playful or teasing manner, indicating a positive emotion.
+- Label: anger | Reason: The tone is confrontational and dismissive, indicating frustration or anger.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The statement carries a dismissive and confrontational tone, suggesting frustration rather than playfulness.","{""predicted_emotion"": ""anger"", ""reasoning"": ""The statement carries a dismissive and confrontational tone, suggesting frustration rather than playfulness.""}",ok,0,0,qwen3_14b_nothink,1,joy,"The tone suggests a playful or teasing manner, indicating a positive emotion.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The tone is confrontational and dismissive, indicating frustration or anger.
+- Label: anger | Reason: The tone suggests frustration or irritation with the situation.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The tone is dismissive and confrontational, suggesting frustration or irritation with the situation.","{""predicted_emotion"": ""anger"", ""reasoning"": ""The tone is dismissive and confrontational, suggesting frustration or irritation with the situation.""}",ok,0,1,qwen3_14b_nothink,1,anger,"The tone is confrontational and dismissive, indicating frustration or anger.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The tone suggests a playful or teasing manner, indicating a positive emotion.
+- Label: anger | Reason: The tone suggests frustration or irritation with the situation.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The statement is dismissive and implies pressure, which aligns more with frustration or anger than playfulness.","{""predicted_emotion"": ""anger"", ""reasoning"": ""The statement is dismissive and implies pressure, which aligns more with frustration or anger than playfulness.""}",ok,0,0,anger,0,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""All right, I just got changed in thirty seconds so you can be alone with him. You'd better go for it.""
+
+Their final answers, in random order:
+- Label: anger | Reason: The statement carries a dismissive and confrontational tone, suggesting frustration rather than playfulness.
+- Label: anger | Reason: The tone is dismissive and confrontational, suggesting frustration or irritation with the situation.
+- Label: anger | Reason: The statement is dismissive and implies pressure, which aligns more with frustration or anger than playfulness.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""anger"", ""reasoning"": ""All three analysts consistently labeled the emotion as anger, citing dismissive, confrontational, and pressuring tones that align with frustration or irritation.""}",anger,"All three analysts consistently labeled the emotion as anger, citing dismissive, confrontational, and pressuring tones that align with frustration or irritation.",ok,0,4,1468,144,0.00031608,2026-12-25T21:01:57.232333+00:00
+dev_99_4,sample,99,joy,Phoebe,"And, and!",Q,talk,"text,context,speaker",surprise,qwen3_14b_nothink,1,surprise,The repetition of 'and' suggests hesitation or surprise.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The exclamation 'And, and!' suggests excitement and enthusiasm.
+- Label: surprise | Reason: The utterance 'And, and!' suggests an abrupt interruption or emphasis, which could indicate surprise or excitement, aligning with Phoebe's dramatic and whimsical nature.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",joy,"The exclamation 'And, and!' with its repetitive and emphatic tone suggests excitement and enthusiasm, aligning with the joy label.","{""predicted_emotion"": ""joy"", ""reasoning"": ""The exclamation 'And, and!' with its repetitive and emphatic tone suggests excitement and enthusiasm, aligning with the joy label.""}",ok,0,1,qwen3_14b_nothink,1,joy,"The exclamation 'And, and!' suggests excitement and enthusiasm.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The repetition of 'and' suggests hesitation or surprise.
+- Label: surprise | Reason: The utterance 'And, and!' suggests an abrupt interruption or emphasis, which could indicate surprise or excitement, aligning with Phoebe's dramatic and whimsical nature.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The repetition of 'and' could indicate hesitation or an abrupt emphasis, aligning with surprise.","{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The repetition of 'and' could indicate hesitation or an abrupt emphasis, aligning with surprise.""
+}",ok,0,1,qwen3_14b_nothink,1,surprise,"The utterance 'And, and!' suggests an abrupt interruption or emphasis, which could indicate surprise or excitement, aligning with Phoebe's dramatic and whimsical nature.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The exclamation 'And, and!' suggests excitement and enthusiasm.
+- Label: surprise | Reason: The repetition of 'and' suggests hesitation or surprise.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",joy,"The exclamation 'And, and!' is more indicative of excitement and enthusiasm, which aligns with Phoebe's quick-tempered and whimsical personality, supporting the joy label.","{""predicted_emotion"": ""joy"", ""reasoning"": ""The exclamation 'And, and!' is more indicative of excitement and enthusiasm, which aligns with Phoebe's quick-tempered and whimsical personality, supporting the joy label.""}",ok,0,1,joy,1,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""And, and!""
+
+Their final answers, in random order:
+- Label: surprise | Reason: The repetition of 'and' could indicate hesitation or an abrupt emphasis, aligning with surprise.
+- Label: joy | Reason: The exclamation 'And, and!' is more indicative of excitement and enthusiasm, which aligns with Phoebe's quick-tempered and whimsical personality, supporting the joy label.
+- Label: joy | Reason: The exclamation 'And, and!' with its repetitive and emphatic tone suggests excitement and enthusiasm, aligning with the joy label.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""joy"", ""reasoning"": ""Both analysts who labeled it as joy provided consistent reasoning about excitement and enthusiasm, which is more strongly supported than the single surprise label.""}",joy,"Both analysts who labeled it as joy provided consistent reasoning about excitement and enthusiasm, which is more strongly supported than the single surprise label.",ok,0,4,1537,174,0.0003393,2026-12-25T21:01:58.200324+00:00
+dev_104_9,sample,104,fear,Chandler,"Nothing! I said, I said ""You're so great"" and then I just, I just stopped talking!",Q,talk,"text,context,speaker",sadness,qwen3_14b_nothink,1,sadness,The speaker expresses a sense of regret or emotional distress over stopping mid-sentence.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance expresses confusion and surprise at Chandler's sudden statement.
+- Label: sadness | Reason: The utterance reflects a moment of self-awareness and emotional vulnerability, suggesting regret or sadness over an abrupt halt in communication.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,"The utterance reflects emotional vulnerability and regret over an abrupt halt in communication, aligning with the sadness label.","{""predicted_emotion"": ""sadness"", ""reasoning"": ""The utterance reflects emotional vulnerability and regret over an abrupt halt in communication, aligning with the sadness label.""}",ok,0,0,qwen3_14b_nothink,1,surprise,The utterance expresses confusion and surprise at Chandler's sudden statement.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: sadness | Reason: The utterance reflects a moment of self-awareness and emotional vulnerability, suggesting regret or sadness over an abrupt halt in communication.
+- Label: sadness | Reason: The speaker expresses a sense of regret or emotional distress over stopping mid-sentence.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,"The utterance conveys regret and emotional distress over abruptly stopping mid-sentence, aligning with the sentiment of sadness.","{
+  ""predicted_emotion"": ""sadness"",
+  ""reasoning"": ""The utterance conveys regret and emotional distress over abruptly stopping mid-sentence, aligning with the sentiment of sadness.""
+}",ok,0,1,qwen3_14b_nothink,1,sadness,"The utterance reflects a moment of self-awareness and emotional vulnerability, suggesting regret or sadness over an abrupt halt in communication.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: sadness | Reason: The speaker expresses a sense of regret or emotional distress over stopping mid-sentence.
+- Label: surprise | Reason: The utterance expresses confusion and surprise at Chandler's sudden statement.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",sadness,"The utterance conveys emotional vulnerability and regret, aligning more closely with sadness than surprise.","{
+  ""predicted_emotion"": ""sadness"",
+  ""reasoning"": ""The utterance conveys emotional vulnerability and regret, aligning more closely with sadness than surprise.""
+}",ok,0,0,sadness,0,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Nothing! I said, I said ""You're so great"" and then I just, I just stopped talking!""
+
+Their final answers, in random order:
+- Label: sadness | Reason: The utterance conveys regret and emotional distress over abruptly stopping mid-sentence, aligning with the sentiment of sadness.
+- Label: sadness | Reason: The utterance reflects emotional vulnerability and regret over an abrupt halt in communication, aligning with the sadness label.
+- Label: sadness | Reason: The utterance conveys emotional vulnerability and regret, aligning more closely with sadness than surprise.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""sadness"", ""reasoning"": ""All three labels consistently identify sadness, citing emotional vulnerability, regret, and distress over an abrupt halt in communication.""}",sadness,"All three labels consistently identify sadness, citing emotional vulnerability, regret, and distress over an abrupt halt in communication.",ok,0,4,1581,157,0.0003411,2026-12-25T21:02:00.619458+00:00
+dev_105_4,sample,105,joy,Chandler,Jenny! That is so Jenny!,Q,talk,"text,context,speaker",joy,qwen3_14b_nothink,1,joy,"The exclamation and use of 'so Jenny' suggest a positive, enthusiastic reaction.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The exclamation reflects a positive, enthusiastic reaction to someone's behavior.
+- Label: anger | Reason: The utterance expresses frustration or irritation towards Jenny's actions.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",joy,"The exclamation and use of 'so Jenny' suggest a positive, enthusiastic reaction.","{""predicted_emotion"": ""joy"", ""reasoning"": ""The exclamation and use of 'so Jenny' suggest a positive, enthusiastic reaction.""}",ok,0,0,qwen3_14b_nothink,1,anger,The utterance expresses frustration or irritation towards Jenny's actions.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The exclamation reflects a positive, enthusiastic reaction to someone's behavior.
+- Label: joy | Reason: The exclamation and use of 'so Jenny' suggest a positive, enthusiastic reaction.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",joy,"The exclamation 'Jenny! That is so Jenny!' suggests a positive, enthusiastic reaction to her behavior.","{
+  ""predicted_emotion"": ""joy"",
+  ""reasoning"": ""The exclamation 'Jenny! That is so Jenny!' suggests a positive, enthusiastic reaction to her behavior.""
+}",ok,0,1,qwen3_14b_nothink,1,joy,"The exclamation reflects a positive, enthusiastic reaction to someone's behavior.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The utterance expresses frustration or irritation towards Jenny's actions.
+- Label: joy | Reason: The exclamation and use of 'so Jenny' suggest a positive, enthusiastic reaction.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",joy,The exclamation and repetition of 'Jenny' indicate enthusiasm rather than frustration or irritation.,"{""predicted_emotion"": ""joy"", ""reasoning"": ""The exclamation and repetition of 'Jenny' indicate enthusiasm rather than frustration or irritation.""}",ok,0,0,joy,0,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Jenny! That is so Jenny!""
+
+Their final answers, in random order:
+- Label: joy | Reason: The exclamation and use of 'so Jenny' suggest a positive, enthusiastic reaction.
+- Label: joy | Reason: The exclamation and repetition of 'Jenny' indicate enthusiasm rather than frustration or irritation.
+- Label: joy | Reason: The exclamation 'Jenny! That is so Jenny!' suggests a positive, enthusiastic reaction to her behavior.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""joy"", ""reasoning"": ""All three labels consistently identify the emotion as joy, citing exclamation and enthusiastic repetition as indicators of a positive reaction.""}",joy,"All three labels consistently identify the emotion as joy, citing exclamation and enthusiastic repetition as indicators of a positive reaction.",ok,0,4,1501,143,0.00032166,2026-12-25T21:02:11.637914+00:00
+dev_104_13,sample,104,fear,Chandler,No I didn't!,Q,talk,"text,context,speaker",anger,qwen3_14b_nothink,1,anger,The utterance shows defiance and frustration.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance 'No I didn't!' suggests a defensive or surprised reaction, possibly in response to an accusation or unexpected statement.
+- Label: anger | Reason: The utterance shows defiance and contradiction, indicating anger.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,The utterance 'No I didn't!' could indicate a defensive or surprised reaction to an accusation or unexpected statement.,"{""predicted_emotion"": ""surprise"", ""reasoning"": ""The utterance 'No I didn't!' could indicate a defensive or surprised reaction to an accusation or unexpected statement.""}",ok,0,1,qwen3_14b_nothink,1,anger,"The utterance shows defiance and contradiction, indicating anger.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance 'No I didn't!' suggests a defensive or surprised reaction, possibly in response to an accusation or unexpected statement.
+- Label: anger | Reason: The utterance shows defiance and frustration.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The utterance 'No I didn't!' reflects defiance and frustration, which aligns more strongly with anger than surprise.","{
+  ""predicted_emotion"": ""anger"",
+  ""reasoning"": ""The utterance 'No I didn't!' reflects defiance and frustration, which aligns more strongly with anger than surprise.""
+}",ok,0,0,qwen3_14b_nothink,1,surprise,"The utterance 'No I didn't!' suggests a defensive or surprised reaction, possibly in response to an accusation or unexpected statement.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The utterance shows defiance and contradiction, indicating anger.
+- Label: anger | Reason: The utterance shows defiance and frustration.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The utterance 'No I didn't!' can indicate defiance and frustration, aligning with the anger label as suggested by other analysts.","{""predicted_emotion"": ""anger"", ""reasoning"": ""The utterance 'No I didn't!' can indicate defiance and frustration, aligning with the anger label as suggested by other analysts.""}",ok,0,1,anger,1,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""No I didn't!""
+
+Their final answers, in random order:
+- Label: anger | Reason: The utterance 'No I didn't!' can indicate defiance and frustration, aligning with the anger label as suggested by other analysts.
+- Label: anger | Reason: The utterance 'No I didn't!' reflects defiance and frustration, which aligns more strongly with anger than surprise.
+- Label: surprise | Reason: The utterance 'No I didn't!' could indicate a defensive or surprised reaction to an accusation or unexpected statement.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""anger"", ""reasoning"": ""The utterance 'No I didn't!' is more strongly associated with defiance and frustration, which are key indicators of anger compared to surprise.""}",anger,"The utterance 'No I didn't!' is more strongly associated with defiance and frustration, which are key indicators of anger compared to surprise.",ok,0,4,1498,166,0.0003294,2026-12-25T21:02:11.936483+00:00
+dev_104_11,sample,104,fear,Chandler,No I didn't!,Q,talk,"text,context,speaker",surprise,qwen3_14b_nothink,1,anger,The utterance shows defiance and frustration.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance 'No I didn't!' suggests a defensive or surprised reaction, possibly in response to an accusation or unexpected statement.
+- Label: surprise | Reason: The utterance shows disbelief and shock at the previous statement.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The utterance 'No I didn't!' indicates a reaction of disbelief or shock, aligning with surprise.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The utterance 'No I didn't!' indicates a reaction of disbelief or shock, aligning with surprise.""}",ok,0,1,qwen3_14b_nothink,1,surprise,The utterance shows disbelief and shock at the previous statement.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The utterance 'No I didn't!' suggests a defensive or surprised reaction, possibly in response to an accusation or unexpected statement.
+- Label: anger | Reason: The utterance shows defiance and frustration.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The utterance 'No I didn't!' indicates a reaction to an unexpected or contradictory claim, aligning with surprise.","{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The utterance 'No I didn't!' indicates a reaction to an unexpected or contradictory claim, aligning with surprise.""
+}",ok,0,0,qwen3_14b_nothink,1,surprise,"The utterance 'No I didn't!' suggests a defensive or surprised reaction, possibly in response to an accusation or unexpected statement.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The utterance shows defiance and frustration.
+- Label: surprise | Reason: The utterance shows disbelief and shock at the previous statement.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The utterance 'No I didn't!' is more indicative of surprise or disbelief rather than anger, as it suggests a reaction to an unexpected claim rather than outright defiance.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The utterance 'No I didn't!' is more indicative of surprise or disbelief rather than anger, as it suggests a reaction to an unexpected claim rather than outright defiance.""}",ok,0,0,surprise,0,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""No I didn't!""
+
+Their final answers, in random order:
+- Label: surprise | Reason: The utterance 'No I didn't!' indicates a reaction of disbelief or shock, aligning with surprise.
+- Label: surprise | Reason: The utterance 'No I didn't!' is more indicative of surprise or disbelief rather than anger, as it suggests a reaction to an unexpected claim rather than outright defiance.
+- Label: surprise | Reason: The utterance 'No I didn't!' indicates a reaction to an unexpected or contradictory claim, aligning with surprise.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""surprise"", ""reasoning"": ""All three labels consistently identify 'surprise' as the emotion, citing the utterance's reaction to an unexpected or contradictory claim.""}",surprise,"All three labels consistently identify 'surprise' as the emotion, citing the utterance's reaction to an unexpected or contradictory claim.",ok,0,4,1521,173,0.00033606,2026-12-25T21:02:12.019123+00:00
+dev_112_3,sample,112,sadness,Phoebe,Noooo!!,Q,talk,"text,context,speaker",surprise,qwen3_14b_nothink,1,surprise,The exclamation 'Noooo!!' typically expresses surprise or shock.,"Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The exclamation 'Noooo!!' suggests a sudden and strong emotional reaction, likely surprise or shock.
+- Label: sadness | Reason: The utterance 'Noooo!!' expresses distress and emotional pain, indicating sadness.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The exclamation 'Noooo!!' is more commonly associated with surprise or shock than with sadness, as it reflects an abrupt reaction rather than prolonged distress.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The exclamation 'Noooo!!' is more commonly associated with surprise or shock than with sadness, as it reflects an abrupt reaction rather than prolonged distress.""}",ok,0,0,qwen3_14b_nothink,1,sadness,"The utterance 'Noooo!!' expresses distress and emotional pain, indicating sadness.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: surprise | Reason: The exclamation 'Noooo!!' typically expresses surprise or shock.
+- Label: surprise | Reason: The exclamation 'Noooo!!' suggests a sudden and strong emotional reaction, likely surprise or shock.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The exclamation 'Noooo!!' suggests a sudden and strong emotional reaction, likely surprise or shock.","{
+  ""predicted_emotion"": ""surprise"",
+  ""reasoning"": ""The exclamation 'Noooo!!' suggests a sudden and strong emotional reaction, likely surprise or shock.""
+}",ok,0,1,qwen3_14b_nothink,1,surprise,"The exclamation 'Noooo!!' suggests a sudden and strong emotional reaction, likely surprise or shock.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: sadness | Reason: The utterance 'Noooo!!' expresses distress and emotional pain, indicating sadness.
+- Label: surprise | Reason: The exclamation 'Noooo!!' typically expresses surprise or shock.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",surprise,"The exclamation 'Noooo!!' is more commonly associated with surprise or shock than with sadness, based on typical usage and emotional expression patterns.","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The exclamation 'Noooo!!' is more commonly associated with surprise or shock than with sadness, based on typical usage and emotional expression patterns.""}",ok,0,0,surprise,0,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Noooo!!""
+
+Their final answers, in random order:
+- Label: surprise | Reason: The exclamation 'Noooo!!' is more commonly associated with surprise or shock than with sadness, based on typical usage and emotional expression patterns.
+- Label: surprise | Reason: The exclamation 'Noooo!!' is more commonly associated with surprise or shock than with sadness, as it reflects an abrupt reaction rather than prolonged distress.
+- Label: surprise | Reason: The exclamation 'Noooo!!' suggests a sudden and strong emotional reaction, likely surprise or shock.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""surprise"", ""reasoning"": ""The exclamation 'Noooo!!' suggests a sudden and strong emotional reaction, likely surprise or shock.""}",surprise,"The exclamation 'Noooo!!' suggests a sudden and strong emotional reaction, likely surprise or shock.",ok,0,4,1561,169,0.00034182,2026-12-25T21:02:13.720879+00:00
+dev_104_12,sample,104,surprise,Monica,"Yes, you did!",Q,talk,"text,context,speaker",anger,qwen3_14b_nothink,1,anger,"The utterance expresses a confrontational tone, suggesting blame or accusation.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The utterance shows enthusiasm and affirmation, aligning with joy.
+- Label: anger | Reason: The utterance shows strong disagreement and confrontation, indicating anger.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The utterance 'Yes, you did!' is more likely to convey accusation or confrontation, aligning with anger rather than joy.","{""predicted_emotion"": ""anger"", ""reasoning"": ""The utterance 'Yes, you did!' is more likely to convey accusation or confrontation, aligning with anger rather than joy.""}",ok,0,0,qwen3_14b_nothink,1,anger,"The utterance shows strong disagreement and confrontation, indicating anger.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: joy | Reason: The utterance shows enthusiasm and affirmation, aligning with joy.
+- Label: anger | Reason: The utterance expresses a confrontational tone, suggesting blame or accusation.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The utterance 'Yes, you did!' is confrontational and accusatory, aligning more strongly with anger than joy.","{
+  ""predicted_emotion"": ""anger"",
+  ""reasoning"": ""The utterance 'Yes, you did!' is confrontational and accusatory, aligning more strongly with anger than joy.""
+}",ok,0,0,qwen3_14b_nothink,1,joy,"The utterance shows enthusiasm and affirmation, aligning with joy.","Two other analysts labelled the same utterance. Each of them saw different information about it than you did. Their answers, in random order:
+- Label: anger | Reason: The utterance shows strong disagreement and confrontation, indicating anger.
+- Label: anger | Reason: The utterance expresses a confrontational tone, suggesting blame or accusation.
+
+Reconsider your answer. Keep your label unless another analyst's reason is better supported by the evidence than yours. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}",anger,"The utterance could imply confrontation or blame, which aligns with anger.","{""predicted_emotion"": ""anger"", ""reasoning"": ""The utterance could imply confrontation or blame, which aligns with anger.""}",ok,0,1,anger,0,"Three analysts each labelled the emotion of the same line of TV dialogue, after one round of discussion.
+
+Utterance: ""Yes, you did!""
+
+Their final answers, in random order:
+- Label: anger | Reason: The utterance could imply confrontation or blame, which aligns with anger.
+- Label: anger | Reason: The utterance 'Yes, you did!' is confrontational and accusatory, aligning more strongly with anger than joy.
+- Label: anger | Reason: The utterance 'Yes, you did!' is more likely to convey accusation or confrontation, aligning with anger rather than joy.
+
+Pick the one emotion that is best supported. The label must be one of: anger, disgust, fear, joy, sadness, surprise.
+Return JSON only: {""predicted_emotion"": ""<label>"", ""reasoning"": ""<one sentence>""}","{""predicted_emotion"": ""anger"", ""reasoning"": ""The utterance 'Yes, you did!' is confrontational and accusatory, aligning more strongly with anger than other emotions.""}",anger,"The utterance 'Yes, you did!' is confrontational and accusatory, aligning more strongly with anger than other emotions.",ok,0,4,1481,155,0.00032238,2026-12-25T21:02:15.091283+00:00

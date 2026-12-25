@@ -1,0 +1,26 @@
+record_id,Dialogue_ID,Utterance_ID,Speaker,Utterance,gold_emotion,set,condition,gate,model_key,model_name,provider_requested,max_tokens,temperature,call1_order,select_raw,select_status,cards_shown,reused_s2n,agent_prompt,raw_response,first_response,first_label,reasked,reask_fixed,predicted_emotion,parse_status,finish_reason,provider,n_calls,prompt_tokens,completion_tokens,cost_usd,timestamp_utc,reused_from
+dev_72_14,72,14,Joey,Here!,anger,tune,pick,,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,"[""emp-11b"", ""emp-08"", ""emp-07"", ""emp-05"", ""emp-02"", ""emp-11a"", ""emp-03"", ""emp-06"", ""emp-01"", ""emp-04""]","{
+  ""cards"": [""emp-07"", ""emp-05""]
+}",ok,"[""emp-07"", ""emp-05""]",,,"{
+  ""cards"": [""emp-07"", ""emp-05""]
+}",,,,,,,stop,Groq,1,418,17,2.226e-05,2026-12-25T19:46:59.749902+00:00,
+dev_77_8,77,8,Ross,Its...its complicated okay?,sadness,tune,pick,,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,"[""emp-11b"", ""emp-03"", ""emp-05"", ""emp-01"", ""emp-06"", ""emp-08"", ""emp-07"", ""emp-11a"", ""emp-02"", ""emp-04""]","{
+  ""cards"": [""emp-06"", ""emp-08""]
+}",ok,"[""emp-06"", ""emp-08""]",,,"{
+  ""cards"": [""emp-06"", ""emp-08""]
+}",,,,,,,stop,Groq,1,420,17,2.236e-05,2026-12-25T19:46:59.766837+00:00,
+dev_13_14,13,14,Frank,"Cause they, 'cause they thought it was a boy, but Chandler's a girl!",surprise,tune,pick,,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,"[""emp-05"", ""emp-08"", ""emp-04"", ""emp-01"", ""emp-06"", ""emp-11b"", ""emp-02"", ""emp-11a"", ""emp-03"", ""emp-07""]","{
+  ""cards"": [""emp-04"", ""emp-03""]
+}",ok,"[""emp-04"", ""emp-03""]",,,"{
+  ""cards"": [""emp-04"", ""emp-03""]
+}",,,,,,,stop,Groq,1,421,17,2.241e-05,2026-12-25T19:46:59.764623+00:00,
+dev_82_13,82,13,Estelle,"Joe! Im glad I found ya, I got an audition for ya!",joy,tune,pick,,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,"[""emp-11a"", ""emp-08"", ""emp-05"", ""emp-01"", ""emp-06"", ""emp-11b"", ""emp-02"", ""emp-04"", ""emp-07"", ""emp-03""]","{
+  ""cards"": [""emp-05"", ""emp-07""]
+}",ok,"[""emp-05"", ""emp-07""]",,,"{
+  ""cards"": [""emp-05"", ""emp-07""]
+}",,,,,,,stop,Groq,1,423,17,2.251e-05,2026-12-25T19:46:59.783023+00:00,
+dev_90_2,90,2,Rachel,"I don't know, I just kinda ran into him last night.",fear,tune,pick,,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,"[""emp-02"", ""emp-07"", ""emp-05"", ""emp-01"", ""emp-08"", ""emp-06"", ""emp-11a"", ""emp-03"", ""emp-11b"", ""emp-04""]","{
+  ""cards"": [""emp-05"", ""emp-08""]
+}",ok,"[""emp-05"", ""emp-08""]",,,"{
+  ""cards"": [""emp-05"", ""emp-08""]
+}",,,,,,,stop,Groq,1,423,17,2.251e-05,2026-12-25T19:46:59.801923+00:00,

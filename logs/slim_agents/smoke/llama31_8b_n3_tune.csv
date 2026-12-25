@@ -1,0 +1,236 @@
+record_id,Dialogue_ID,Utterance_ID,Speaker,Utterance,gold_emotion,set,condition,gate,model_key,model_name,provider_requested,max_tokens,temperature,call1_order,select_raw,select_status,cards_shown,reused_s2n,agent_prompt,raw_response,first_response,first_label,reasked,reask_fixed,predicted_emotion,parse_status,finish_reason,provider,n_calls,prompt_tokens,completion_tokens,cost_usd,timestamp_utc,reused_from
+dev_77_8,77,8,Ross,Its...its complicated okay?,sadness,tune,n3,,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,,,,"[""emp-06"", ""emp-08""]",,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: BACKGROUND CARDS (from research on how people appraise events; use a card only if it fits this line):
+- [emp-06] Situation: Something others caused offends the speaker's own standards more than social norms; speaker wants to shut it out. -> suggests: disgust
+- [emp-08] Situation: Something unpleasant happened that no other person caused or controls. -> suggests: sadness
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Its...its complicated okay?
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""sadness"",
+      ""reasoning"": ""The speaker is expressing a sense of something unpleasant happening that they may not be able to control or change.""
+    }
+  ]
+}","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""sadness"",
+      ""reasoning"": ""The speaker is expressing a sense of something unpleasant happening that they may not be able to control or change.""
+    }
+  ]
+}",sadness,0,0,sadness,ok,stop,Groq,1,305,60,2.005e-05,2026-12-25T19:47:09.918185+00:00,
+dev_13_14,13,14,Frank,"Cause they, 'cause they thought it was a boy, but Chandler's a girl!",surprise,tune,n3,,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,,,,"[""emp-04"", ""emp-03""]",,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: BACKGROUND CARDS (from research on how people appraise events; use a card only if it fits this line):
+- [emp-04] Situation: A sudden unpleasant event with unknown consequences, little control, needing urgent attention and effort. -> suggests: fear
+- [emp-03] Situation: Someone else caused something unpleasant that blocks what the speaker wanted. -> suggests: anger
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Cause they, 'cause they thought it was a boy, but Chandler's a girl!
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The speaker is expressing unexpected news about Chandler's gender.""
+    }
+  ]
+}","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The speaker is expressing unexpected news about Chandler's gender.""
+    }
+  ]
+}",surprise,0,0,surprise,ok,stop,Groq,1,313,50,1.965e-05,2026-12-25T19:47:09.937309+00:00,
+dev_82_13,82,13,Estelle,"Joe! Im glad I found ya, I got an audition for ya!",joy,tune,n3,,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,,,,"[""emp-05"", ""emp-07""]",,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: BACKGROUND CARDS (from research on how people appraise events; use a card only if it fits this line):
+- [emp-05] Situation: A sudden, unpredicted, unfamiliar event, often caused by someone else and mostly pleasant. -> suggests: surprise
+- [emp-07] Situation: A pleasant event that supports the speaker's goals, often partly their own doing. -> suggests: joy
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Joe! Im glad I found ya, I got an audition for ya!
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""joy"",
+      ""reasoning"": ""The speaker found the person they were looking for and has a pleasant event that supports their goals.""
+    }
+  ]
+}","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""joy"",
+      ""reasoning"": ""The speaker found the person they were looking for and has a pleasant event that supports their goals.""
+    }
+  ]
+}",joy,0,0,joy,ok,stop,Groq,1,315,57,2.031e-05,2026-12-25T19:47:09.942933+00:00,
+dev_72_14,72,14,Joey,Here!,anger,tune,n3,,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,,,,"[""emp-07"", ""emp-05""]",,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: BACKGROUND CARDS (from research on how people appraise events; use a card only if it fits this line):
+- [emp-07] Situation: A pleasant event that supports the speaker's goals, often partly their own doing. -> suggests: joy
+- [emp-05] Situation: A sudden, unpredicted, unfamiliar event, often caused by someone else and mostly pleasant. -> suggests: surprise
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Here!
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The utterance 'Here!' is a sudden and unexpected greeting, fitting the description of a pleasant, unfamiliar event.""
+    }
+  ]
+}","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The utterance 'Here!' is a sudden and unexpected greeting, fitting the description of a pleasant, unfamiliar event.""
+    }
+  ]
+}",surprise,0,0,surprise,ok,stop,Groq,1,302,62,2.006e-05,2026-12-25T19:47:09.950887+00:00,
+dev_90_2,90,2,Rachel,"I don't know, I just kinda ran into him last night.",fear,tune,n3,,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,,,,"[""emp-05"", ""emp-08""]",,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: BACKGROUND CARDS (from research on how people appraise events; use a card only if it fits this line):
+- [emp-05] Situation: A sudden, unpredicted, unfamiliar event, often caused by someone else and mostly pleasant. -> suggests: surprise
+- [emp-08] Situation: Something unpleasant happened that no other person caused or controls. -> suggests: sadness
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+I don't know, I just kinda ran into him last night.
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The event was sudden and unfamiliar, fitting the background card [emp-05]""
+    }
+  ]
+}","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The event was sudden and unfamiliar, fitting the background card [emp-05]""
+    }
+  ]
+}",surprise,0,0,surprise,ok,stop,Groq,1,309,55,1.985e-05,2026-12-25T19:47:09.972383+00:00,

@@ -1,0 +1,41 @@
+record_id,Dialogue_ID,Utterance_ID,Speaker,Utterance,gold_emotion,set,condition,gate,model_key,model_name,provider_requested,max_tokens,temperature,call1_order,select_raw,select_status,cards_shown,reused_s2n,agent_prompt,raw_response,first_response,first_label,reasked,reask_fixed,predicted_emotion,parse_status,finish_reason,provider,n_calls,prompt_tokens,completion_tokens,cost_usd,timestamp_utc,reused_from
+dev_72_14,72,14,Joey,Here!,anger,tune,g2,,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,,,,,,"Decide whether this line of dialogue expresses an emotion.
+
+Answer ""emotional"" if the speaker shows anger, disgust, fear, joy, sadness or surprise in this line.
+Answer ""neutral"" if the speaker shows none of these, for example when just stating, asking or replying.
+
+Utterance: ""Here!""
+
+Return JSON only: {""label"": ""neutral""} or {""label"": ""emotional""}","{""label"": ""neutral""}","{""label"": ""neutral""}",neutral,0,0,neutral,ok,stop,DeepInfra,1,115,7,2.322e-05,2026-12-25T19:47:24.515935+00:00,
+dev_90_2,90,2,Rachel,"I don't know, I just kinda ran into him last night.",fear,tune,g2,,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,,,,,,"Decide whether this line of dialogue expresses an emotion.
+
+Answer ""emotional"" if the speaker shows anger, disgust, fear, joy, sadness or surprise in this line.
+Answer ""neutral"" if the speaker shows none of these, for example when just stating, asking or replying.
+
+Utterance: ""I don't know, I just kinda ran into him last night.""
+
+Return JSON only: {""label"": ""neutral""} or {""label"": ""emotional""}","{""label"": ""neutral""}","{""label"": ""neutral""}",neutral,0,0,neutral,ok,stop,DeepInfra,1,127,7,1.692e-05,2026-12-25T19:47:24.603089+00:00,
+dev_77_8,77,8,Ross,Its...its complicated okay?,sadness,tune,g2,,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,,,,,,"Decide whether this line of dialogue expresses an emotion.
+
+Answer ""emotional"" if the speaker shows anger, disgust, fear, joy, sadness or surprise in this line.
+Answer ""neutral"" if the speaker shows none of these, for example when just stating, asking or replying.
+
+Utterance: ""Its...its complicated okay?""
+
+Return JSON only: {""label"": ""neutral""} or {""label"": ""emotional""}","{""label"": ""emotional""}","{""label"": ""emotional""}",emotional,0,0,emotional,ok,stop,DeepInfra,1,119,8,2.43e-05,2026-12-25T19:47:24.610144+00:00,
+dev_82_13,82,13,Estelle,"Joe! Im glad I found ya, I got an audition for ya!",joy,tune,g2,,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,,,,,,"Decide whether this line of dialogue expresses an emotion.
+
+Answer ""emotional"" if the speaker shows anger, disgust, fear, joy, sadness or surprise in this line.
+Answer ""neutral"" if the speaker shows none of these, for example when just stating, asking or replying.
+
+Utterance: ""Joe! Im glad I found ya, I got an audition for ya!""
+
+Return JSON only: {""label"": ""neutral""} or {""label"": ""emotional""}","{""label"": ""emotional""}","{""label"": ""emotional""}",emotional,0,0,emotional,ok,stop,DeepInfra,1,128,8,1.728e-05,2026-12-25T19:47:24.728413+00:00,
+dev_13_14,13,14,Frank,"Cause they, 'cause they thought it was a boy, but Chandler's a girl!",surprise,tune,g2,,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,,,,,,"Decide whether this line of dialogue expresses an emotion.
+
+Answer ""emotional"" if the speaker shows anger, disgust, fear, joy, sadness or surprise in this line.
+Answer ""neutral"" if the speaker shows none of these, for example when just stating, asking or replying.
+
+Utterance: ""Cause they, 'cause they thought it was a boy, but Chandler's a girl!""
+
+Return JSON only: {""label"": ""neutral""} or {""label"": ""emotional""}","{""label"": ""emotional""}","{""label"": ""emotional""}",emotional,0,0,emotional,ok,stop,DeepInfra,1,131,8,2.646e-05,2026-12-25T19:47:24.784060+00:00,

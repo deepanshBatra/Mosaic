@@ -1,0 +1,240 @@
+record_id,Dialogue_ID,Utterance_ID,Speaker,Utterance,gold_emotion,set,condition,gate,model_key,model_name,provider_requested,max_tokens,temperature,call1_order,select_raw,select_status,cards_shown,reused_s2n,agent_prompt,raw_response,first_response,first_label,reasked,reask_fixed,predicted_emotion,parse_status,finish_reason,provider,n_calls,prompt_tokens,completion_tokens,cost_usd,timestamp_utc,reused_from
+dev_90_2,90,2,Rachel,"I don't know, I just kinda ran into him last night.",fear,tune,n2,,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,,,,[],,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Previous lines of the same dialogue (for context only; classify the utterance below):
+dev_90_0 | Rachel: Ok, Paulo, why don't you just go get dressed, and then you be on your way, ok, bye-bye.
+dev_90_1 | Monica: Rachel, how did this happen?
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+I don't know, I just kinda ran into him last night.
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_90_2"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The speaker expresses unexpectedness about encountering someone.""
+    }
+  ]
+}","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_90_2"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The speaker expresses unexpectedness about encountering someone.""
+    }
+  ]
+}",surprise,0,0,surprise,ok,stop,DeepInfra,1,277,53,6.894e-05,2026-12-25T19:47:36.677852+00:00,
+dev_13_14,13,14,Frank,"Cause they, 'cause they thought it was a boy, but Chandler's a girl!",surprise,tune,n2,,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,,,,[],,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Previous lines of the same dialogue (for context only; classify the utterance below):
+dev_13_11 | Frank: Chandler's a girl!
+dev_13_12 | Chandler: Oh God, kindergarten flashback.
+dev_13_13 | Frank: They musta read the sonogram wrong.
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Cause they, 'cause they thought it was a boy, but Chandler's a girl!
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_13_14"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The utterance expresses surprise at the revelation that Chandler is a girl.""
+    }
+  ]
+}","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_13_14"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The utterance expresses surprise at the revelation that Chandler is a girl.""
+    }
+  ]
+}",surprise,0,0,surprise,ok,stop,DeepInfra,1,279,59,7.146e-05,2026-12-25T19:47:36.782278+00:00,
+dev_77_8,77,8,Ross,Its...its complicated okay?,sadness,tune,n2,,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,,,,[],,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Previous lines of the same dialogue (for context only; classify the utterance below):
+dev_77_5 | Phoebe: No, I know.
+dev_77_6 | Phoebe: I know, because youre not in that place.
+dev_77_7 | Phoebe: Which would be fine, except you totally are.
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Its...its complicated okay?
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_77_8"",
+      ""predicted_emotion"": ""sadness"",
+      ""reasoning"": ""The utterance expresses hesitation and emotional complexity, suggesting underlying sadness.""
+    }
+  ]
+}","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_77_8"",
+      ""predicted_emotion"": ""sadness"",
+      ""reasoning"": ""The utterance expresses hesitation and emotional complexity, suggesting underlying sadness.""
+    }
+  ]
+}",sadness,0,0,sadness,ok,stop,DeepInfra,1,275,57,7.002e-05,2026-12-25T19:47:36.800508+00:00,
+dev_72_14,72,14,Joey,Here!,anger,tune,n2,,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,,,,[],,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Previous lines of the same dialogue (for context only; classify the utterance below):
+dev_72_11 | Phoebe: Yeah, well, y'know maybe you just need to try a little harder!
+dev_72_12 | Joey: Look, maybe I need to try a real teacher!
+dev_72_13 | Joey: Right here!
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Here!
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_72_13"",
+      ""predicted_emotion"": ""joy"",
+      ""reasoning"": ""The utterance 'Right here!' is likely expressing enthusiasm or confidence.""
+    }
+  ]
+}","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_72_13"",
+      ""predicted_emotion"": ""joy"",
+      ""reasoning"": ""The utterance 'Right here!' is likely expressing enthusiasm or confidence.""
+    }
+  ]
+}",joy,0,0,joy,ok,stop,DeepInfra,1,276,58,7.056e-05,2026-12-25T19:47:36.837882+00:00,
+dev_82_13,82,13,Estelle,"Joe! Im glad I found ya, I got an audition for ya!",joy,tune,n2,,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,,,,[],,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Previous lines of the same dialogue (for context only; classify the utterance below):
+dev_82_10 | Joey: Theres a limit to how many sandwiches I can eat off the floor.
+dev_82_11 | Joey: Excuse me.
+dev_82_12 | Joey: Joey Tribbiani.
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Joe! Im glad I found ya, I got an audition for ya!
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_82_13"",
+      ""predicted_emotion"": ""joy"",
+      ""reasoning"": ""The utterance expresses excitement and happiness about finding someone and having an audition opportunity.""
+    }
+  ]
+}","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_82_13"",
+      ""predicted_emotion"": ""joy"",
+      ""reasoning"": ""The utterance expresses excitement and happiness about finding someone and having an audition opportunity.""
+    }
+  ]
+}",joy,0,0,joy,ok,stop,DeepInfra,1,280,60,4.8e-05,2026-12-25T19:47:36.844921+00:00,

@@ -1,0 +1,243 @@
+record_id,Dialogue_ID,Utterance_ID,Speaker,Utterance,gold_emotion,set,condition,model_key,model_name,provider_requested,max_tokens,temperature,gate_model,agent_prompt,raw_response,predicted_emotion,parse_status,finish_reason,provider,first_response,first_label,reasked,reask_fixed,n_calls,prompt_tokens,completion_tokens,cost_usd,timestamp_utc
+dev_8_9,8,9,Joey,And I am only naked in one scene.,neutral,sample,single_ctx,llama33_70b,meta-llama/llama-3.3-70b-instruct,DeepInfra,200,0.0,,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, neutral, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- If the utterance does not clearly express a specific emotion, or if you are uncertain between multiple emotions, classify it as ""neutral""
+- Only assign a non-neutral label when there is clear evidence in the utterance
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Previous lines of the same dialogue (for context only; classify the utterance below):
+dev_8_6 | Joey: Youre right. Maybe I shouldnt even go on the call back.
+dev_8_7 | Monica: No! No you should! A lot of major actors do nude scenes! I mean, the chance to star in a movie? Come on!
+dev_8_8 | Joey: Well thats true.
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+And I am only naked in one scene.
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_8_9"",
+      ""predicted_emotion"": ""neutral"",
+      ""reasoning"": ""The utterance states a fact without expressing a clear emotion.""
+    }
+  ]
+}",neutral,ok,stop,DeepInfra,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_8_9"",
+      ""predicted_emotion"": ""neutral"",
+      ""reasoning"": ""The utterance states a fact without expressing a clear emotion.""
+    }
+  ]
+}",neutral,0,0,1,307,54,4.798e-05,2026-12-25T22:06:52.671890+00:00
+dev_112_1,112,1,Phoebe,Good-bye Phoebe and Ursula. Ill miss you. P.S. Your Mom lives in Montauk. You just wrote this!,sadness,sample,single_ctx,llama33_70b,meta-llama/llama-3.3-70b-instruct,DeepInfra,200,0.0,,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, neutral, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- If the utterance does not clearly express a specific emotion, or if you are uncertain between multiple emotions, classify it as ""neutral""
+- Only assign a non-neutral label when there is clear evidence in the utterance
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Previous lines of the same dialogue (for context only; classify the utterance below):
+dev_112_0 | Phoebe: I, umm, shut up!
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Good-bye Phoebe and Ursula. Ill miss you. P.S. Your Mom lives in Montauk. You just wrote this!
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_112_1"",
+      ""predicted_emotion"": ""anger"",
+      ""reasoning"": ""The utterance contains a confrontational and provocative statement about someone's mom.""
+    }
+  ]
+}",anger,ok,stop,DeepInfra,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_112_1"",
+      ""predicted_emotion"": ""anger"",
+      ""reasoning"": ""The utterance contains a confrontational and provocative statement about someone's mom.""
+    }
+  ]
+}",anger,0,0,1,274,57,4.564e-05,2026-12-25T22:06:52.762868+00:00
+dev_91_4,91,4,Joey,What is the big deal?,anger,sample,single_ctx,llama33_70b,meta-llama/llama-3.3-70b-instruct,DeepInfra,200,0.0,,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, neutral, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- If the utterance does not clearly express a specific emotion, or if you are uncertain between multiple emotions, classify it as ""neutral""
+- Only assign a non-neutral label when there is clear evidence in the utterance
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Previous lines of the same dialogue (for context only; classify the utterance below):
+dev_91_1 | Ross: It's breast milk.
+dev_91_2 | Phoebe: So?
+dev_91_3 | Rachel: Phoebe, that is juice, squeezed from a person.
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+What is the big deal?
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_91_4"",
+      ""predicted_emotion"": ""neutral"",
+      ""reasoning"": ""The utterance is a question that expresses confusion, but does not clearly convey a specific emotion.""
+    }
+  ]
+}",neutral,ok,stop,DeepInfra,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_91_4"",
+      ""predicted_emotion"": ""neutral"",
+      ""reasoning"": ""The utterance is a question that expresses confusion, but does not clearly convey a specific emotion.""
+    }
+  ]
+}",neutral,0,0,1,278,61,4.732e-05,2026-12-25T22:06:52.829273+00:00
+dev_74_8,74,8,Rachel,What?,surprise,sample,single_ctx,llama33_70b,meta-llama/llama-3.3-70b-instruct,DeepInfra,200,0.0,,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, neutral, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- If the utterance does not clearly express a specific emotion, or if you are uncertain between multiple emotions, classify it as ""neutral""
+- Only assign a non-neutral label when there is clear evidence in the utterance
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Previous lines of the same dialogue (for context only; classify the utterance below):
+dev_74_5 | Ross: Yeah, and to save you from any embarrassment umm, I think maybe I should talk first.
+dev_74_6 | Rachel: Okay.
+dev_74_7 | Ross: Okay.  Uh, Ross and Rachel. Rachel and Ross. Thats been one heck of a see-saw hasnt it?
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+What?
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_74_8"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The utterance 'What?' is a common expression of surprise or inquiry.""
+    }
+  ]
+}",surprise,ok,stop,DeepInfra,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_74_8"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The utterance 'What?' is a common expression of surprise or inquiry.""
+    }
+  ]
+}",surprise,0,0,1,301,58,4.866e-05,2026-12-25T22:06:54.467251+00:00
+dev_104_2,104,2,Monica,"Wait, wait, wait!",joy,sample,single_ctx,llama33_70b,meta-llama/llama-3.3-70b-instruct,DeepInfra,200,0.0,,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, neutral, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- If the utterance does not clearly express a specific emotion, or if you are uncertain between multiple emotions, classify it as ""neutral""
+- Only assign a non-neutral label when there is clear evidence in the utterance
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Previous lines of the same dialogue (for context only; classify the utterance below):
+dev_104_0 | Chandler: Oh-oh, I'm a duck! I go, ""Quack, quack!"" Im happy all the time!
+dev_104_1 | Chandler: Nice try.
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Wait, wait, wait!
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_104_2"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The utterance 'Wait, wait, wait!' expresses a sense of sudden interruption or alarm.""
+    }
+  ]
+}",surprise,ok,stop,DeepInfra,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_104_2"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The utterance 'Wait, wait, wait!' expresses a sense of sudden interruption or alarm.""
+    }
+  ]
+}",surprise,0,0,1,276,62,4.744e-05,2026-12-25T22:06:54.614249+00:00

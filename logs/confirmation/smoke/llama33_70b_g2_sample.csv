@@ -1,0 +1,41 @@
+record_id,Dialogue_ID,Utterance_ID,Speaker,Utterance,gold_emotion,set,condition,model_key,model_name,provider_requested,max_tokens,temperature,gate_model,agent_prompt,raw_response,predicted_emotion,parse_status,finish_reason,provider,first_response,first_label,reasked,reask_fixed,n_calls,prompt_tokens,completion_tokens,cost_usd,timestamp_utc
+dev_104_2,104,2,Monica,"Wait, wait, wait!",joy,sample,g2,llama33_70b,meta-llama/llama-3.3-70b-instruct,DeepInfra,200,0.0,,"Decide whether this line of dialogue expresses an emotion.
+
+Answer ""emotional"" if the speaker shows anger, disgust, fear, joy, sadness or surprise in this line.
+Answer ""neutral"" if the speaker shows none of these, for example when just stating, asking or replying.
+
+Utterance: ""Wait, wait, wait!""
+
+Return JSON only: {""label"": ""neutral""} or {""label"": ""emotional""}","{""label"": ""emotional""}",emotional,ok,stop,DeepInfra,"{""label"": ""emotional""}",emotional,0,0,1,117,8,1.426e-05,2026-12-25T22:06:40.344457+00:00
+dev_74_8,74,8,Rachel,What?,surprise,sample,g2,llama33_70b,meta-llama/llama-3.3-70b-instruct,DeepInfra,200,0.0,,"Decide whether this line of dialogue expresses an emotion.
+
+Answer ""emotional"" if the speaker shows anger, disgust, fear, joy, sadness or surprise in this line.
+Answer ""neutral"" if the speaker shows none of these, for example when just stating, asking or replying.
+
+Utterance: ""What?""
+
+Return JSON only: {""label"": ""neutral""} or {""label"": ""emotional""}","{""label"": ""neutral""}",neutral,ok,stop,DeepInfra,"{""label"": ""neutral""}",neutral,0,0,1,113,7,1.354e-05,2026-12-25T22:06:40.348224+00:00
+dev_91_4,91,4,Joey,What is the big deal?,anger,sample,g2,llama33_70b,meta-llama/llama-3.3-70b-instruct,DeepInfra,200,0.0,,"Decide whether this line of dialogue expresses an emotion.
+
+Answer ""emotional"" if the speaker shows anger, disgust, fear, joy, sadness or surprise in this line.
+Answer ""neutral"" if the speaker shows none of these, for example when just stating, asking or replying.
+
+Utterance: ""What is the big deal?""
+
+Return JSON only: {""label"": ""neutral""} or {""label"": ""emotional""}","{""label"": ""neutral""}",neutral,ok,stop,DeepInfra,"{""label"": ""neutral""}",neutral,0,0,1,117,7,1.394e-05,2026-12-25T22:06:40.361709+00:00
+dev_8_9,8,9,Joey,And I am only naked in one scene.,neutral,sample,g2,llama33_70b,meta-llama/llama-3.3-70b-instruct,DeepInfra,200,0.0,,"Decide whether this line of dialogue expresses an emotion.
+
+Answer ""emotional"" if the speaker shows anger, disgust, fear, joy, sadness or surprise in this line.
+Answer ""neutral"" if the speaker shows none of these, for example when just stating, asking or replying.
+
+Utterance: ""And I am only naked in one scene.""
+
+Return JSON only: {""label"": ""neutral""} or {""label"": ""emotional""}","{""label"": ""neutral""}",neutral,ok,stop,DeepInfra,"{""label"": ""neutral""}",neutral,0,0,1,120,7,1.424e-05,2026-12-25T22:06:40.390589+00:00
+dev_112_1,112,1,Phoebe,Good-bye Phoebe and Ursula. Ill miss you. P.S. Your Mom lives in Montauk. You just wrote this!,sadness,sample,g2,llama33_70b,meta-llama/llama-3.3-70b-instruct,DeepInfra,200,0.0,,"Decide whether this line of dialogue expresses an emotion.
+
+Answer ""emotional"" if the speaker shows anger, disgust, fear, joy, sadness or surprise in this line.
+Answer ""neutral"" if the speaker shows none of these, for example when just stating, asking or replying.
+
+Utterance: ""Good-bye Phoebe and Ursula. Ill miss you. P.S. Your Mom lives in Montauk. You just wrote this!""
+
+Return JSON only: {""label"": ""neutral""} or {""label"": ""emotional""}","{""label"": ""emotional""}",emotional,ok,stop,DeepInfra,"{""label"": ""emotional""}",emotional,0,0,1,141,8,1.666e-05,2026-12-25T22:06:40.709453+00:00

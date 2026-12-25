@@ -1,0 +1,216 @@
+record_id,Dialogue_ID,Utterance_ID,Speaker,Utterance,gold_emotion,set,condition,gate,model_key,model_name,provider_requested,max_tokens,temperature,call1_order,select_raw,select_status,cards_shown,reused_s2n,raw_response,predicted_emotion,parse_status,finish_reason,provider,first_response,first_label,reasked,reask_fixed,agent_prompt,n_calls,prompt_tokens,completion_tokens,cost_usd,timestamp_utc
+dev_74_8,74,8,Rachel,What?,surprise,sample,s0,,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,,,,,0,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The utterance 'What?' typically indicates surprise or confusion.""
+    }
+  ]
+}",surprise,ok,stop,DeepInfra,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The utterance 'What?' typically indicates surprise or confusion.""
+    }
+  ]
+}",surprise,0,0,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Classify the emotion for each of the following utterances.
+
+Utterances:
+What?
+
+Return JSON only.
+Assistant: ",1,196,51,5.364e-05,2026-12-25T19:28:03.115128+00:00
+dev_104_2,104,2,Monica,"Wait, wait, wait!",joy,sample,s0,,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,,,,,0,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The repetition of 'wait' suggests a sudden realization or interruption, indicating surprise.""
+    }
+  ]
+}",surprise,ok,stop,DeepInfra,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The repetition of 'wait' suggests a sudden realization or interruption, indicating surprise.""
+    }
+  ]
+}",surprise,0,0,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Classify the emotion for each of the following utterances.
+
+Utterances:
+Wait, wait, wait!
+
+Return JSON only.
+Assistant: ",1,200,55,5.58e-05,2026-12-25T19:28:03.167501+00:00
+dev_91_4,91,4,Joey,What is the big deal?,anger,sample,s0,,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,,,,,0,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The utterance expresses confusion or disbelief, aligning with surprise.""
+    }
+  ]
+}",surprise,ok,stop,DeepInfra,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""surprise"",
+      ""reasoning"": ""The utterance expresses confusion or disbelief, aligning with surprise.""
+    }
+  ]
+}",surprise,0,0,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Classify the emotion for each of the following utterances.
+
+Utterances:
+What is the big deal?
+
+Return JSON only.
+Assistant: ",1,200,52,5.472e-05,2026-12-25T19:28:03.179413+00:00
+dev_112_1,112,1,Phoebe,Good-bye Phoebe and Ursula. Ill miss you. P.S. Your Mom lives in Montauk. You just wrote this!,sadness,sample,s0,,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,,,,,0,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""sadness"",
+      ""reasoning"": ""The utterance expresses a sense of loss and longing through 'Ill miss you.'""
+    }
+  ]
+}",sadness,ok,stop,DeepInfra,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""sadness"",
+      ""reasoning"": ""The utterance expresses a sense of loss and longing through 'Ill miss you.'""
+    }
+  ]
+}",sadness,0,0,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Classify the emotion for each of the following utterances.
+
+Utterances:
+Good-bye Phoebe and Ursula. Ill miss you. P.S. Your Mom lives in Montauk. You just wrote this!
+
+Return JSON only.
+Assistant: ",1,224,56,6.048e-05,2026-12-25T19:28:03.413342+00:00
+dev_8_9,8,9,Joey,And I am only naked in one scene.,neutral,sample,s0,,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,,,,,0,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""sadness"",
+      ""reasoning"": ""The statement implies vulnerability or embarrassment, which can be associated with sadness.""
+    }
+  ]
+}",sadness,ok,stop,DeepInfra,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""sadness"",
+      ""reasoning"": ""The statement implies vulnerability or embarrassment, which can be associated with sadness.""
+    }
+  ]
+}",sadness,0,0,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- An earlier step has already judged this utterance to be emotional. Do not answer neutral; choose the emotion from the list that fits best
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Classify the emotion for each of the following utterances.
+
+Utterances:
+And I am only naked in one scene.
+
+Return JSON only.
+Assistant: ",1,203,53,5.562e-05,2026-12-25T19:28:03.824169+00:00

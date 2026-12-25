@@ -1,0 +1,473 @@
+record_id,Dialogue_ID,Utterance_ID,Speaker,Utterance,gold_emotion,set,condition,gate,model_key,model_name,provider_requested,max_tokens,temperature,call1_order,select_raw,select_status,cards_shown,reused_s2n,agent_prompt,raw_response,predicted_emotion,parse_status,finish_reason,provider,first_response,first_label,reasked,reask_fixed,n_calls,prompt_tokens,completion_tokens,cost_usd,timestamp_utc
+dev_8_9,8,9,Joey,And I am only naked in one scene.,neutral,sample,s2n,,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,1200,0.0,,,,[],0,"Analyze the literal vs. intended emotion of this utterance.
+
+SPEAKER: Joey
+UTTERANCE: ""And I am only naked in one scene.""
+CONVERSATION CONTEXT (last 3 turns):
+dev_8_6 | Joey: Youre right. Maybe I shouldnt even go on the call back.
+dev_8_7 | Monica: No! No you should! A lot of major actors do nude scenes! I mean, the chance to star in a movie? Come on!
+dev_8_8 | Joey: Well thats true.
+
+ANALYSIS STEPS:
+1. What emotion does a LITERAL reading of the text suggest?
+2. Are there pragmatic markers suggesting the literal reading is WRONG?
+   Check for: irony indicators, understatement, rhetorical questions,    exaggerated politeness, clipped responses, topic deflection.
+3. If a gap exists — what is the MOST LIKELY underlying emotion?
+   Rule out each alternative:
+   - Could this be Sadness masked as Anger?
+   - Could this be Fear masked as Surprise?
+   - Could this be Disgust masked as neutral dismissal?
+4. How confident are you that the surface emotion is NOT the true emotion?
+
+CRITICAL — DISGUST:
+Disgust is expressed as flat dismissal, contemptuous neutrality, or dry
+rejection. Patterns: ""Whatever."", ""I don't care."", ""Ugh."", ""That's gross."",
+cold single-word answers to something the speaker finds objectionable.
+These patterns must be present IN the utterance text itself.
+Context showing the situation is objectionable is NOT enough on its own.
+If ANY of these linguistic patterns are present in the utterance, set disgust_check=""likely"".
+Do NOT default to neutral for utterances with contemptuous or dismissive tone.
+When disgust_check is ""likely"", set meld_label=""disgust"" unless there
+is clear counter-evidence that the tone is genuinely neutral.
+
+CRITICAL — SURPRISE:
+A short utterance that is a direct reaction to unexpected news or a
+contradiction (""Oh!"", ""Really?"", ""Wait, that can't be right"") is
+SURPRISE at the pragmatic level even if the literal text seems flat.
+Check: does the conversational context contain unexpected information
+that this utterance is reacting to? If yes → surface_is_true=false,
+meld_label=""surprise"".
+
+CRITICAL — FEAR:
+Fear is expressed as hedged, avoidant, or filler-heavy language under
+perceived threat or confrontation. The UTTERANCE TEXT must contain explicit
+fear markers: ""I just..."", ""Maybe..."", ""I don't know..."", trailing-off
+sentences, over-apologetic framing, excessive qualification, or evasive
+non-answers.
+A brief, neutral-sounding reply to a tense situation is NOT fear — it may
+be anger, sarcasm, or genuine neutrality. Require the hedging language to
+be visible in the utterance text itself before setting meld_label=""fear"".
+If explicit hedging markers ARE present AND the context contains a confrontation:
+→ surface_is_true=false, fear_sadness_check=""likely"", meld_label=""fear"".
+
+LABEL CONSTRAINT:
+An earlier step has already judged this line to be emotional. meld_label must be one of: anger, disgust, fear, joy, sadness, surprise. Do not answer neutral.
+
+Return JSON only:
+{
+  ""agent"": ""empathy_reasoner"",
+  ""speaker"": ""Joey"",
+  ""literal_emotion"": ""<emotion>"",
+  ""pragmatic_gap_detected"": true or false,
+  ""gap_type"": ""<sarcasm|understatement|deflection|contempt|rhetorical|none>"",
+  ""underlying_emotion"": ""<emotion or null>"",
+  ""disgust_check"": ""<ruled_out|possible|likely>"",
+  ""fear_sadness_check"": ""<ruled_out|possible|likely>"",
+  ""surface_is_true"": true or false,
+  ""meld_label"": ""<anger|disgust|fear|joy|sadness|surprise>"",
+  ""confidence"": 0.0,
+  ""reasoning"": ""<one sentence>""
+}","{
+  ""agent"": ""empathy_reasoner"",
+  ""speaker"": ""Joey"",
+  ""literal_emotion"": ""neutral"",
+  ""pragmatic_gap_detected"": true,
+  ""gap_type"": ""understatement"",
+  ""underlying_emotion"": ""reluctance"",
+  ""disgust_check"": ""ruled_out"",
+  ""fear_sadness_check"": ""possible"",
+  ""surface_is_true"": false,
+  ""meld_label"": ""sadness"",
+  ""confidence"": 0.7,
+  ""reasoning"": ""Joey's understated comment masks his discomfort or reluctance about the nude scene, likely reflecting sadness or anxiety about the situation.""
+}",sadness,ok,stop,DeepInfra,"{
+  ""agent"": ""empathy_reasoner"",
+  ""speaker"": ""Joey"",
+  ""literal_emotion"": ""neutral"",
+  ""pragmatic_gap_detected"": true,
+  ""gap_type"": ""understatement"",
+  ""underlying_emotion"": ""reluctance"",
+  ""disgust_check"": ""ruled_out"",
+  ""fear_sadness_check"": ""possible"",
+  ""surface_is_true"": false,
+  ""meld_label"": ""sadness"",
+  ""confidence"": 0.7,
+  ""reasoning"": ""Joey's understated comment masks his discomfort or reluctance about the nude scene, likely reflecting sadness or anxiety about the situation.""
+}",sadness,0,0,1,944,143,0.0002214,2026-12-25T19:28:09.691422+00:00
+dev_112_1,112,1,Phoebe,Good-bye Phoebe and Ursula. Ill miss you. P.S. Your Mom lives in Montauk. You just wrote this!,sadness,sample,s2n,,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,1200,0.0,,,,[],0,"Analyze the literal vs. intended emotion of this utterance.
+
+SPEAKER: Phoebe
+UTTERANCE: ""Good-bye Phoebe and Ursula. Ill miss you. P.S. Your Mom lives in Montauk. You just wrote this!""
+CONVERSATION CONTEXT (last 3 turns):
+dev_112_0 | Phoebe: I, umm, shut up!
+
+ANALYSIS STEPS:
+1. What emotion does a LITERAL reading of the text suggest?
+2. Are there pragmatic markers suggesting the literal reading is WRONG?
+   Check for: irony indicators, understatement, rhetorical questions,    exaggerated politeness, clipped responses, topic deflection.
+3. If a gap exists — what is the MOST LIKELY underlying emotion?
+   Rule out each alternative:
+   - Could this be Sadness masked as Anger?
+   - Could this be Fear masked as Surprise?
+   - Could this be Disgust masked as neutral dismissal?
+4. How confident are you that the surface emotion is NOT the true emotion?
+
+CRITICAL — DISGUST:
+Disgust is expressed as flat dismissal, contemptuous neutrality, or dry
+rejection. Patterns: ""Whatever."", ""I don't care."", ""Ugh."", ""That's gross."",
+cold single-word answers to something the speaker finds objectionable.
+These patterns must be present IN the utterance text itself.
+Context showing the situation is objectionable is NOT enough on its own.
+If ANY of these linguistic patterns are present in the utterance, set disgust_check=""likely"".
+Do NOT default to neutral for utterances with contemptuous or dismissive tone.
+When disgust_check is ""likely"", set meld_label=""disgust"" unless there
+is clear counter-evidence that the tone is genuinely neutral.
+
+CRITICAL — SURPRISE:
+A short utterance that is a direct reaction to unexpected news or a
+contradiction (""Oh!"", ""Really?"", ""Wait, that can't be right"") is
+SURPRISE at the pragmatic level even if the literal text seems flat.
+Check: does the conversational context contain unexpected information
+that this utterance is reacting to? If yes → surface_is_true=false,
+meld_label=""surprise"".
+
+CRITICAL — FEAR:
+Fear is expressed as hedged, avoidant, or filler-heavy language under
+perceived threat or confrontation. The UTTERANCE TEXT must contain explicit
+fear markers: ""I just..."", ""Maybe..."", ""I don't know..."", trailing-off
+sentences, over-apologetic framing, excessive qualification, or evasive
+non-answers.
+A brief, neutral-sounding reply to a tense situation is NOT fear — it may
+be anger, sarcasm, or genuine neutrality. Require the hedging language to
+be visible in the utterance text itself before setting meld_label=""fear"".
+If explicit hedging markers ARE present AND the context contains a confrontation:
+→ surface_is_true=false, fear_sadness_check=""likely"", meld_label=""fear"".
+
+LABEL CONSTRAINT:
+An earlier step has already judged this line to be emotional. meld_label must be one of: anger, disgust, fear, joy, sadness, surprise. Do not answer neutral.
+
+Return JSON only:
+{
+  ""agent"": ""empathy_reasoner"",
+  ""speaker"": ""Phoebe"",
+  ""literal_emotion"": ""<emotion>"",
+  ""pragmatic_gap_detected"": true or false,
+  ""gap_type"": ""<sarcasm|understatement|deflection|contempt|rhetorical|none>"",
+  ""underlying_emotion"": ""<emotion or null>"",
+  ""disgust_check"": ""<ruled_out|possible|likely>"",
+  ""fear_sadness_check"": ""<ruled_out|possible|likely>"",
+  ""surface_is_true"": true or false,
+  ""meld_label"": ""<anger|disgust|fear|joy|sadness|surprise>"",
+  ""confidence"": 0.0,
+  ""reasoning"": ""<one sentence>""
+}","{
+  ""agent"": ""empathy_reasoner"",
+  ""speaker"": ""Phoebe"",
+  ""literal_emotion"": ""sadness"",
+  ""pragmatic_gap_detected"": true,
+  ""gap_type"": ""sarcasm"",
+  ""underlying_emotion"": ""anger"",
+  ""disgust_check"": ""ruled_out"",
+  ""fear_sadness_check"": ""possible"",
+  ""surface_is_true"": false,
+  ""meld_label"": ""anger"",
+  ""confidence"": 0.8,
+  ""reasoning"": ""The literal emotion of sadness is contradicted by the sarcastic P.S., indicating anger at being mocked or belittled.""
+}",anger,ok,stop,DeepInfra,"{
+  ""agent"": ""empathy_reasoner"",
+  ""speaker"": ""Phoebe"",
+  ""literal_emotion"": ""sadness"",
+  ""pragmatic_gap_detected"": true,
+  ""gap_type"": ""sarcasm"",
+  ""underlying_emotion"": ""anger"",
+  ""disgust_check"": ""ruled_out"",
+  ""fear_sadness_check"": ""possible"",
+  ""surface_is_true"": false,
+  ""meld_label"": ""anger"",
+  ""confidence"": 0.8,
+  ""reasoning"": ""The literal emotion of sadness is contradicted by the sarcastic P.S., indicating anger at being mocked or belittled.""
+}",anger,0,0,1,916,143,0.00021636,2026-12-25T19:28:09.710249+00:00
+dev_74_8,74,8,Rachel,What?,surprise,sample,s2n,,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,1200,0.0,,,,[],0,"Analyze the literal vs. intended emotion of this utterance.
+
+SPEAKER: Rachel
+UTTERANCE: ""What?""
+CONVERSATION CONTEXT (last 3 turns):
+dev_74_5 | Ross: Yeah, and to save you from any embarrassment umm, I think maybe I should talk first.
+dev_74_6 | Rachel: Okay.
+dev_74_7 | Ross: Okay.  Uh, Ross and Rachel. Rachel and Ross. Thats been one heck of a see-saw hasnt it?
+
+ANALYSIS STEPS:
+1. What emotion does a LITERAL reading of the text suggest?
+2. Are there pragmatic markers suggesting the literal reading is WRONG?
+   Check for: irony indicators, understatement, rhetorical questions,    exaggerated politeness, clipped responses, topic deflection.
+3. If a gap exists — what is the MOST LIKELY underlying emotion?
+   Rule out each alternative:
+   - Could this be Sadness masked as Anger?
+   - Could this be Fear masked as Surprise?
+   - Could this be Disgust masked as neutral dismissal?
+4. How confident are you that the surface emotion is NOT the true emotion?
+
+CRITICAL — DISGUST:
+Disgust is expressed as flat dismissal, contemptuous neutrality, or dry
+rejection. Patterns: ""Whatever."", ""I don't care."", ""Ugh."", ""That's gross."",
+cold single-word answers to something the speaker finds objectionable.
+These patterns must be present IN the utterance text itself.
+Context showing the situation is objectionable is NOT enough on its own.
+If ANY of these linguistic patterns are present in the utterance, set disgust_check=""likely"".
+Do NOT default to neutral for utterances with contemptuous or dismissive tone.
+When disgust_check is ""likely"", set meld_label=""disgust"" unless there
+is clear counter-evidence that the tone is genuinely neutral.
+
+CRITICAL — SURPRISE:
+A short utterance that is a direct reaction to unexpected news or a
+contradiction (""Oh!"", ""Really?"", ""Wait, that can't be right"") is
+SURPRISE at the pragmatic level even if the literal text seems flat.
+Check: does the conversational context contain unexpected information
+that this utterance is reacting to? If yes → surface_is_true=false,
+meld_label=""surprise"".
+
+CRITICAL — FEAR:
+Fear is expressed as hedged, avoidant, or filler-heavy language under
+perceived threat or confrontation. The UTTERANCE TEXT must contain explicit
+fear markers: ""I just..."", ""Maybe..."", ""I don't know..."", trailing-off
+sentences, over-apologetic framing, excessive qualification, or evasive
+non-answers.
+A brief, neutral-sounding reply to a tense situation is NOT fear — it may
+be anger, sarcasm, or genuine neutrality. Require the hedging language to
+be visible in the utterance text itself before setting meld_label=""fear"".
+If explicit hedging markers ARE present AND the context contains a confrontation:
+→ surface_is_true=false, fear_sadness_check=""likely"", meld_label=""fear"".
+
+LABEL CONSTRAINT:
+An earlier step has already judged this line to be emotional. meld_label must be one of: anger, disgust, fear, joy, sadness, surprise. Do not answer neutral.
+
+Return JSON only:
+{
+  ""agent"": ""empathy_reasoner"",
+  ""speaker"": ""Rachel"",
+  ""literal_emotion"": ""<emotion>"",
+  ""pragmatic_gap_detected"": true or false,
+  ""gap_type"": ""<sarcasm|understatement|deflection|contempt|rhetorical|none>"",
+  ""underlying_emotion"": ""<emotion or null>"",
+  ""disgust_check"": ""<ruled_out|possible|likely>"",
+  ""fear_sadness_check"": ""<ruled_out|possible|likely>"",
+  ""surface_is_true"": true or false,
+  ""meld_label"": ""<anger|disgust|fear|joy|sadness|surprise>"",
+  ""confidence"": 0.0,
+  ""reasoning"": ""<one sentence>""
+}","{
+  ""agent"": ""empathy_reasoner"",
+  ""speaker"": ""Rachel"",
+  ""literal_emotion"": ""neutral"",
+  ""pragmatic_gap_detected"": true,
+  ""gap_type"": ""surprise"",
+  ""underlying_emotion"": ""surprise"",
+  ""disgust_check"": ""ruled_out"",
+  ""fear_sadness_check"": ""ruled_out"",
+  ""surface_is_true"": false,
+  ""meld_label"": ""surprise"",
+  ""confidence"": 0.85,
+  ""reasoning"": ""Rachel's 'What?' is a short, direct response to Ross's unexpected reflection on their relationship, indicating surprise at the content rather than a neutral reaction.""
+}",surprise,ok,stop,DeepInfra,"{
+  ""agent"": ""empathy_reasoner"",
+  ""speaker"": ""Rachel"",
+  ""literal_emotion"": ""neutral"",
+  ""pragmatic_gap_detected"": true,
+  ""gap_type"": ""surprise"",
+  ""underlying_emotion"": ""surprise"",
+  ""disgust_check"": ""ruled_out"",
+  ""fear_sadness_check"": ""ruled_out"",
+  ""surface_is_true"": false,
+  ""meld_label"": ""surprise"",
+  ""confidence"": 0.85,
+  ""reasoning"": ""Rachel's 'What?' is a short, direct response to Ross's unexpected reflection on their relationship, indicating surprise at the content rather than a neutral reaction.""
+}",surprise,0,0,1,940,150,0.0002232,2026-12-25T19:28:09.798827+00:00
+dev_104_2,104,2,Monica,"Wait, wait, wait!",joy,sample,s2n,,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,1200,0.0,,,,[],0,"Analyze the literal vs. intended emotion of this utterance.
+
+SPEAKER: Monica
+UTTERANCE: ""Wait, wait, wait!""
+CONVERSATION CONTEXT (last 3 turns):
+dev_104_0 | Chandler: Oh-oh, I'm a duck! I go, ""Quack, quack!"" Im happy all the time!
+dev_104_1 | Chandler: Nice try.
+
+ANALYSIS STEPS:
+1. What emotion does a LITERAL reading of the text suggest?
+2. Are there pragmatic markers suggesting the literal reading is WRONG?
+   Check for: irony indicators, understatement, rhetorical questions,    exaggerated politeness, clipped responses, topic deflection.
+3. If a gap exists — what is the MOST LIKELY underlying emotion?
+   Rule out each alternative:
+   - Could this be Sadness masked as Anger?
+   - Could this be Fear masked as Surprise?
+   - Could this be Disgust masked as neutral dismissal?
+4. How confident are you that the surface emotion is NOT the true emotion?
+
+CRITICAL — DISGUST:
+Disgust is expressed as flat dismissal, contemptuous neutrality, or dry
+rejection. Patterns: ""Whatever."", ""I don't care."", ""Ugh."", ""That's gross."",
+cold single-word answers to something the speaker finds objectionable.
+These patterns must be present IN the utterance text itself.
+Context showing the situation is objectionable is NOT enough on its own.
+If ANY of these linguistic patterns are present in the utterance, set disgust_check=""likely"".
+Do NOT default to neutral for utterances with contemptuous or dismissive tone.
+When disgust_check is ""likely"", set meld_label=""disgust"" unless there
+is clear counter-evidence that the tone is genuinely neutral.
+
+CRITICAL — SURPRISE:
+A short utterance that is a direct reaction to unexpected news or a
+contradiction (""Oh!"", ""Really?"", ""Wait, that can't be right"") is
+SURPRISE at the pragmatic level even if the literal text seems flat.
+Check: does the conversational context contain unexpected information
+that this utterance is reacting to? If yes → surface_is_true=false,
+meld_label=""surprise"".
+
+CRITICAL — FEAR:
+Fear is expressed as hedged, avoidant, or filler-heavy language under
+perceived threat or confrontation. The UTTERANCE TEXT must contain explicit
+fear markers: ""I just..."", ""Maybe..."", ""I don't know..."", trailing-off
+sentences, over-apologetic framing, excessive qualification, or evasive
+non-answers.
+A brief, neutral-sounding reply to a tense situation is NOT fear — it may
+be anger, sarcasm, or genuine neutrality. Require the hedging language to
+be visible in the utterance text itself before setting meld_label=""fear"".
+If explicit hedging markers ARE present AND the context contains a confrontation:
+→ surface_is_true=false, fear_sadness_check=""likely"", meld_label=""fear"".
+
+LABEL CONSTRAINT:
+An earlier step has already judged this line to be emotional. meld_label must be one of: anger, disgust, fear, joy, sadness, surprise. Do not answer neutral.
+
+Return JSON only:
+{
+  ""agent"": ""empathy_reasoner"",
+  ""speaker"": ""Monica"",
+  ""literal_emotion"": ""<emotion>"",
+  ""pragmatic_gap_detected"": true or false,
+  ""gap_type"": ""<sarcasm|understatement|deflection|contempt|rhetorical|none>"",
+  ""underlying_emotion"": ""<emotion or null>"",
+  ""disgust_check"": ""<ruled_out|possible|likely>"",
+  ""fear_sadness_check"": ""<ruled_out|possible|likely>"",
+  ""surface_is_true"": true or false,
+  ""meld_label"": ""<anger|disgust|fear|joy|sadness|surprise>"",
+  ""confidence"": 0.0,
+  ""reasoning"": ""<one sentence>""
+}","{
+  ""agent"": ""empathy_reasoner"",
+  ""speaker"": ""Monica"",
+  ""literal_emotion"": ""surprise"",
+  ""pragmatic_gap_detected"": true,
+  ""gap_type"": ""none"",
+  ""underlying_emotion"": ""anger"",
+  ""disgust_check"": ""ruled_out"",
+  ""fear_sadness_check"": ""ruled_out"",
+  ""surface_is_true"": false,
+  ""meld_label"": ""anger"",
+  ""confidence"": 0.7,
+  ""reasoning"": ""The utterance 'Wait, wait, wait!' is likely expressing frustration or anger rather than genuine surprise, given the context of Chandler's playful but possibly annoying behavior.""
+}",anger,ok,stop,DeepInfra,"{
+  ""agent"": ""empathy_reasoner"",
+  ""speaker"": ""Monica"",
+  ""literal_emotion"": ""surprise"",
+  ""pragmatic_gap_detected"": true,
+  ""gap_type"": ""none"",
+  ""underlying_emotion"": ""anger"",
+  ""disgust_check"": ""ruled_out"",
+  ""fear_sadness_check"": ""ruled_out"",
+  ""surface_is_true"": false,
+  ""meld_label"": ""anger"",
+  ""confidence"": 0.7,
+  ""reasoning"": ""The utterance 'Wait, wait, wait!' is likely expressing frustration or anger rather than genuine surprise, given the context of Chandler's playful but possibly annoying behavior.""
+}",anger,0,0,1,917,150,0.00021906,2026-12-25T19:28:09.817853+00:00
+dev_91_4,91,4,Joey,What is the big deal?,anger,sample,s2n,,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,1200,0.0,,,,[],0,"Analyze the literal vs. intended emotion of this utterance.
+
+SPEAKER: Joey
+UTTERANCE: ""What is the big deal?""
+CONVERSATION CONTEXT (last 3 turns):
+dev_91_1 | Ross: It's breast milk.
+dev_91_2 | Phoebe: So?
+dev_91_3 | Rachel: Phoebe, that is juice, squeezed from a person.
+
+ANALYSIS STEPS:
+1. What emotion does a LITERAL reading of the text suggest?
+2. Are there pragmatic markers suggesting the literal reading is WRONG?
+   Check for: irony indicators, understatement, rhetorical questions,    exaggerated politeness, clipped responses, topic deflection.
+3. If a gap exists — what is the MOST LIKELY underlying emotion?
+   Rule out each alternative:
+   - Could this be Sadness masked as Anger?
+   - Could this be Fear masked as Surprise?
+   - Could this be Disgust masked as neutral dismissal?
+4. How confident are you that the surface emotion is NOT the true emotion?
+
+CRITICAL — DISGUST:
+Disgust is expressed as flat dismissal, contemptuous neutrality, or dry
+rejection. Patterns: ""Whatever."", ""I don't care."", ""Ugh."", ""That's gross."",
+cold single-word answers to something the speaker finds objectionable.
+These patterns must be present IN the utterance text itself.
+Context showing the situation is objectionable is NOT enough on its own.
+If ANY of these linguistic patterns are present in the utterance, set disgust_check=""likely"".
+Do NOT default to neutral for utterances with contemptuous or dismissive tone.
+When disgust_check is ""likely"", set meld_label=""disgust"" unless there
+is clear counter-evidence that the tone is genuinely neutral.
+
+CRITICAL — SURPRISE:
+A short utterance that is a direct reaction to unexpected news or a
+contradiction (""Oh!"", ""Really?"", ""Wait, that can't be right"") is
+SURPRISE at the pragmatic level even if the literal text seems flat.
+Check: does the conversational context contain unexpected information
+that this utterance is reacting to? If yes → surface_is_true=false,
+meld_label=""surprise"".
+
+CRITICAL — FEAR:
+Fear is expressed as hedged, avoidant, or filler-heavy language under
+perceived threat or confrontation. The UTTERANCE TEXT must contain explicit
+fear markers: ""I just..."", ""Maybe..."", ""I don't know..."", trailing-off
+sentences, over-apologetic framing, excessive qualification, or evasive
+non-answers.
+A brief, neutral-sounding reply to a tense situation is NOT fear — it may
+be anger, sarcasm, or genuine neutrality. Require the hedging language to
+be visible in the utterance text itself before setting meld_label=""fear"".
+If explicit hedging markers ARE present AND the context contains a confrontation:
+→ surface_is_true=false, fear_sadness_check=""likely"", meld_label=""fear"".
+
+LABEL CONSTRAINT:
+An earlier step has already judged this line to be emotional. meld_label must be one of: anger, disgust, fear, joy, sadness, surprise. Do not answer neutral.
+
+Return JSON only:
+{
+  ""agent"": ""empathy_reasoner"",
+  ""speaker"": ""Joey"",
+  ""literal_emotion"": ""<emotion>"",
+  ""pragmatic_gap_detected"": true or false,
+  ""gap_type"": ""<sarcasm|understatement|deflection|contempt|rhetorical|none>"",
+  ""underlying_emotion"": ""<emotion or null>"",
+  ""disgust_check"": ""<ruled_out|possible|likely>"",
+  ""fear_sadness_check"": ""<ruled_out|possible|likely>"",
+  ""surface_is_true"": true or false,
+  ""meld_label"": ""<anger|disgust|fear|joy|sadness|surprise>"",
+  ""confidence"": 0.0,
+  ""reasoning"": ""<one sentence>""
+}","{
+  ""agent"": ""empathy_reasoner"",
+  ""speaker"": ""Joey"",
+  ""literal_emotion"": ""neutral"",
+  ""pragmatic_gap_detected"": true,
+  ""gap_type"": ""rhetorical"",
+  ""underlying_emotion"": ""disgust"",
+  ""disgust_check"": ""likely"",
+  ""fear_sadness_check"": ""ruled_out"",
+  ""surface_is_true"": false,
+  ""meld_label"": ""disgust"",
+  ""confidence"": 0.85,
+  ""reasoning"": ""The utterance 'What is the big deal?' is a rhetorical question masking contempt or disgust at the idea of breast milk being discussed.""
+}",disgust,ok,stop,DeepInfra,"{
+  ""agent"": ""empathy_reasoner"",
+  ""speaker"": ""Joey"",
+  ""literal_emotion"": ""neutral"",
+  ""pragmatic_gap_detected"": true,
+  ""gap_type"": ""rhetorical"",
+  ""underlying_emotion"": ""disgust"",
+  ""disgust_check"": ""likely"",
+  ""fear_sadness_check"": ""ruled_out"",
+  ""surface_is_true"": false,
+  ""meld_label"": ""disgust"",
+  ""confidence"": 0.85,
+  ""reasoning"": ""The utterance 'What is the big deal?' is a rhetorical question masking contempt or disgust at the idea of breast milk being discussed.""
+}",disgust,0,0,1,918,148,0.00021852,2026-12-25T19:28:10.031926+00:00

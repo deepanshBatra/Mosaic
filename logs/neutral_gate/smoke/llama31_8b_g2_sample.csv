@@ -1,0 +1,41 @@
+record_id,Dialogue_ID,Utterance_ID,Speaker,Utterance,gold_emotion,set,condition,gate,model_key,model_name,provider_requested,max_tokens,temperature,call1_order,select_raw,select_status,cards_shown,reused_s2n,raw_response,predicted_emotion,parse_status,finish_reason,provider,first_response,first_label,reasked,reask_fixed,agent_prompt,n_calls,prompt_tokens,completion_tokens,cost_usd,timestamp_utc
+dev_74_8,74,8,Rachel,What?,surprise,sample,g2,,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,,,,,0,"{""label"": ""neutral""}",neutral,ok,stop,Groq,"{""label"": ""neutral""}",neutral,0,0,"Decide whether this line of dialogue expresses an emotion.
+
+Answer ""emotional"" if the speaker shows anger, disgust, fear, joy, sadness or surprise in this line.
+Answer ""neutral"" if the speaker shows none of these, for example when just stating, asking or replying.
+
+Utterance: ""What?""
+
+Return JSON only: {""label"": ""neutral""} or {""label"": ""emotional""}",1,133,7,7.21e-06,2026-12-25T19:22:24.622760+00:00
+dev_8_9,8,9,Joey,And I am only naked in one scene.,neutral,sample,g2,,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,,,,,0,"{""label"": ""neutral""}",neutral,ok,stop,Groq,"{""label"": ""neutral""}",neutral,0,0,"Decide whether this line of dialogue expresses an emotion.
+
+Answer ""emotional"" if the speaker shows anger, disgust, fear, joy, sadness or surprise in this line.
+Answer ""neutral"" if the speaker shows none of these, for example when just stating, asking or replying.
+
+Utterance: ""And I am only naked in one scene.""
+
+Return JSON only: {""label"": ""neutral""} or {""label"": ""emotional""}",1,140,7,7.56e-06,2026-12-25T19:22:24.631281+00:00
+dev_112_1,112,1,Phoebe,Good-bye Phoebe and Ursula. Ill miss you. P.S. Your Mom lives in Montauk. You just wrote this!,sadness,sample,g2,,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,,,,,0,"{""label"": ""emotional""}",emotional,ok,stop,Groq,"{""label"": ""emotional""}",emotional,0,0,"Decide whether this line of dialogue expresses an emotion.
+
+Answer ""emotional"" if the speaker shows anger, disgust, fear, joy, sadness or surprise in this line.
+Answer ""neutral"" if the speaker shows none of these, for example when just stating, asking or replying.
+
+Utterance: ""Good-bye Phoebe and Ursula. Ill miss you. P.S. Your Mom lives in Montauk. You just wrote this!""
+
+Return JSON only: {""label"": ""neutral""} or {""label"": ""emotional""}",1,161,8,8.69e-06,2026-12-25T19:22:24.656006+00:00
+dev_104_2,104,2,Monica,"Wait, wait, wait!",joy,sample,g2,,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,,,,,0,"{""label"": ""neutral""}",neutral,ok,stop,Groq,"{""label"": ""neutral""}",neutral,0,0,"Decide whether this line of dialogue expresses an emotion.
+
+Answer ""emotional"" if the speaker shows anger, disgust, fear, joy, sadness or surprise in this line.
+Answer ""neutral"" if the speaker shows none of these, for example when just stating, asking or replying.
+
+Utterance: ""Wait, wait, wait!""
+
+Return JSON only: {""label"": ""neutral""} or {""label"": ""emotional""}",1,137,7,7.41e-06,2026-12-25T19:22:24.665179+00:00
+dev_91_4,91,4,Joey,What is the big deal?,anger,sample,g2,,llama31_8b,meta-llama/llama-3.1-8b-instruct,Groq,200,0.0,,,,,0,"{""label"": ""neutral""}",neutral,ok,stop,Groq,"{""label"": ""neutral""}",neutral,0,0,"Decide whether this line of dialogue expresses an emotion.
+
+Answer ""emotional"" if the speaker shows anger, disgust, fear, joy, sadness or surprise in this line.
+Answer ""neutral"" if the speaker shows none of these, for example when just stating, asking or replying.
+
+Utterance: ""What is the big deal?""
+
+Return JSON only: {""label"": ""neutral""} or {""label"": ""emotional""}",1,137,7,7.41e-06,2026-12-25T19:22:24.859280+00:00

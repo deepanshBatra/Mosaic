@@ -1,0 +1,24 @@
+{
+ "llama31_8b": {
+  "gate": "G1",
+  "stage2": "S0",
+  "stage2_cond": "s0",
+  "sample_WF1": 0.5512,
+  "sample_MF1": 0.4367,
+  "single_WF1": 0.5565,
+  "single_MF1": 0.4469,
+  "dWF1_CI": "[-0.025, +0.018]",
+  "dMF1_CI": "[-0.049, +0.022]"
+ },
+ "qwen3_14b_nothink": {
+  "gate": "G2",
+  "stage2": "S0",
+  "stage2_cond": "s0",
+  "sample_WF1": 0.5745,
+  "sample_MF1": 0.4354,
+  "single_WF1": 0.5552,
+  "single_MF1": 0.3999,
+  "dWF1_CI": "[-0.026, +0.071]",
+  "dMF1_CI": "[-0.030, +0.082]"
+ }
+}

@@ -29,3 +29,6 @@ Thumbs.db
 
 # Knowledge-council source papers (local only)
 knowledge-papers/
+
+# GoEmotions (downloaded by scripts/run_neutral_gate.py; not redistributed)
+data/goemotions/

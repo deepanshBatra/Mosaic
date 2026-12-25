@@ -1,0 +1,12 @@
+{
+ "model": "sentence-transformers/all-MiniLM-L6-v2",
+ "classifier": "LogisticRegression(C=1, class_weight=balanced)",
+ "train": "GoEmotions train, neutral-only vs any non-neutral label (mixed rows dropped)",
+ "train_rows": 42014,
+ "train_emotional_share": 0.6948,
+ "goemotions_dev_balanced_acc_at_0.5": 0.7108,
+ "threshold": 0.4401000142097473,
+ "threshold_rule": "max balanced accuracy on the tune set",
+ "tune_balanced_acc": 0.6063,
+ "sample_balanced_acc": 0.616
+}

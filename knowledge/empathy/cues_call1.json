@@ -1,0 +1,13 @@
+{
+ "emp-01": "Speaker only reports an event, such as a death, and describes no inner state.",
+ "emp-02": "Harm or death befalls someone the speaker opposes.",
+ "emp-03": "Someone else caused something unpleasant that blocks what the speaker wanted.",
+ "emp-04": "A sudden unpleasant event with unknown consequences, little control, needing urgent attention and effort.",
+ "emp-05": "A sudden, unpredicted, unfamiliar event, often caused by someone else and mostly pleasant.",
+ "emp-06": "Something others caused goes against the speaker's own standards more than social norms; speaker wants to shut it out.",
+ "emp-07": "A pleasant event that supports the speaker's goals, often partly their own doing.",
+ "emp-08": "Something unpleasant happened that no other person caused or controls.",
+ "emp-09": "A big life event, such as a breakup or death, told by someone it left unaffected.",
+ "emp-11a": "A verbal reaction like 'oh, wow'.",
+ "emp-11b": "A reported bodily reaction, like being unable to move."
+}

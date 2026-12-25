@@ -1,11 +1,11 @@
 """Build a ~300-utterance dev subsample for the knowledge-council work.
 
-Source: data/train_sent_emo.csv ONLY (the project's dev pool). The test split is never read.
+Source: data/dev_sent_emo.csv ONLY (official MELD dev split, downloaded from
+https://raw.githubusercontent.com/declare-lab/MELD/master/data/MELD/dev_sent_emo.csv).
+Train is not used as dev because the speaker bios were built from train. Test is never read.
 Unit of sampling: whole dialogues (every utterance of a chosen Dialogue_ID is kept, in order).
 Objective: the subsample's emotion mix matches the full dev pool's mix (L1 distance on
 proportions), with the total utterance count within [TARGET - TOL, TARGET + TOL].
-Few-shot demonstrations (data/fewshot_examples.json) are drawn from ~97% of these dialogues, so
-they cannot be excluded; the overlap is recorded in the stats file instead.
 
 Search: seeded random start + simulated annealing over add / drop / swap moves. Deterministic for a fixed SEED.
 """
@@ -21,8 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from run_pipeline import LABELS, clean_ascii  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-DEV = ROOT / "data" / "train_sent_emo.csv"
-FEWSHOT = ROOT / "data" / "fewshot_examples.json"
+DEV = ROOT / "data" / "dev_sent_emo.csv"
 OUT_CSV = ROOT / "data" / "dev_subsample_300.csv"
 OUT_STATS = ROOT / "data" / "dev_subsample_300_stats.json"
 SEED = 2026
@@ -37,35 +36,11 @@ def load_dev() -> pd.DataFrame:
     return df
 
 
-def fewshot_dialogues(df: pd.DataFrame) -> set:
-    """Dialogue_IDs that supplied few-shot examples. train_row indexes the filtered frame
-    built in build_fewshot_examples.py, so rebuild that frame to map rows back."""
-    if not FEWSHOT.exists():
-        return set()
-    filt = df[(df["utt"] != "") & df["label"].isin(LABELS)].reset_index(drop=True)
-    data = json.loads(FEWSHOT.read_text(encoding="utf-8"))
-    rows = set()
-
-    def walk(o):
-        if isinstance(o, dict):
-            if "train_row" in o:
-                rows.add(int(o["train_row"]))
-            for v in o.values():
-                walk(v)
-        elif isinstance(o, list):
-            for v in o:
-                walk(v)
-
-    walk(data)
-    return set(filt.loc[sorted(rows), "Dialogue_ID"].tolist())
-
-
 def main():
     df = load_dev()
     assert set(df["label"]) <= set(LABELS), set(df["label"]) - set(LABELS)
     target_p = df["label"].value_counts(normalize=True).reindex(LABELS, fill_value=0.0)
 
-    fs_dids = fewshot_dialogues(df)
     counts = df.groupby("Dialogue_ID")["label"].value_counts().unstack(fill_value=0).reindex(columns=LABELS, fill_value=0)
     dids = counts.index.tolist()
     vec = {d: counts.loc[d].to_numpy() for d in dids}
@@ -131,7 +106,6 @@ def main():
     stats = {
         "source": DEV.name, "seed": SEED, "iterations": ITERS, "target_utterances": TARGET, "tolerance": TOL,
         "utterances": int(len(sub)), "dialogues": int(len(best_set)),
-        "dialogues_also_fewshot_sources": len(best_set & fs_dids),
         "l1_emotion_distance": round(float(abs(sub_p - target_p).sum()), 5),
         "emotion": {lab: {"count": int(sub_n[lab]), "sub_pct": round(100 * sub_p[lab], 2),
                           "dev_pct": round(100 * target_p[lab], 2)} for lab in LABELS},

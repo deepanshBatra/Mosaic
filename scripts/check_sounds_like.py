@@ -1,6 +1,6 @@
 """Check that invented `sounds_like` lines do not match or closely resemble MELD lines.
 
-Compares each line against data/train_sent_emo.csv (the project's dev pool) and
+Compares each line against data/train_sent_emo.csv, data/dev_sent_emo.csv and
 data/test_sent_emo.csv. Test is used ONLY as a collision guard: test lines are never
 printed or written, only the max similarity score per invented line is reported.
 Flags: exact match after normalisation, char-TF-IDF cosine >= CHAR_T, or word-token Jaccard >= JAC_T.
@@ -24,8 +24,8 @@ def main(cards_path):
     cards = [json.loads(l) for l in open(cards_path, encoding="utf-8")]
     lines = [(c["id"], s) for c in cards for s in c["sounds_like"]]
     pools = {name: pd.read_csv(ROOT / "data" / f)["Utterance"].map(clean_ascii).str.strip().tolist()
-             for name, f in [("train", "train_sent_emo.csv"), ("test", "test_sent_emo.csv")]}
-    vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True).fit(pools["train"] + pools["test"])
+             for name, f in [("train", "train_sent_emo.csv"), ("dev", "dev_sent_emo.csv"), ("test", "test_sent_emo.csv")]}
+    vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True).fit(sum(pools.values(), []))
     q = vec.transform([s for _, s in lines])
     flagged = 0
     for name, pool in pools.items():
@@ -38,7 +38,7 @@ def main(cards_path):
             exact = " ".join(norm(s)) in pnorm
             bad = exact or sims[i, j] >= CHAR_T or jac >= JAC_T
             flagged += bad
-            nearest = pool[j] if name == "train" else "(test line withheld)"
+            nearest = "(test line withheld)" if name == "test" else pool[j]
             print(f"{'FLAG' if bad else 'ok  '} {name:5} {cid:7} char={sims[i, j]:.2f} jac={jac:.2f} | {s} || nearest: {nearest}")
     print("flagged:", flagged)
     return flagged

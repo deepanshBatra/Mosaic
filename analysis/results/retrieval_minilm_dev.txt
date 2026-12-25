@@ -1,0 +1,261 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\deepa\Mosaic\.venv\Lib\site-packages\huggingface_hub\file_download.py:153: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\deepa\.cache\huggingface\hub\models--sentence-transformers--all-MiniLM-L6-v2. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+C:\Users\deepa\Mosaic\.venv\Lib\site-packages\huggingface_hub\file_download.py:153: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\deepa\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 1889.21it/s]
+query lines: 805 (dev, 84 dialogues outside the 30-dialogue sample); 84 are first lines with no previous line
+
+====================================================================================================
+QUERY (a) line alone)
+====================================================================================================
+top-1 score percentiles: p5=0.191  p10=0.210  p25=0.239  p50=0.272  p75=0.315  p90=0.360  p95=0.393  max=0.585
+
+card     top-1 picks   share  mean top-1  suggests
+emp-01            55    6.8%       0.271  sadness when someone dear is lost
+emp-02            78    9.7%       0.269  joy (the paper reads this as relief)
+emp-03           144   17.9%       0.295  anger
+emp-04            22    2.7%       0.276  fear
+emp-05            95   11.8%       0.295  surprise
+emp-06            55    6.8%       0.284  disgust
+emp-07            67    8.3%       0.285  joy
+emp-08            61    7.6%       0.266  anger if another person caused or controls it; otherwise sadness
+emp-09            86   10.7%       0.276  neutral
+emp-11a          114   14.2%       0.270  surprise
+emp-11b           28    3.5%       0.279  fear
+
+20 random lines (same lines for both queries):
+- [neutral] Uhh yeah. Yeah, its  right, right down there.  Right there, yeah. Can I ask you why?   (prev: Its Bob actually. Hey, you work up here, can you tell me whe)
+    1. emp-09 0.243   2. emp-03 0.231
+- [neutral] Well, I went over to Kyles last night to pick up a few things and we got to reminiscing   (first line)
+    1. emp-09 0.292   2. emp-06 0.252
+- [neutral] Hey, it's not like it sounds.   (prev: What?! Joey got a turkey stuck on his head?!)
+    1. emp-11a 0.282   2. emp-08 0.271
+- [neutral] Shes still in there enjoying her fake party and uh, its too late to do any of the things I   (prev: Thats okay.)
+    1. emp-05 0.268   2. emp-09 0.231
+- [neutral] When the revolution comes, I will have to destroy you all.   (prev: Well you all know that I'm a pacifist so I'm not interested )
+    1. emp-02 0.220   2. emp-11a 0.199
+- [joy] Of course well help! Yeah! Well be here!   (prev: It-it would really help me out if you guys were here to make)
+    1. emp-05 0.183   2. emp-09 0.158
+- [neutral] Look, um, I think we should talk about what happened on the terrace.   (prev: Ah, what good are you.)
+    1. emp-08 0.360   2. emp-02 0.341
+- [sadness] Yeah, so, please don't fire me for doing this.   (prev: Really?)
+    1. emp-03 0.282   2. emp-11a 0.268
+- [neutral] Okay.   (prev: Okay.)
+    1. emp-11a 0.261   2. emp-09 0.233
+- [neutral] So it's kinda like, you're, you know.   (prev: You know, but of course, like, after that you can't possibly)
+    1. emp-11a 0.268   2. emp-08 0.174
+- [sadness] And then apart, and then together, and then apart, and now we have a baby.   (prev: Okay?)
+    1. emp-09 0.462   2. emp-01 0.249
+- [neutral] No. Have you seen David?   (prev: Oh, hi Max! Hey, do you know everybody?)
+    1. emp-05 0.279   2. emp-03 0.242
+- [neutral] Yknow?   (prev: I may have to, I hate to do it, but Im the star!)
+    1. emp-11a 0.214   2. emp-03 0.204
+- [surprise] What are you talking about?!   (prev: Now Im so happy.)
+    1. emp-02 0.289   2. emp-03 0.193
+- [surprise] Not one that can pee on the roof.   (prev: Thats a dog, every house should have a dog.)
+    1. emp-04 0.293   2. emp-02 0.270
+- [neutral] Hey Chandler! Yknow that girl you went to college with who-who became a movie director?   (first line)
+    1. emp-01 0.263   2. emp-02 0.242
+- [surprise] Ooh!   (prev: Ow!)
+    1. emp-07 0.269   2. emp-11a 0.268
+- [fear] That was Alice's mom, she said she left five hours ago. She should be here by now!   (prev: Hi!)
+    1. emp-05 0.301   2. emp-01 0.273
+- [joy] But sadly I could not be enticed.   (prev: I guess I set up the video camera to try and entice Joey.)
+    1. emp-11b 0.306   2. emp-04 0.218
+- [anger] So, you still dont think Im boyfriend material?   (first line)
+    1. emp-03 0.333   2. emp-09 0.250
+
+10 HIGHEST-scoring lines:
+- [neutral] What did you say to him?   (prev: He's gonna stick around and talk to the daughter he abandone)
+    1. emp-03 0.585   2. emp-06 0.336
+- [surprise] What?! They took mine to give to you!   (prev: I dont have a key, they took mine to give to you.)
+    1. emp-03 0.551   2. emp-07 0.487
+- [surprise] What?! I didn't touch a guitar!   (prev: G)
+    1. emp-03 0.523   2. emp-11b 0.361
+- [sadness] I left my guitar in their apartment.   (prev: Oh shoot!)
+    1. emp-07 0.511   2. emp-02 0.454
+- [neutral] Im sorry, for the last time, why arent you two together again?   (prev: Oh what are you kidding? Shes gorgeous, its all Rachel.)
+    1. emp-05 0.464   2. emp-09 0.464
+- [sadness] And then apart, and then together, and then apart, and now we have a baby.   (prev: Okay?)
+    1. emp-09 0.462   2. emp-01 0.249
+- [joy] God. I forgot how much I love driving. I have   (first line)
+    1. emp-05 0.458   2. emp-02 0.376
+- [sadness] My marriage, I think my marriage is um, is kinda over.   (prev: Oh, its already closed, Chris gave me the keys to lock up-wh)
+    1. emp-05 0.452   2. emp-09 0.345
+- [joy] Relax, its not like were forking.   (prev: Wow! I usually get to know a girl a little better before I l)
+    1. emp-06 0.444   2. emp-09 0.283
+- [neutral] I said no.   (prev: Oh! Oh, I think Im gonna throw up a little bit. What did you)
+    1. emp-03 0.440   2. emp-08 0.260
+
+10 MIDDLE-scoring lines:
+- [surprise] What?!   (prev: Oh, you came on to Ross!)
+    1. emp-03 0.273   2. emp-09 0.235
+- [surprise] What?!   (prev: I said no.)
+    1. emp-03 0.273   2. emp-09 0.235
+- [surprise] What?!   (prev: Cookie, now you can punch him!)
+    1. emp-03 0.273   2. emp-09 0.235
+- [surprise] What?!   (prev: My apothecary table!!!)
+    1. emp-03 0.273   2. emp-09 0.235
+- [anger] In a minute!!   (prev: Vic! Vic!)
+    1. emp-05 0.272   2. emp-07 0.251
+- [surprise] Oh just say it Kyle!   (prev: we talked through most of the night and we realized that the)
+    1. emp-02 0.272   2. emp-03 0.272
+- [anger] Tiger!  Dragon! Iceberg!!  Joseph, did you even study at all last night?   (first line)
+    1. emp-01 0.272   2. emp-11b 0.261
+- [sadness] Sorry.   (prev: Oh, I'm sorry, I'm really sorry.)
+    1. emp-08 0.272   2. emp-09 0.257
+- [neutral] "Baddest man in the whole damn town."   (prev: Fine! You go learn from your qualified instructor! But don't)
+    1. emp-06 0.272   2. emp-04 0.264
+- [surprise] You've tasted it? You've tasted it.   (prev: Exactly.)
+    1. emp-06 0.272   2. emp-05 0.209
+
+10 LOWEST-scoring lines:
+- [anger] Okay, maybe people give out fake numbers, but they dont give out fake names.   (prev: Yknow, if they knew what they were doing they probably didnt)
+    1. emp-11a 0.168   2. emp-01 0.157
+- [neutral] I find Marions views far too progressionist.   (prev: Uh, actually I find Marions views far too progressionist.)
+    1. emp-08 0.160   2. emp-11a 0.124
+- [sadness] Well can you at least stay to the end of the play?   (prev: Joey, onstage!)
+    1. emp-09 0.159   2. emp-04 0.143
+- [neutral] How do   (prev: How do you know about that story?!)
+    1. emp-06 0.156   2. emp-11a 0.148
+- [neutral] I just cant decide who she looks more alike, you or Rachel?   (prev: Look at Emma!)
+    1. emp-05 0.154   2. emp-04 0.138
+- [neutral] Uh, actually I find Marions views far too progressionist.   (prev: Ah... Ah...Get out of here!  Uh, meeting someone? Or-or are )
+    1. emp-08 0.150   2. emp-11a 0.137
+- [neutral] Okay, I know it sounds crazy, but I think it might work. Yknow? The only problem is, Carls   (prev: Yknow sometimes the good ideas are just right in front of yo)
+    1. emp-01 0.148   2. emp-11a 0.145
+- [neutral] G   (prev: G-sharp.)
+    1. emp-02 0.138   2. emp-04 0.137
+- [neutral] Anytime you're ready.   (first line)
+    1. emp-07 0.138   2. emp-05 0.131
+- [neutral] I mean, uh, well, there is one way that seems to offer a certain acoustical advantage, but   (prev: Ok, where am I talking to, here?)
+    1. emp-03 0.131   2. emp-06 0.122
+
+====================================================================================================
+QUERY (b) previous line + line)
+====================================================================================================
+top-1 score percentiles: p5=0.193  p10=0.213  p25=0.245  p50=0.282  p75=0.323  p90=0.369  p95=0.389  max=0.537
+
+card     top-1 picks   share  mean top-1  suggests
+emp-01            70    8.7%       0.279  sadness when someone dear is lost
+emp-02            76    9.4%       0.272  joy (the paper reads this as relief)
+emp-03           136   16.9%       0.306  anger
+emp-04            30    3.7%       0.257  fear
+emp-05           131   16.3%       0.303  surprise
+emp-06            66    8.2%       0.295  disgust
+emp-07            68    8.4%       0.293  joy
+emp-08            40    5.0%       0.268  anger if another person caused or controls it; otherwise sadness
+emp-09            80    9.9%       0.286  neutral
+emp-11a           77    9.6%       0.267  surprise
+emp-11b           31    3.9%       0.274  fear
+
+20 random lines (same lines for both queries):
+- [neutral] Uhh yeah. Yeah, its  right, right down there.  Right there, yeah. Can I ask you why?   (prev: Its Bob actually. Hey, you work up here, can you tell me whe)
+    1. emp-04 0.220   2. emp-05 0.211
+- [neutral] Well, I went over to Kyles last night to pick up a few things and we got to reminiscing   (first line)
+    1. emp-09 0.292   2. emp-06 0.252
+- [neutral] Hey, it's not like it sounds.   (prev: What?! Joey got a turkey stuck on his head?!)
+    1. emp-01 0.308   2. emp-06 0.291
+- [neutral] Shes still in there enjoying her fake party and uh, its too late to do any of the things I   (prev: Thats okay.)
+    1. emp-09 0.290   2. emp-05 0.259
+- [neutral] When the revolution comes, I will have to destroy you all.   (prev: Well you all know that I'm a pacifist so I'm not interested )
+    1. emp-08 0.181   2. emp-03 0.147
+- [joy] Of course well help! Yeah! Well be here!   (prev: It-it would really help me out if you guys were here to make)
+    1. emp-05 0.240   2. emp-08 0.225
+- [neutral] Look, um, I think we should talk about what happened on the terrace.   (prev: Ah, what good are you.)
+    1. emp-08 0.340   2. emp-02 0.328
+- [sadness] Yeah, so, please don't fire me for doing this.   (prev: Really?)
+    1. emp-11a 0.290   2. emp-03 0.259
+- [neutral] Okay.   (prev: Okay.)
+    1. emp-11a 0.241   2. emp-09 0.225
+- [neutral] So it's kinda like, you're, you know.   (prev: You know, but of course, like, after that you can't possibly)
+    1. emp-11a 0.263   2. emp-06 0.204
+- [sadness] And then apart, and then together, and then apart, and now we have a baby.   (prev: Okay?)
+    1. emp-09 0.537   2. emp-05 0.281
+- [neutral] No. Have you seen David?   (prev: Oh, hi Max! Hey, do you know everybody?)
+    1. emp-05 0.299   2. emp-02 0.273
+- [neutral] Yknow?   (prev: I may have to, I hate to do it, but Im the star!)
+    1. emp-03 0.221   2. emp-05 0.214
+- [surprise] What are you talking about?!   (prev: Now Im so happy.)
+    1. emp-02 0.299   2. emp-05 0.265
+- [surprise] Not one that can pee on the roof.   (prev: Thats a dog, every house should have a dog.)
+    1. emp-01 0.374   2. emp-02 0.304
+- [neutral] Hey Chandler! Yknow that girl you went to college with who-who became a movie director?   (first line)
+    1. emp-01 0.263   2. emp-02 0.242
+- [surprise] Ooh!   (prev: Ow!)
+    1. emp-07 0.268   2. emp-11b 0.243
+- [fear] That was Alice's mom, she said she left five hours ago. She should be here by now!   (prev: Hi!)
+    1. emp-05 0.293   2. emp-07 0.273
+- [joy] But sadly I could not be enticed.   (prev: I guess I set up the video camera to try and entice Joey.)
+    1. emp-11b 0.223   2. emp-03 0.202
+- [anger] So, you still dont think Im boyfriend material?   (first line)
+    1. emp-03 0.333   2. emp-09 0.250
+
+10 HIGHEST-scoring lines:
+- [sadness] And then apart, and then together, and then apart, and now we have a baby.   (prev: Okay?)
+    1. emp-09 0.537   2. emp-05 0.281
+- [sadness] I left my guitar in their apartment.   (prev: Oh shoot!)
+    1. emp-07 0.534   2. emp-02 0.431
+- [surprise] What?!   (prev: I said no.)
+    1. emp-03 0.525   2. emp-05 0.286
+- [anger] No, but you're questioning my method!   (prev: What?! I didn't touch a guitar!)
+    1. emp-03 0.496   2. emp-06 0.304
+- [neutral] Okay?   (prev: Look, weve been together.)
+    1. emp-09 0.483   2. emp-05 0.430
+- [neutral] No, I know.   (prev: Im sorry, for the last time, why arent you two together agai)
+    1. emp-05 0.481   2. emp-09 0.470
+- [neutral] Nope, got it and I got yours  too.   (prev: Well we left ours in Monicas bedroom.)
+    1. emp-07 0.479   2. emp-02 0.357
+- [anger] You tell them to wait!   (prev: Ah! Ah! I forgot my jacket!)
+    1. emp-07 0.475   2. emp-03 0.315
+- [fear] Good-good, dont tell him. Dont tell him. Just have him call me okay?   (prev: I didnt tell him. I didnt know if you were telling people. T)
+    1. emp-03 0.474   2. emp-05 0.315
+- [surprise] What?! I didn't touch a guitar!   (prev: G)
+    1. emp-03 0.468   2. emp-11b 0.334
+
+10 MIDDLE-scoring lines:
+- [sadness] Listen, I ah, I gotta say good bye, and-and I gotta say it quick cause this is killing me.   (prev: Yeah, I guess it is.)
+    1. emp-08 0.284   2. emp-11a 0.261
+- [surprise] Aww!   (first line)
+    1. emp-07 0.283   2. emp-03 0.251
+- [sadness] Were so sorry.   (prev: It makes him miss the bowl, but whatever.)
+    1. emp-01 0.282   2. emp-04 0.279
+- [anger] Gimme the bottle.  Gimme the towel.   (prev: You can keep saying it, but it won't stop being true.)
+    1. emp-08 0.282   2. emp-06 0.262
+- [surprise] With Carol?  Oh.   (prev: It was my)
+    1. emp-03 0.282   2. emp-07 0.280
+- [disgust] Shell drive us totally crazy.   (prev: I mean shes a very nice woman, but there is no way we can ta)
+    1. emp-05 0.282   2. emp-08 0.247
+- [neutral] Sure, whats up?   (prev: I need to talk to you!)
+    1. emp-09 0.282   2. emp-03 0.236
+- [neutral] So you tell your great-great-granddaughter to look me up, because Adrienne, baby, Im gonna   (prev: But I wont have aged at all.)
+    1. emp-01 0.282   2. emp-05 0.245
+- [sadness] Phoebe, dont get upset!   (prev: Oh, it has a name?)
+    1. emp-01 0.282   2. emp-07 0.189
+- [neutral] No. No, she told me his name was Ken Adams.   (prev: Some guy!!)
+    1. emp-06 0.282   2. emp-03 0.276
+
+10 LOWEST-scoring lines:
+- [neutral] Okay, I know it sounds crazy, but I think it might work. Yknow? The only problem is, Carls   (prev: Yknow sometimes the good ideas are just right in front of yo)
+    1. emp-11a 0.164   2. emp-06 0.126
+- [surprise] Im sorry, who are you?   (prev: I find Marions views far too progressionist.)
+    1. emp-08 0.160   2. emp-05 0.151
+- [anger] Do them!!   (prev: If youre anxious there are a few ways to help things along.)
+    1. emp-04 0.153   2. emp-11b 0.133
+- [neutral] The   (prev: Okay, I know it sounds crazy, but I think it might work. Ykn)
+    1. emp-01 0.150   2. emp-11a 0.128
+- [surprise] Chandler's a girl!   (prev: Cause they, 'cause they thought it was a boy, but Chandler's)
+    1. emp-04 0.143   2. emp-02 0.143
+- [joy] Oh what are you kidding? Shes gorgeous, its all Rachel.   (prev: I just cant decide who she looks more alike, you or Rachel?)
+    1. emp-05 0.143   2. emp-04 0.125
+- [joy] With the, with the lilies, and-and the song, and the stars!   (prev: Are you kidding?!)
+    1. emp-07 0.141   2. emp-03 0.134
+- [neutral] Anytime you're ready.   (first line)
+    1. emp-07 0.138   2. emp-05 0.131
+- [neutral] I mean, uh, well, there is one way that seems to offer a certain acoustical advantage, but   (prev: Ok, where am I talking to, here?)
+    1. emp-03 0.134   2. emp-04 0.134
+- [neutral] I find Marions views far too progressionist.   (prev: Uh, actually I find Marions views far too progressionist.)
+    1. emp-08 0.134   2. emp-05 0.126

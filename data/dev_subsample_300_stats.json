@@ -1,75 +1,79 @@
 {
-  "source": "train_sent_emo.csv",
+  "source": "dev_sent_emo.csv",
   "seed": 2026,
   "iterations": 200000,
   "target_utterances": 300,
   "tolerance": 5,
-  "utterances": 297,
-  "dialogues": 25,
-  "dialogues_also_fewshot_sources": 25,
-  "l1_emotion_distance": 0.00273,
+  "utterances": 304,
+  "dialogues": 30,
+  "l1_emotion_distance": 0.00379,
   "emotion": {
     "anger": {
-      "count": 33,
-      "sub_pct": 11.11,
-      "dev_pct": 11.1
+      "count": 42,
+      "sub_pct": 13.82,
+      "dev_pct": 13.8
     },
     "disgust": {
-      "count": 8,
-      "sub_pct": 2.69,
-      "dev_pct": 2.71
+      "count": 6,
+      "sub_pct": 1.97,
+      "dev_pct": 1.98
     },
     "fear": {
-      "count": 8,
-      "sub_pct": 2.69,
-      "dev_pct": 2.68
+      "count": 11,
+      "sub_pct": 3.62,
+      "dev_pct": 3.61
     },
     "joy": {
-      "count": 52,
-      "sub_pct": 17.51,
-      "dev_pct": 17.45
+      "count": 45,
+      "sub_pct": 14.8,
+      "dev_pct": 14.7
     },
     "neutral": {
-      "count": 140,
-      "sub_pct": 47.14,
-      "dev_pct": 47.15
+      "count": 129,
+      "sub_pct": 42.43,
+      "dev_pct": 42.38
     },
     "sadness": {
-      "count": 20,
-      "sub_pct": 6.73,
-      "dev_pct": 6.84
+      "count": 30,
+      "sub_pct": 9.87,
+      "dev_pct": 10.01
     },
     "surprise": {
-      "count": 36,
-      "sub_pct": 12.12,
-      "dev_pct": 12.06
+      "count": 41,
+      "sub_pct": 13.49,
+      "dev_pct": 13.53
     }
   },
   "dialogue_ids": [
-    69,
-    75,
-    119,
-    130,
-    147,
-    169,
-    211,
-    254,
-    276,
-    278,
-    304,
-    317,
-    336,
-    418,
-    504,
-    604,
-    659,
-    664,
-    707,
-    740,
-    765,
-    796,
-    814,
-    823,
-    954
+    2,
+    5,
+    8,
+    11,
+    18,
+    21,
+    26,
+    27,
+    31,
+    35,
+    47,
+    48,
+    53,
+    54,
+    58,
+    61,
+    66,
+    73,
+    74,
+    83,
+    87,
+    91,
+    93,
+    98,
+    99,
+    104,
+    105,
+    110,
+    112,
+    113
   ]
 }

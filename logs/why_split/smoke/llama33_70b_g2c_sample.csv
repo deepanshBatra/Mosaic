@@ -1,0 +1,62 @@
+record_id,Dialogue_ID,Utterance_ID,Speaker,Utterance,gold_emotion,set,condition,model_key,model_name,provider_requested,max_tokens,temperature,agent_prompt,raw_response,predicted_emotion,parse_status,finish_reason,provider,first_response,first_label,reasked,reask_fixed,n_calls,prompt_tokens,completion_tokens,cost_usd,timestamp_utc
+dev_2_0,2,0,Joey,"Hey Estelle, listen",neutral,sample,g2c,llama33_70b,meta-llama/llama-3.3-70b-instruct,DeepInfra,200,0.0,"Decide whether this line of dialogue expresses an emotion.
+
+Answer ""emotional"" if the speaker shows anger, disgust, fear, joy, sadness or surprise in this line.
+Answer ""neutral"" if the speaker shows none of these, for example when just stating, asking or replying.
+
+Previous lines of the same dialogue (for context only; judge the utterance):
+(none, this is the first line)
+
+Utterance: ""Hey Estelle, listen""
+
+Return JSON only: {""label"": ""neutral""} or {""label"": ""emotional""}","{""label"": ""neutral""}",neutral,ok,stop,DeepInfra,"{""label"": ""neutral""}",neutral,0,0,1,142,7,1.644e-05,2026-12-25T22:46:45.406707+00:00
+dev_48_0,48,0,Monica,Where are we gonna find a tiny little hat?,neutral,sample,g2c,llama33_70b,meta-llama/llama-3.3-70b-instruct,DeepInfra,200,0.0,"Decide whether this line of dialogue expresses an emotion.
+
+Answer ""emotional"" if the speaker shows anger, disgust, fear, joy, sadness or surprise in this line.
+Answer ""neutral"" if the speaker shows none of these, for example when just stating, asking or replying.
+
+Previous lines of the same dialogue (for context only; judge the utterance):
+(none, this is the first line)
+
+Utterance: ""Where are we gonna find a tiny little hat?""
+
+Return JSON only: {""label"": ""neutral""} or {""label"": ""emotional""}","{""label"": ""neutral""}",neutral,ok,stop,DeepInfra,"{""label"": ""neutral""}",neutral,0,0,1,146,7,1.684e-05,2026-12-25T22:46:45.409359+00:00
+dev_2_5,2,5,Estelle,"Oh well, no harm, no foul.",neutral,sample,g2c,llama33_70b,meta-llama/llama-3.3-70b-instruct,DeepInfra,200,0.0,"Decide whether this line of dialogue expresses an emotion.
+
+Answer ""emotional"" if the speaker shows anger, disgust, fear, joy, sadness or surprise in this line.
+Answer ""neutral"" if the speaker shows none of these, for example when just stating, asking or replying.
+
+Previous lines of the same dialogue (for context only; judge the utterance):
+dev_2_2 | Joey: What are you talkin about? I never left you! Youve always been my agent!
+dev_2_3 | Estelle: Really?!
+dev_2_4 | Joey: Yeah!
+
+Utterance: ""Oh well, no harm, no foul.""
+
+Return JSON only: {""label"": ""neutral""} or {""label"": ""emotional""}","{""label"": ""neutral""}",neutral,ok,stop,DeepInfra,"{""label"": ""neutral""}",neutral,0,0,1,185,7,2.074e-05,2026-12-25T22:46:46.115142+00:00
+dev_104_3,104,3,Chandler,"Look, Monica",neutral,sample,g2c,llama33_70b,meta-llama/llama-3.3-70b-instruct,DeepInfra,200,0.0,"Decide whether this line of dialogue expresses an emotion.
+
+Answer ""emotional"" if the speaker shows anger, disgust, fear, joy, sadness or surprise in this line.
+Answer ""neutral"" if the speaker shows none of these, for example when just stating, asking or replying.
+
+Previous lines of the same dialogue (for context only; judge the utterance):
+dev_104_0 | Chandler: Oh-oh, I'm a duck! I go, ""Quack, quack!"" Im happy all the time!
+dev_104_1 | Chandler: Nice try.
+dev_104_2 | Monica: Wait, wait, wait!
+
+Utterance: ""Look, Monica""
+
+Return JSON only: {""label"": ""neutral""} or {""label"": ""emotional""}","{""label"": ""neutral""}",neutral,ok,stop,DeepInfra,"{""label"": ""neutral""}",neutral,0,0,1,189,7,2.114e-05,2026-12-25T22:46:46.198186+00:00
+dev_11_6,11,6,Rachel,"I know it's in the apartment, but I",neutral,sample,g2c,llama33_70b,meta-llama/llama-3.3-70b-instruct,DeepInfra,200,0.0,"Decide whether this line of dialogue expresses an emotion.
+
+Answer ""emotional"" if the speaker shows anger, disgust, fear, joy, sadness or surprise in this line.
+Answer ""neutral"" if the speaker shows none of these, for example when just stating, asking or replying.
+
+Previous lines of the same dialogue (for context only; judge the utterance):
+dev_11_3 | Rachel: Oh what, you-you want both of them?
+dev_11_4 | Phoebe: Rachel Karen Green, where's the other earring?!
+dev_11_5 | Rachel: Okay, okay, okay, look, just don't freak out, but I kinda lost it.
+
+Utterance: ""I know it's in the apartment, but I""
+
+Return JSON only: {""label"": ""neutral""} or {""label"": ""emotional""}","{""label"": ""neutral""}",neutral,ok,stop,DeepInfra,"{""label"": ""neutral""}",neutral,0,0,1,206,7,2.284e-05,2026-12-25T22:46:46.757453+00:00

@@ -1,0 +1,237 @@
+record_id,Dialogue_ID,Utterance_ID,Speaker,Utterance,gold_emotion,set,condition,model_key,model_name,provider_requested,max_tokens,temperature,agent_prompt,raw_response,predicted_emotion,parse_status,finish_reason,provider,first_response,first_label,reasked,reask_fixed,n_calls,prompt_tokens,completion_tokens,cost_usd,timestamp_utc
+dev_48_0,48,0,Monica,Where are we gonna find a tiny little hat?,neutral,sample,single_ctx_g2rule,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, neutral, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- Choose an emotion if the speaker shows anger, disgust, fear, joy, sadness or surprise in this utterance. Choose ""neutral"" only if the speaker shows none of these, for example when just stating, asking or replying.
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Previous lines of the same dialogue (for context only; classify the utterance below):
+(none, this is the first line)
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Where are we gonna find a tiny little hat?
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""neutral"",
+      ""reasoning"": ""The utterance is a question without clear emotional indicators.""
+    }
+  ]
+}",neutral,ok,stop,DeepInfra,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""neutral"",
+      ""reasoning"": ""The utterance is a question without clear emotional indicators.""
+    }
+  ]
+}",neutral,0,0,1,251,49,3.3504e-05,2026-12-25T22:46:36.389771+00:00
+dev_11_6,11,6,Rachel,"I know it's in the apartment, but I",neutral,sample,single_ctx_g2rule,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, neutral, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- Choose an emotion if the speaker shows anger, disgust, fear, joy, sadness or surprise in this utterance. Choose ""neutral"" only if the speaker shows none of these, for example when just stating, asking or replying.
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Previous lines of the same dialogue (for context only; classify the utterance below):
+dev_11_3 | Rachel: Oh what, you-you want both of them?
+dev_11_4 | Phoebe: Rachel Karen Green, where's the other earring?!
+dev_11_5 | Rachel: Okay, okay, okay, look, just don't freak out, but I kinda lost it.
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+I know it's in the apartment, but I
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_11_6"",
+      ""predicted_emotion"": ""neutral"",
+      ""reasoning"": ""The speaker is stating a fact without showing strong emotion.""
+    }
+  ]
+}",neutral,ok,stop,DeepInfra,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_11_6"",
+      ""predicted_emotion"": ""neutral"",
+      ""reasoning"": ""The speaker is stating a fact without showing strong emotion.""
+    }
+  ]
+}",neutral,0,0,1,314,54,4.0512e-05,2026-12-25T22:46:36.507808+00:00
+dev_2_0,2,0,Joey,"Hey Estelle, listen",neutral,sample,single_ctx_g2rule,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, neutral, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- Choose an emotion if the speaker shows anger, disgust, fear, joy, sadness or surprise in this utterance. Choose ""neutral"" only if the speaker shows none of these, for example when just stating, asking or replying.
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Previous lines of the same dialogue (for context only; classify the utterance below):
+(none, this is the first line)
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Hey Estelle, listen
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""neutral"",
+      ""reasoning"": ""The utterance is a simple greeting or call for attention without emotional expression.""
+    }
+  ]
+}",neutral,ok,stop,DeepInfra,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""1"",
+      ""predicted_emotion"": ""neutral"",
+      ""reasoning"": ""The utterance is a simple greeting or call for attention without emotional expression.""
+    }
+  ]
+}",neutral,0,0,1,247,53,3.3888e-05,2026-12-25T22:46:36.510904+00:00
+dev_2_5,2,5,Estelle,"Oh well, no harm, no foul.",neutral,sample,single_ctx_g2rule,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, neutral, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- Choose an emotion if the speaker shows anger, disgust, fear, joy, sadness or surprise in this utterance. Choose ""neutral"" only if the speaker shows none of these, for example when just stating, asking or replying.
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Previous lines of the same dialogue (for context only; classify the utterance below):
+dev_2_2 | Joey: What are you talkin about? I never left you! Youve always been my agent!
+dev_2_3 | Estelle: Really?!
+dev_2_4 | Joey: Yeah!
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Oh well, no harm, no foul.
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_2_5"",
+      ""predicted_emotion"": ""neutral"",
+      ""reasoning"": ""The utterance is a dismissive statement without clear emotional expression.""
+    }
+  ]
+}",neutral,ok,stop,DeepInfra,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_2_5"",
+      ""predicted_emotion"": ""neutral"",
+      ""reasoning"": ""The utterance is a dismissive statement without clear emotional expression.""
+    }
+  ]
+}",neutral,0,0,1,290,55,3.84e-05,2026-12-25T22:46:36.561214+00:00
+dev_104_3,104,3,Chandler,"Look, Monica",neutral,sample,single_ctx_g2rule,qwen3_14b_nothink,qwen/qwen3-14b,DeepInfra,200,0.0,"You are an expert emotion recognition system specializing in conversational dialogue.
+
+Your task is to classify the emotion of each utterance using ONLY these labels:
+anger, disgust, fear, joy, neutral, sadness, surprise
+
+Rules:
+- You MUST choose exactly one label from the list above for each utterance
+- Do NOT invent new labels or output anything outside the list
+- Choose an emotion if the speaker shows anger, disgust, fear, joy, sadness or surprise in this utterance. Choose ""neutral"" only if the speaker shows none of these, for example when just stating, asking or replying.
+
+Return your response as JSON only, with no additional text before or after:
+{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""<id>"",
+      ""predicted_emotion"": ""<label>"",
+      ""reasoning"": ""<one sentence max>""
+    }
+  ]
+}
+User: Previous lines of the same dialogue (for context only; classify the utterance below):
+dev_104_0 | Chandler: Oh-oh, I'm a duck! I go, ""Quack, quack!"" Im happy all the time!
+dev_104_1 | Chandler: Nice try.
+dev_104_2 | Monica: Wait, wait, wait!
+
+Classify the emotion for each of the following utterances.
+
+Utterances:
+Look, Monica
+
+Return JSON only.
+Assistant: ","{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_104_3"",
+      ""predicted_emotion"": ""neutral"",
+      ""reasoning"": ""The utterance is a straightforward statement without emotional expression.""
+    }
+  ]
+}",neutral,ok,stop,DeepInfra,"{
+  ""predictions"": [
+    {
+      ""utterance_id"": ""dev_104_3"",
+      ""predicted_emotion"": ""neutral"",
+      ""reasoning"": ""The utterance is a straightforward statement without emotional expression.""
+    }
+  ]
+}",neutral,0,0,1,300,55,3.936e-05,2026-12-25T22:46:38.527015+00:00
